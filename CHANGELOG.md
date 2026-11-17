@@ -7,6 +7,10 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 Municipal waste outside PyPSA-Eur's 2020–2040 sustainable-share ramp with
+  `patex.renewable_waste` (fork `cf0dd5d1`, user): the 2030 renewable waste cap is the
+  full ENSPRESO potential. Validated by run 103861 (ledger unchanged, CO2 = cap);
+  merged into `master` (not pushed).
 - 2026-11-17 Merge of `develop` into `master` (both repos, not pushed): renewable
   waste, biogas upgrading capture, ENSPRESO NUTS0 fixes (municipal waste and sludge were
   0; then lost where NUTS codes changed, fork `7518bb2c`). Validated by run
