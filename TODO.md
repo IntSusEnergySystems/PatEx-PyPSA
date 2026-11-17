@@ -18,9 +18,11 @@ add, or move items to "Done" with the commit.
 - [ ] **Audit #6 run** (code done, fork `8f25acbb`): rerun the reference on nic6 (prep:
   `--forcerun compose_network`), check the log line `existing solar: rooftop share` and
   the existing ground / rooftop GW per country; then merge into `master`.
-- [ ] **Audit #6 gaps**: rooftop share of existing PV for BE, DK, LU, NO (0.5 default
-  kept; no split in IEA PVPS NSR Belgium 2024, Energistyrelsen Q4 2024, ILR 2024). BE
-  matters most (ground cap binds): VEKA/VREG, CWaPE, Brugel by size or type.
+- [ ] **Audit #6 gaps**: rooftop share of existing PV still 0.5 (no split found) for BE,
+  BG, DK, HR, LU, LV, NO, PT, RO, SE, SI, SK. BE matters most (ground cap binds):
+  Flanders VEKA/VREG and Brussels missing (Wallonia: CWaPE 2024 size bands); DK:
+  Energistyrelsen map data; PT: DGEG UPAC; RO: ANRE prosumers; SE: Energimyndigheten
+  size classes (PxWeb unreachable from the sandbox).
 - [ ] **Code audit #7–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien; next #7
   (domestic bioenergy).
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
