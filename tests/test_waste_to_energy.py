@@ -56,6 +56,8 @@ def test_fuel_split_by_production_share_and_co2_factor():
     # electricity input 10 × 1/4 (biomass not waste) + heat input 20 × 1/4
     assert out.at["BE", "fuel"] == pytest.approx(7.5)
     assert out.at["BE", "co2"] == pytest.approx(7.5 * 0.357)
+    # renewable part: the rest of the 30 TWh of waste input
+    assert out.at["BE", "fuel_res"] == pytest.approx(22.5)
 
 
 def test_carrier_without_production_takes_the_other_split():

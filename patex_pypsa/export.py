@@ -8,7 +8,7 @@ Layout (mirrors TIMES_PyPSA's ``<coupling_dir>``)::
     └── pypsa_inputs/
         ├── patex_energy_totals_{h}.csv    # country × energy_totals columns [TWh/a]
         ├── patex_industry_{h}.csv         # country × industrial demand columns [TWh/a, MtCO2/a]
-        ├── patex_parameters_{h}.csv       # country × district heat share [-], district heating loss [-], number bev, number phev, co2 stored [Mt/a], waste to energy fuel [TWh/a] / co2 [Mt/a], total {sector} {use} efficiency [-]
+        ├── patex_parameters_{h}.csv       # country × district heat share [-], district heating loss [-], number bev, number phev, co2 stored [Mt/a], waste to energy fuel [TWh/a] / co2 [Mt/a] / renewable fuel [TWh/a], total {sector} {use} efficiency [-]
         ├── patex_heat_technologies.csv    # PatEx heating efficiencies and technology mix used (dataset, levers of the run)
         ├── patex_supply_{h}.csv           # country × fuel gross imports, domestic production [TWh/a]
         ├── patex_co2_intensity_{h}.csv    # PyPSA-Eur carrier → CO2 intensity [tCO2/MWh], + oil refining
@@ -385,6 +385,10 @@ def export_coupling_dir(
             par = wides["parameters"]
             par["waste to energy fuel"] = wte["fuel"].reindex(par.index).fillna(0.0)
             par["waste to energy co2"] = wte["co2"].reindex(par.index).fillna(0.0)
+            # renewable (biogenic) waste burned in power and heat plants (audit #7)
+            par["waste to energy renewable fuel"] = (
+                wte["fuel_res"].reindex(par.index).fillna(0.0)
+            )
         for target, wide in wides.items():
             wide.to_csv(out_dir / f"{TARGET_FILES[target]}_{h}.csv", float_format="%.6f")
 
@@ -397,7 +401,7 @@ def export_coupling_dir(
         "agriculture_shares_sha256": sha256(mappings_dir / AGRICULTURE_SHARES_FILE),
         "countries": sorted(long["country"].unique()),
         "horizons": horizons,
-        "units": "TWh/a; process emissions MtCO2e/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a; heating efficiencies [-] (useful / final)",
+        "units": "TWh/a; process emissions MtCO2e/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; heating efficiencies [-] (useful / final)",
         "co2_factors": dataset or ("given" if co2_factors is not None else None),
         "heating_efficiencies": (
             {"dataset": dataset, "levers_default": levers_default,

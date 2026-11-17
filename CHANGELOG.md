@@ -7,6 +7,17 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 Merge of `develop` into `master` (both repos, not pushed): renewable
+  waste, biogas upgrading capture, ENSPRESO NUTS0 fixes (municipal waste and sludge were
+  0; then lost where NUTS codes changed, fork `7518bb2c`). Validated by run
+  `...-24h-2023-shift` (job 103824): ledger unchanged, CO2 = cap, correction 0;
+  objective +0.7 (2030, must-burn waste) / −2.3 bn EUR (2040).
+- 2026-11-17 Renewable waste, biogas upgrading capture, ENSPRESO fix (audit #7, fork
+  `bf749497`, `b44cc0c7`, `7518bb2c`): PatEx's renewable waste to power and heat (bundle column `waste to
+  energy renewable fuel`, `emissions.waste_to_energy`) burned in waste CHPs with or
+  without capture of its biogenic CO2, capped at ENSPRESO municipal waste; biogas
+  upgrading CO2 capturable; ENSPRESO municipal waste and sewage sludge were 0 since the
+  2025 Eurostat population archive (fixed).
 - 2026-11-17 Merge of `develop` into `master` (both repos, not pushed): carbon in
   plastics as in the inventory (correction source, realistic bound after a loose barrier
   solution in run 103752), waste CHPs with capture, CO2 report by sector, bio

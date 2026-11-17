@@ -20,11 +20,13 @@ add, or move items to "Done" with the commit.
   (AT, HU), RO (HU), BG (GR, HU), LV (LT, EE). Replace with national data when found;
   BE first (ground cap binds): Flanders VEKA/VREG and Brussels; PT DGEG UPAC; RO ANRE
   prosumers; SE Energimyndigheten size classes (PxWeb unreachable from the sandbox).
-- [ ] **Audit #7, 2040 infeasible** with `patex.bioenergy: self_sufficient` (run
-  `24h-2023-shift-bio`, 2026-11-17): without bio imports and with DAC off, the −90 % cap
-  has no carbon-neutral carbon for PatEx's hydrocarbon loads (FINDINGS). Waiting for
-  Julien's choice of relief (DAC, e-fuel imports, limited bio imports, lower demand);
-  option stays in the test overlay, not in `config.patex.yaml`.
+- [ ] **Audit #7, 2040 infeasible** with `patex.bioenergy: self_sufficient` (no bio
+  imports, no DAC): even with biogas upgrading capture, renewable waste and waste capture,
+  about 200 Mt CO2/a of carbon-neutral carbon is missing in 2040 (FINDINGS, run 103825).
+  Julien to choose: green e-fuel imports, limited bio imports, PAC 2.0 levers.
+- [ ] **Municipal waste 2030**: PyPSA-Eur's sustainable-share ramp (33 % in 2030) also
+  cuts ENSPRESO municipal waste, so the renewable waste cap is 1/3 of the potential in
+  2030 (existing incineration). Exempt municipal waste from the ramp? (Julien)
 - [ ] **Code audit #8–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
   resolution removes batteries and distorts solar, `REPORT_REVIEW.md`), then publish.
