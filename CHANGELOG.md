@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 Merge of `develop` into `master` (both repos, not pushed): carbon in
+  plastics as in the inventory (correction source, realistic bound after a loose barrier
+  solution in run 103752), waste CHPs with capture, CO2 report by sector, bio
+  self-sufficiency option (default off, test overlay only), domestic bio production in
+  the bundle. Validated by run `...-24h-2023-shift` (job 103765, 2030 and 2040):
+  correction 0, ledger unchanged, CO2 = cap, objective −0.006 / −0.74 bn EUR (waste
+  capture).
 - 2026-11-17 Carbon in plastics as in the inventory (`patex.inventory_product_carbon`,
   fork `fe1c1120`, on in `config.patex.yaml`; user): no constraint on what makes the
   plastics; when bio or synthetic liquids end in naphtha, a CO2 correction cancels the

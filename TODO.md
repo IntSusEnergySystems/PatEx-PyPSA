@@ -25,8 +25,6 @@ add, or move items to "Done" with the commit.
   has no carbon-neutral carbon for PatEx's hydrocarbon loads (FINDINGS). Waiting for
   Julien's choice of relief (DAC, e-fuel imports, limited bio imports, lower demand);
   option stays in the test overlay, not in `config.patex.yaml`.
-- [ ] **Product carbon run**: rerun the reference with `--forcerun compose_network`
-  (correction expected 0), check `bio carbon in products` and the CO2 total, then merge.
 - [ ] **Code audit #8–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
   resolution removes batteries and distorts solar, `REPORT_REVIEW.md`), then publish.
