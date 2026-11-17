@@ -8,11 +8,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
 - 2026-11-17 Audit #6, existing PV split rooftop / ground per country
-  (`renewable_limits.existing_rooftop_share_file`, fork `8f25acbb` + 16-country data):
+  (`renewable_limits.existing_rooftop_share_file`, fork `8f25acbb`, data `24fe9f9a`):
   rooftop share of the existing stock from national statistics (DE MaStR, IT GSE, NL
-  CBS, IE SEAI), the IEA PVPS NSRs (AT, ES, FR, CH) or size / owner proxies (CZ, EE, FI,
-  GB, GR, HU, LT, PL), bias of each proxy noted in the fork's `docs/energy.md`; BE, BG,
-  DK, HR, LU, LV, NO, PT, RO, SE, SI, SK keep 0.5 (no split found). Not yet run.
+  CBS, IE SEAI, DK Energistyrelsen), the IEA PVPS NSRs (AT, ES, FR, CH) or size / owner
+  proxies (CZ, EE, FI, GB, GR, HU, LT, PL), bias of each noted in the fork's
+  `docs/energy.md`; the 11 countries without a split take a similar country's share or
+  the mean of two (user). Not yet run.
 - 2026-11-16 Merge of `develop` into `master` (both repos, pushed with the user's go):
   audit #1–#5b, cooling load (Hotmaps), temperature shift, GB load to DUKES, cleanup of
   docs and run overlays. Validated by run `...-24h-2023-shift` (2023 weather, 2030 and
