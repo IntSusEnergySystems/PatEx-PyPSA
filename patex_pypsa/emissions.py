@@ -128,8 +128,9 @@ WASTE_NONRES, WASTE_RES = "solid-waste-nonres", "solid-waste-res"
 def waste_to_energy(
     tables: dict[str, pd.DataFrame], factors: pd.DataFrame, horizon: int
 ) -> pd.DataFrame:
-    """Non-renewable waste burned in PatEx's power and heat plants, per country:
-    ``fuel`` [TWh] and ``co2`` [MtCO2] (audit #2, ``patex.waste_to_energy``).
+    """Waste burned in PatEx's power and heat plants, per country: non-renewable
+    ``fuel`` [TWh] and ``co2`` [MtCO2] (audit #2, ``patex.waste_to_energy``), and the
+    renewable (biogenic) part ``fuel_res`` [TWh] (audit #7, ``patex.renewable_waste``).
 
     PatEx books the solid waste input of power and heat plants in its sankey
     (``transformation-input`` → electricity / heat) without the renewable split. The
@@ -173,11 +174,12 @@ def waste_to_energy(
     if orphan.any().any():
         raise ValueError(f"PatEx waste fuel without waste production:\n{fuel_in[orphan.any(axis=1)]}")
     fuel = (fuel_in * shares.fillna(0.0)).sum(axis=1)
+    fuel_res = (fuel_in * (1.0 - shares.fillna(1.0))).sum(axis=1)
     f = factors[(factors["sector"] == "elc") & (factors["energy-carrier"] == WASTE_NONRES)]
     f = f.set_index("Country")[FACTOR].reindex(fuel.index)
     if f[fuel > 0].isna().any():
         raise ValueError(f"no PatEx power CO2 factor of {WASTE_NONRES} for {list(f.index[f.isna() & (fuel > 0)])}")
-    return pd.DataFrame({"fuel": fuel, "co2": fuel * f.fillna(0.0)})
+    return pd.DataFrame({"fuel": fuel, "co2": fuel * f.fillna(0.0), "fuel_res": fuel_res})
 
 
 REFINERY_EMISSIONS = "clm_emissions-by-em-or-capt-module-sector[MtCO2e]"
