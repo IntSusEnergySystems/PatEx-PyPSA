@@ -7,7 +7,8 @@ PyPSA-Eur: a consumer burning them shows the fossil CO2 of all it burns, and the
 the bio fuels entering the pool is credited on the entry link (``biogas to gas``,
 ``unsustainable bioliquids``, ``biomass to liquid``, ...). Here that credit (pool input of
 the entry link × the pool's CO2 intensity) is moved to the pool's consumers in proportion
-to their annual use (mass balance), as the inventory counts no CO2 for burnt biomass. The
+to their annual use (mass balance), as the inventory counts no CO2 for burnt biomass;
+feedstock that keeps its carbon in products (naphtha, gas feedstock) gets none. The
 rest of an entry link's atmosphere flow (e.g. capture) stays on it. Synthetic fuels are not
 moved: their carbon comes from captured CO2, credited where it was captured. The total is
 unchanged and checked against the atmosphere.
@@ -27,6 +28,10 @@ import pypsa
 
 ATMOSPHERE = "co2 atmosphere"
 POOLS = ("gas", "oil", "methanol")
+#: pool draws that keep their carbon in products (no CO2 to the atmosphere): they get no
+#: bio credit, as in the inventory (no removal for biogenic carbon in products, audit #7);
+#: with `patex.inventory_product_carbon` fossil supply covers them
+FEEDSTOCK = ("naphtha for industry", "gas feedstock for industry")
 
 #: link / load carrier → sector (first match of the prefix, in this order)
 SECTORS = [
@@ -155,9 +160,13 @@ def co2_by_sector(n: pypsa.Network) -> tuple[pd.DataFrame, float]:
         credit = (delivered * intensity).clip(lower=0.0)
         links.loc[entries, "credit"] += credit  # handed over: the entry keeps the rest
 
-        users = links.index[links.bus0.isin(pool_buses) & ~links.bus1.isin(pool_buses)]
+        users = links.index[
+            links.bus0.isin(pool_buses)
+            & ~links.bus1.isin(pool_buses)
+            & ~links.carrier.isin(FEEDSTOCK)
+        ]
         use = annual(n, n.links_t.p0.reindex(columns=users, fill_value=0.0)).clip(lower=0.0)
-        pool_loads = loads.index[loads.bus.isin(pool_buses)]
+        pool_loads = loads.index[loads.bus.isin(pool_buses) & ~loads.carrier.isin(FEEDSTOCK)]
         load_use = annual(n, n.loads_t.p.reindex(columns=pool_loads, fill_value=0.0)).clip(lower=0.0)
         total = use.sum() + load_use.sum()
         if total <= 0:

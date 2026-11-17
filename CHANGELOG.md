@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 Carbon in products as in the inventory (`patex.inventory_product_carbon`,
+  fork `611f709c`, on in `config.patex.yaml`): per pool, fossil supply >= naphtha / gas
+  feedstock. `scripts/co2_by_sector.py`: feedstock gets no bio credit (the industry line
+  was a large negative before: an artefact of the proportional split, the total was
+  right). Waste incineration without energy recovery (CRF 5.C) stays out of model and
+  baseline (CRF 5 CO2 small, fork docs).
 - 2026-11-17 Audit #7, bioenergy supply (`patex.bioenergy: self_sufficient`, user):
   no bio imports into the modelled region; domestic bio per carrier over the region <=
   min(PyPSA-Eur potential, PatEx domestic + imports); PyPSA-Eur's forced "unsustainable"
