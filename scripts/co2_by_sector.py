@@ -28,9 +28,10 @@ import pypsa
 
 ATMOSPHERE = "co2 atmosphere"
 POOLS = ("gas", "oil", "methanol")
-#: pool draws that keep their carbon in products (no CO2 to the atmosphere): they get no
-#: bio credit, as in the inventory (no removal for biogenic carbon in products, audit #7);
-#: with `patex.inventory_product_carbon` fossil supply covers them
+#: pool draws that keep their carbon in products (no CO2 to the atmosphere). Bio credits
+#: go first to the draws that burn the fuel (up to their CO2); only an excess goes to the
+#: feedstock, where `patex.inventory_product_carbon` cancels it with the generator
+#: `bio carbon in products` (inventory: no removal through products, audit #7)
 FEEDSTOCK = ("naphtha for industry", "gas feedstock for industry")
 
 #: link / load carrier → sector (first match of the prefix, in this order)
@@ -44,6 +45,7 @@ SECTORS = [
     ("naphtha for industry", "industry"),
     ("gas feedstock for industry", "industry"),
     ("HVC to air", "plastics end of life"),
+    ("bio carbon in products", "industry"),  # inventory correction (audit #7)
     ("waste CHP", "waste to energy"),  # PatEx non-renewable waste (audit #2)
     ("rural", "buildings"),
     ("urban decentral", "buildings"),
@@ -160,28 +162,48 @@ def co2_by_sector(n: pypsa.Network) -> tuple[pd.DataFrame, float]:
         credit = (delivered * intensity).clip(lower=0.0)
         links.loc[entries, "credit"] += credit  # handed over: the entry keeps the rest
 
-        users = links.index[
-            links.bus0.isin(pool_buses)
-            & ~links.bus1.isin(pool_buses)
-            & ~links.carrier.isin(FEEDSTOCK)
-        ]
-        use = annual(n, n.links_t.p0.reindex(columns=users, fill_value=0.0)).clip(lower=0.0)
-        pool_loads = loads.index[loads.bus.isin(pool_buses) & ~loads.carrier.isin(FEEDSTOCK)]
-        load_use = annual(n, n.loads_t.p.reindex(columns=pool_loads, fill_value=0.0)).clip(lower=0.0)
-        total = use.sum() + load_use.sum()
-        if total <= 0:
-            continue
-        links.loc[users, "credit"] -= credit.sum() * use / total
-        loads.loc[pool_loads, "credit"] -= credit.sum() * load_use / total
+        draws = links.index[links.bus0.isin(pool_buses) & ~links.bus1.isin(pool_buses)]
+        feed = links.carrier.reindex(draws).isin(FEEDSTOCK)
+        burners, feeders = draws[~feed.values], draws[feed.values]
+        use = annual(n, n.links_t.p0.reindex(columns=burners, fill_value=0.0)).clip(lower=0.0)
+        pool_loads = loads.index[loads.bus.isin(pool_buses)]
+        lfeed = loads.carrier.reindex(pool_loads).isin(FEEDSTOCK)
+        load_burn, load_feed = pool_loads[~lfeed.values], pool_loads[lfeed.values]
+        load_use = annual(n, n.loads_t.p.reindex(columns=load_burn, fill_value=0.0)).clip(lower=0.0)
+        burned = use.sum() + load_use.sum()
+        to_burners = min(credit.sum(), burned * intensity)  # burned bio counts 0, not less
+        if burned > 0:
+            links.loc[burners, "credit"] -= to_burners * use / burned
+            loads.loc[load_burn, "credit"] -= to_burners * load_use / burned
+        excess = credit.sum() - to_burners  # non-fossil carbon in products
+        fuse = annual(n, n.links_t.p0.reindex(columns=feeders, fill_value=0.0)).clip(lower=0.0)
+        flu = annual(n, n.loads_t.p.reindex(columns=load_feed, fill_value=0.0)).clip(lower=0.0)
+        ftotal = fuse.sum() + flu.sum()
+        if excess > 0 and ftotal > 0:
+            links.loc[feeders, "credit"] -= excess * fuse / ftotal
+            loads.loc[load_feed, "credit"] -= excess * flu / ftotal
+        elif excess > 0:  # nowhere to put it: keep it on the entries
+            links.loc[entries, "credit"] -= excess * credit / credit.sum()
 
+    gens = n.generators[n.generators.bus == ATMOSPHERE]
+    gens = gens.assign(
+        co2=annual(n, n.generators_t.p.reindex(columns=gens.index, fill_value=0.0)),
+        credit=0.0,
+        country="EU",
+        sector=gens.carrier.map(sector_of),
+    )
     parts = pd.concat(
-        [links[["country", "sector", "co2", "credit"]], loads[["country", "sector", "co2", "credit"]]]
+        [
+            links[["country", "sector", "co2", "credit"]],
+            loads[["country", "sector", "co2", "credit"]],
+            gens[["country", "sector", "co2", "credit"]],
+        ]
     )
     table = parts.groupby(["country", "sector"])[["co2", "credit"]].sum() / 1e6
     table = table.rename(columns={"co2": "gross", "credit": "bio credit"})
     table["net"] = table["gross"] + table["bio credit"]
     table = table[(table.abs() > 1e-6).any(axis=1)]
-    return table, atm.sum() / 1e6
+    return table, (atm.sum() + gens.co2.sum()) / 1e6
 
 
 def main() -> None:
