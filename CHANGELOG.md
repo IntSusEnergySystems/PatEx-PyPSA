@@ -7,6 +7,11 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 Audit #7, bioenergy supply (`patex.bioenergy: self_sufficient`, user):
+  no bio imports into the modelled region; domestic bio per carrier over the region <=
+  min(PyPSA-Eur potential, PatEx domestic + imports); PyPSA-Eur's forced "unsustainable"
+  use made an upper bound. Bundle: new `patex_supply` columns `solid biomass / biogas /
+  bioliquids production` (extraction rules). Test run overlay `24h-2023-shift-bio`.
 - 2026-11-17 Merge of `develop` into `master` (both repos, not pushed): audit #6,
   validated by run `...-24h-2023-shift` (job 103500, 2030 and 2040): ledger unchanged,
   CO2 = cap, existing ground PV per country as the shares, ground caps freed where
