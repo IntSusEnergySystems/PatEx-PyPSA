@@ -24,6 +24,8 @@ add, or move items to "Done" with the commit.
   imports, no DAC): even with biogas upgrading capture, renewable waste and waste capture,
   about 200 Mt CO2/a of carbon-neutral carbon is missing in 2040 (FINDINGS, run 103825).
   Julien to choose: green e-fuel imports, limited bio imports, PAC 2.0 levers.
+- [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
+  power and heat); use BFE statistics if CH matters (EU28 runs).
 - [ ] **Code audit #8–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
   resolution removes batteries and distorts solar, `REPORT_REVIEW.md`), then publish.

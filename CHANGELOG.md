@@ -7,6 +7,10 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 EU28 test region (overlay `levers2-eu28-bz-bio`: 25 PatEx countries + CH,
+  GB, NO, bio self-sufficient): dry run and preparation on nic6 (jobs 103880, 103909);
+  fix of duplicate Swiss regions in the biomass population (fork `77c20722`). Static
+  carbon balance (FINDINGS): a larger region does not close the 2040 gap with levers2.
 - 2026-11-17 Municipal waste outside PyPSA-Eur's 2020–2040 sustainable-share ramp with
   `patex.renewable_waste` (fork `cf0dd5d1`, user): the 2030 renewable waste cap is the
   full ENSPRESO potential. Validated by run 103861 (ledger unchanged, CO2 = cap);
