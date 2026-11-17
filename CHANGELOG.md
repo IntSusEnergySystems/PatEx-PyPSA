@@ -7,6 +7,9 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 EU28 at −80 % in 2040 (overlay `co2-cap-80-2040-eu28`, job 103919):
+  feasible without bio imports and DAC; full pipeline for 28 countries in 41 min, 15 GB
+  (24h). Figures in FINDINGS.
 - 2026-11-17 EU28 test region (overlay `levers2-eu28-bz-bio`: 25 PatEx countries + CH,
   GB, NO, bio self-sufficient): dry run and preparation on nic6 (jobs 103880, 103909);
   fix of duplicate Swiss regions in the biomass population (fork `77c20722`). Static
