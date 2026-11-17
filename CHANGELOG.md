@@ -7,6 +7,8 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 EU28 3h runs submitted (2040 only, overlays `eu28-3h-2040-co2-80`,
+  `eu28-3h-2040-co2-90-shed`, fork `bc98d570`): jobs 104059 / 104060.
 - 2026-11-17 EU28 at −80 % in 2040 (overlay `co2-cap-80-2040-eu28`, job 103919):
   feasible without bio imports and DAC; full pipeline for 28 countries in 41 min, 15 GB
   (24h). Figures in FINDINGS.
