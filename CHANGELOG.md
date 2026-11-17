@@ -7,6 +7,25 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-17 Merge of `develop` into `master` (both repos, not pushed): carbon in
+  plastics as in the inventory (correction source, realistic bound after a loose barrier
+  solution in run 103752), waste CHPs with capture, CO2 report by sector, bio
+  self-sufficiency option (default off, test overlay only), domestic bio production in
+  the bundle. Validated by run `...-24h-2023-shift` (job 103765, 2030 and 2040):
+  correction 0, ledger unchanged, CO2 = cap, objective −0.006 / −0.74 bn EUR (waste
+  capture).
+- 2026-11-17 Carbon in plastics as in the inventory (`patex.inventory_product_carbon`,
+  fork `fe1c1120`, on in `config.patex.yaml`; user): no constraint on what makes the
+  plastics; when bio or synthetic liquids end in naphtha, a CO2 correction cancels the
+  removal the model would count (inventory: 0). `scripts/co2_by_sector.py`: bio credit
+  first to the uses that burn the fuel (the industry line was a large negative before,
+  an artefact of the proportional split; the total was right). Waste incineration
+  without energy recovery (CRF 5.C) stays out of model and baseline (small, fork docs).
+- 2026-11-17 Audit #7, bioenergy supply (`patex.bioenergy: self_sufficient`, user):
+  no bio imports into the modelled region; domestic bio per carrier over the region <=
+  min(PyPSA-Eur potential, PatEx domestic + imports); PyPSA-Eur's forced "unsustainable"
+  use made an upper bound. Bundle: new `patex_supply` columns `solid biomass / biogas /
+  bioliquids production` (extraction rules). Test run overlay `24h-2023-shift-bio`.
 - 2026-11-17 Merge of `develop` into `master` (both repos, not pushed): audit #6,
   validated by run `...-24h-2023-shift` (job 103500, 2030 and 2040): ledger unchanged,
   CO2 = cap, existing ground PV per country as the shares, ground caps freed where
