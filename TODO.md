@@ -15,8 +15,14 @@ add, or move items to "Done" with the commit.
   2021–2040 / 2041–2060 vs 1995–2014), possibly seasonal shifts.
 - [ ] **T5 Push**: only with the user's written consent in the chat (`master` and
   `develop` last merged and pushed 2026-11-16, user's go).
-- [ ] **Code audit #6–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien; next #6
-  (existing PV split rooftop / ground per country).
+- [ ] **Audit #6 run** (code done, fork `8f25acbb`): rerun the reference on nic6 (prep:
+  `--forcerun compose_network`), check the log line `existing solar: rooftop share` and
+  the existing ground / rooftop GW per country; then merge into `master`.
+- [ ] **Audit #6 gaps**: rooftop share of existing PV for BE, DK, LU, NO (0.5 default
+  kept; no split in IEA PVPS NSR Belgium 2024, Energistyrelsen Q4 2024, ILR 2024). BE
+  matters most (ground cap binds): VEKA/VREG, CWaPE, Brugel by size or type.
+- [ ] **Code audit #7–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien; next #7
+  (domestic bioenergy).
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
   resolution removes batteries and distorts solar, `REPORT_REVIEW.md`), then publish.
 - [ ] Options for later runs: cold-year sensitivity (2010) for heating peaks; NESO embedded
