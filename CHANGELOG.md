@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-18 Audit #8 closed (fork, not pushed): 2030 TYNDP values stay ceilings only
+  (realistic upper bound, not national ambitions; no build rates after 2030, results meant
+  to inform policy; user). Solar of AT, CH, HU, EE, NO had no 2030 cap (EU28 run: CH 92,
+  HU 70, AT 66 GW): now IRENA end-2025 + 5 × mean addition 2023–25 (AT 21.1, CH 15.9,
+  HU 14.7, EE 1.8, NO 1.8 GW; `update_renewables_planned.py --from-csv`, column
+  `solar_source`). Ground-PV potential extended to the 19 other EU28 countries (national
+  farmland rules read 2026-11-18, shares 0.5 % / 1 %, NWE values reproduced exactly).
+  Existing PV rooftop share: national data replace the proxies of SE 0.923, PT 0.482,
+  RO 0.559, SI 0.545, SK 0.550 (BE, LU, NO, HR, BG, LV keep a proxy). Docs:
+  `docs/energy.md`.
 - 2026-11-18 pypsa2html (local, D26): decentral heat buses shared out by sector pro rata
   of their loads (agriculture heat, low-temperature industry heat where no district
   heating): SE01 balances; agriculture heat gets its bus's real fuel mix. Fork docs

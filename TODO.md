@@ -10,16 +10,18 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **Rerun after audit #8 + nuclear placement fix**: NWE reference and EU28 −80 % (24h,
+  3h) on nic6 with the new 2030 solar caps, EU28 ground-PV caps and rooftop shares.
+
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,
   2021–2040 / 2041–2060 vs 1995–2014), possibly seasonal shifts.
 - [ ] **T5 Push**: only with the user's written consent in the chat (`master` and
   `develop` last merged and pushed 2026-11-16, user's go).
-- [ ] **Audit #6 proxies**: rooftop share of existing PV taken from a similar country
-  (user, 2026-11-17) for BE (NL), LU (DE), NO and SE (FI), PT (ES), SK (CZ), SI (AT), HR
-  (AT, HU), RO (HU), BG (GR, HU), LV (LT, EE). Replace with national data when found;
-  BE first (ground cap binds): Flanders VEKA/VREG and Brussels; PT DGEG UPAC; RO ANRE
-  prosumers; SE Energimyndigheten size classes (PxWeb unreachable from the sandbox).
+- [ ] **Audit #6 proxies** (borrowing accepted, user 2026-11-18): BE (NL), LU (DE), NO
+  (FI), HR (AT, HU), BG (GR, HU), LV (LT, EE) still borrow a similar country's share.
+  Replace with national data if found; BE first (ground cap binds): IEA PVPS NSR
+  Belgium 2024 PDF, Flanders VEKA/VREG and Brussels; NO: NVE solar statistics by type.
 - [ ] **Audit #7, pending** (Julien, 2026-11-18): bio self-sufficiency (no bio imports,
   no DAC) infeasible at −90 % in 2040: EU28 3h shed run 104850 lacks about 337 Mt CO2 of
   carbon-neutral carbon (FINDINGS); −80 % feasible. Expected to be solved by Climact's
@@ -39,7 +41,7 @@ add, or move items to "Done" with the commit.
   `data/nuclear_fleet.csv` and a `nuclear_fleet` option per scenario.
 - [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
   power and heat); use BFE statistics if CH matters (EU28 runs).
-- [ ] **Code audit #8–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
+- [ ] **Code audit #9–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
   resolution removes batteries and distorts solar, `REPORT_REVIEW.md`), then publish.
 - [ ] Options for later runs: cold-year sensitivity (2010) for heating peaks; NESO embedded
@@ -74,9 +76,10 @@ Each as an option with its data retrieved online (rule + source + date in the fo
   `add_co2limit_country`). Trap: carriers on EU-level buses (oil, methanol, kerosene,
   shipping, naphtha) carry their bio / synthetic credit at EU level; decide where the bio
   credit is booked (T35 does it in reporting only). Data: national targets (CAN) or PatEx.
-- [ ] (later) **T33 Build-rate limits** for renewables per country (IRENA additions ×
-  factor, PyPSA-Wal `res_growth_allowance`): not for now (user, 2026-11-09: let the model
-  invest up to the potentials after 2030 and see).
+- [x] ~~T33 Build-rate limits~~: not wanted (user, 2026-11-18): the build-up after 2030 is
+  a result meant to inform the political level about the rates needed.
+- [ ] **Report: implied build rates**: yearly additions per country and technology
+  2030→2040 (and →2050) against each country's historical record (IRENA), in the report.
 
 ## Waiting for Climact / CAN
 
