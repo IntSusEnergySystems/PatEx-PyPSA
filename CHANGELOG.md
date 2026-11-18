@@ -7,6 +7,17 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-18 pypsa2html (local branch `can-climact`, `518b584`, not pushed): Sankey balance
+  on the EU28 run, 298 → 4 imbalanced node-years: biomass supply without potential file,
+  renewable waste CHP / CC (energy and capture), district solar thermal, decentral heat
+  vents, waste CHP CC residual counted twice, biogas upgrading CO2 stored read as negative
+  uptake (inflated each country's fossil gas carbon; emissions unaffected).
+- 2026-11-18 EU28 −90 % with load shedding at 3h (job 104850): 935 TWh shed (solid biomass
+  771, coal for industry 162); figures in FINDINGS.
+- 2026-11-18 EU28 3h runs resubmitted (jobs 104849 / 104850): the first jobs had solved
+  at 24h, because `snapshot_weightings.csv` was copied with the 24h run's resources and
+  `--rerun-triggers mtime` ignores a changed `clustering.temporal`. Rerun with
+  `--forcerun time_aggregation` (2920 snapshots checked).
 - 2026-11-17 EU28 3h runs submitted (2040 only, overlays `eu28-3h-2040-co2-80`,
   `eu28-3h-2040-co2-90-shed`, fork `bc98d570`): jobs 104059 / 104060.
 - 2026-11-17 EU28 at −80 % in 2040 (overlay `co2-cap-80-2040-eu28`, job 103919):
