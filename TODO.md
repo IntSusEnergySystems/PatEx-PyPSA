@@ -24,8 +24,15 @@ add, or move items to "Done" with the commit.
   imports, no DAC): even with biogas upgrading capture, renewable waste and waste capture,
   about 200 Mt CO2/a of carbon-neutral carbon is missing in 2040 (FINDINGS, run 103825).
   Julien to choose: green e-fuel imports, limited bio imports, PAC 2.0 levers.
-- [ ] **EU28 3h runs** (jobs 104059 −80 %, 104060 −90 % load shedding, 2040 only):
-  check, record sizes, then pypsa2html for all countries (`NEXT_SESSION.md`).
+- [ ] **EU28 3h runs** (jobs 104849 −80 %, 104850 −90 % load shedding, 2040 only;
+  resubmitted 2026-11-18: the first jobs 104059 / 104060 had solved at 24h): check,
+  record sizes, then pypsa2html for all countries (`NEXT_SESSION.md`). −90 % shed run
+  done (104850, 55 min, 137 GB; FINDINGS). Report of the EU28 24h run built locally
+  (pypsa2html `518b584`; not published).
+- [ ] **Nuclear scenarios S1–S4** (user, 2026-11-18): capacities computed outside the model
+  (`private_notes/nuclear_research/scenarios_2026-11-18.py`, planned units with sources);
+  to the model only if Julien / CAN choose one (Q16): planned-units file next to
+  `data/nuclear_fleet.csv` and a `nuclear_fleet` option per scenario.
 - [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
   power and heat); use BFE statistics if CH matters (EU28 runs).
 - [ ] **Code audit #8–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
