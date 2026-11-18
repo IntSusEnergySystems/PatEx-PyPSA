@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-18 Fork `c1adfc33` (merged, not pushed): `nuclear_fleet` places each reactor
+  on the zone whose onshore region contains it. The nearest bus point had put Asco 1-2
+  and Vandellos 2 on Mallorca (3.0 GW in 2030, 2.0 GW in 2040) and Torness 1-2 on
+  Northern Ireland. All current runs have the old placement: rerun needed.
+- 2026-11-18 pypsa2html `3093a7c`: gas (supply generators, pipeline trade), hydrogen
+  pipelines, crude oil and refining, nuclear losses, carbon-neutral import links read
+  on the model; border-link losses outside the node. Country Sankeys of both runs
+  balance except SE01 heat (0.3 TWh, no district heating).
 - 2026-11-18 pypsa2html `fb5fd7c`, `8c1d4b5` (Julien's review of the 24h report): CO2
   sequestration and CO2 pipeline export / import read on the model's links (BE's 27 Mt
   were pipeline exports shown as sequestered); EU-pool carriers (oil, methanol, coal,

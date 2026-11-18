@@ -27,11 +27,13 @@ add, or move items to "Done" with the commit.
 - [ ] **EU28 reports**: 24h −80 % published (pypsa2html `d07a772`); 3h −80 % (job 104849,
   validated: 2920 snapshots, ledger = 24h run, CO2 = cap; FINDINGS) report to build and
   publish next to it. −90 % shed run (104850): diagnostic only, no report.
-- [ ] **Sankeys from the model only** (Julien, 2026-11-18): CO2 trade, EU pools, biomass
-  done; still deduced: fossil gas per country (gas pipelines not read yet), H2 and
-  other secondary trade (residual), final-energy deliveries, nuclear losses from the
-  cost table, oil fossil / synthetic split at study level. Julien sends further report
-  remarks piece by piece.
+- [ ] **Sankeys from the model only** (Julien, 2026-11-18): done for CO2, EU pools,
+  biomass, gas, hydrogen, ammonia, crude oil, nuclear (pypsa2html `3093a7c`). Left:
+  SE01 low-temperature industry heat on decentral heat (0.3 TWh); deliveries to final
+  use are the sum of the final uses (pass-through, not a remainder). Julien sends
+  further report remarks piece by piece.
+- [ ] **Rerun after the nuclear placement fix** (fork `c1adfc33`): reference NWE run
+  (Torness), EU28 runs (Asco, Vandellos on Mallorca); bundle to nic6 first.
 - [ ] **Nuclear scenarios S1–S4** (user, 2026-11-18): capacities computed outside the model
   (`private_notes/nuclear_research/scenarios_2026-11-18.py`, planned units with sources);
   to the model only if Julien / CAN choose one (Q16): planned-units file next to
