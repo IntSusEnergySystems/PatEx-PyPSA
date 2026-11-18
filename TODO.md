@@ -24,11 +24,9 @@ add, or move items to "Done" with the commit.
   imports, no DAC): even with biogas upgrading capture, renewable waste and waste capture,
   about 200 Mt CO2/a of carbon-neutral carbon is missing in 2040 (FINDINGS, run 103825).
   Julien to choose: green e-fuel imports, limited bio imports, PAC 2.0 levers.
-- [ ] **EU28 3h runs** (jobs 104849 −80 %, 104850 −90 % load shedding, 2040 only;
-  resubmitted 2026-11-18: the first jobs 104059 / 104060 had solved at 24h): check,
-  record sizes, then pypsa2html for all countries (`NEXT_SESSION.md`). −90 % shed run
-  done (104850, 55 min, 137 GB; FINDINGS). Report of the EU28 24h run built locally
-  (pypsa2html `518b584`; not published).
+- [ ] **EU28 reports**: 24h −80 % published (pypsa2html `d07a772`); 3h −80 % (job 104849,
+  validated: 2920 snapshots, ledger = 24h run, CO2 = cap; FINDINGS) report to build and
+  publish next to it. −90 % shed run (104850): diagnostic only, no report.
 - [ ] **Nuclear scenarios S1–S4** (user, 2026-11-18): capacities computed outside the model
   (`private_notes/nuclear_research/scenarios_2026-11-18.py`, planned units with sources);
   to the model only if Julien / CAN choose one (Q16): planned-units file next to

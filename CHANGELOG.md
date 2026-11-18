@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-18 EU28 −80 % at 3h (job 104849, 2 h 04, 126 GB) validated; vs 24h: half the
+  utility solar moves to wind and tracking PV, batteries appear, fuels and capture almost
+  unchanged (FINDINGS). Old runs deleted locally and on nic6 (pre-audit NWE, BE-LU-NL,
+  `-was24h` copies; user), with the four old online reports and the PatEx report.
+- 2026-11-18 pypsa2html `d07a772`: renewable waste CHP CC uptake in the GHG attribution,
+  carbon Sankey net = atmosphere in − all uptakes (carbon-neutral import uptakes were
+  missing); run tests now on the NWE reference and the EU28 run (612 passed).
 - 2026-11-18 pypsa2html (local branch `can-climact`, `518b584`, not pushed): Sankey balance
   on the EU28 run, 298 → 4 imbalanced node-years: biomass supply without potential file,
   renewable waste CHP / CC (energy and capture), district solar thermal, decentral heat
