@@ -20,10 +20,10 @@ add, or move items to "Done" with the commit.
   (AT, HU), RO (HU), BG (GR, HU), LV (LT, EE). Replace with national data when found;
   BE first (ground cap binds): Flanders VEKA/VREG and Brussels; PT DGEG UPAC; RO ANRE
   prosumers; SE Energimyndigheten size classes (PxWeb unreachable from the sandbox).
-- [ ] **Audit #7, 2040 infeasible** with `patex.bioenergy: self_sufficient` (no bio
-  imports, no DAC): even with biogas upgrading capture, renewable waste and waste capture,
-  about 200 Mt CO2/a of carbon-neutral carbon is missing in 2040 (FINDINGS, run 103825).
-  Julien to choose: green e-fuel imports, limited bio imports, PAC 2.0 levers.
+- [ ] **Audit #7, pending** (Julien, 2026-11-18): bio self-sufficiency (no bio imports,
+  no DAC) infeasible at −90 % in 2040: EU28 3h shed run 104850 lacks about 337 Mt CO2 of
+  carbon-neutral carbon (FINDINGS); −80 % feasible. Expected to be solved by Climact's
+  new PAC 2.0 scenario (T6): rerun with it before deciding on e-fuel or bio imports.
 - [ ] **EU28 reports**: 24h −80 % published (pypsa2html `d07a772`); 3h −80 % (job 104849,
   validated: 2920 snapshots, ledger = 24h run, CO2 = cap; FINDINGS) report to build and
   publish next to it. −90 % shed run (104850): diagnostic only, no report.
