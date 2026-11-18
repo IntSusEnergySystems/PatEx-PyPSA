@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-18 pypsa2html `fb5fd7c`, `8c1d4b5` (Julien's review of the 24h report): CO2
+  sequestration and CO2 pipeline export / import read on the model's links (BE's 27 Mt
+  were pipeline exports shown as sequestered); EU-pool carriers (oil, methanol, coal,
+  uranium, biomass imports) no longer loop through a country: shortfall from / surplus
+  to the EU pool, imports from outside only on the study-wide Sankey; biomass supply
+  from the model's generators; industry capture as process nodes with their
+  electricity; condensation heat gains (outputs above the fuel's LHV) as inflows.
+  Every country's energy and carbon nodes balance (tested on the NWE and EU28 runs).
 - 2026-11-18 EU28 −80 % at 3h (job 104849, 2 h 04, 126 GB) validated; vs 24h: half the
   utility solar moves to wind and tracking PV, batteries appear, fuels and capture almost
   unchanged (FINDINGS). Old runs deleted locally and on nic6 (pre-audit NWE, BE-LU-NL,

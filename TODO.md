@@ -27,6 +27,11 @@ add, or move items to "Done" with the commit.
 - [ ] **EU28 reports**: 24h −80 % published (pypsa2html `d07a772`); 3h −80 % (job 104849,
   validated: 2920 snapshots, ledger = 24h run, CO2 = cap; FINDINGS) report to build and
   publish next to it. −90 % shed run (104850): diagnostic only, no report.
+- [ ] **Sankeys from the model only** (Julien, 2026-11-18): CO2 trade, EU pools, biomass
+  done; still deduced: fossil gas per country (gas pipelines not read yet), H2 and
+  other secondary trade (residual), final-energy deliveries, nuclear losses from the
+  cost table, oil fossil / synthetic split at study level. Julien sends further report
+  remarks piece by piece.
 - [ ] **Nuclear scenarios S1–S4** (user, 2026-11-18): capacities computed outside the model
   (`private_notes/nuclear_research/scenarios_2026-11-18.py`, planned units with sources);
   to the model only if Julien / CAN choose one (Q16): planned-units file next to
