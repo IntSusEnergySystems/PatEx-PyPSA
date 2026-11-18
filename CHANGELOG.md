@@ -7,6 +7,10 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-18 pypsa2html (local, D26): decentral heat buses shared out by sector pro rata
+  of their loads (agriculture heat, low-temperature industry heat where no district
+  heating): SE01 balances; agriculture heat gets its bus's real fuel mix. Fork docs
+  (industry, agriculture, buildings) say where PyPSA-Eur puts these loads.
 - 2026-11-18 Fork `c1adfc33` (merged, not pushed): `nuclear_fleet` places each reactor
   on the zone whose onshore region contains it. The nearest bus point had put Asco 1-2
   and Vandellos 2 on Mallorca (3.0 GW in 2030, 2.0 GW in 2040) and Torness 1-2 on

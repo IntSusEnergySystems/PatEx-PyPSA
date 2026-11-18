@@ -28,9 +28,8 @@ add, or move items to "Done" with the commit.
   validated: 2920 snapshots, ledger = 24h run, CO2 = cap; FINDINGS) report to build and
   publish next to it. −90 % shed run (104850): diagnostic only, no report.
 - [ ] **Sankeys from the model only** (Julien, 2026-11-18): done for CO2, EU pools,
-  biomass, gas, hydrogen, ammonia, crude oil, nuclear (pypsa2html `3093a7c`). Left:
-  SE01 low-temperature industry heat on decentral heat (0.3 TWh); deliveries to final
-  use are the sum of the final uses (pass-through, not a remainder). Julien sends
+  biomass, gas, hydrogen, ammonia, crude oil, nuclear, decentral heat by sector
+  (pypsa2html D26). Deliveries to final use are the sum of the final uses (pass-through). Julien sends
   further report remarks piece by piece.
 - [ ] **Rerun after the nuclear placement fix** (fork `c1adfc33`): reference NWE run
   (Torness), EU28 runs (Asco, Vandellos on Mallorca); bundle to nic6 first.
