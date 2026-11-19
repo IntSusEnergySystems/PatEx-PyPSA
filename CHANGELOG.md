@@ -7,6 +7,33 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-19 Audit #10 (fork `6ccafec1`, PATEX_PyPSA `9e620d4`, not pushed; run pending):
+  CO2 in the cap's 1990 baseline without a flow in the model (CRF 1.A.1.c coke ovens /
+  other energy industries, 1.B fugitive, 3.G/H liming and urea) added as fixed
+  emissions (`patex.non_modelled_emissions`, true in `config.patex.yaml`): bus
+  `non-modelled emissions`, constant load per country, one link to `co2 atmosphere`, no
+  capture (user: fixed emissions in the CO2 balance rather than a smaller cap). Bundle
+  columns `non-modelled co2 solid fuels` / `fugitive` / `agriculture` (PatEx `others`
+  CO2e × CO2 share of the last inventory year, dataset `elc/power-gaes-additional`;
+  liming + urea CO2); fallback countries: UNFCCC share of the PatEx countries × PatEx EU
+  value. Ledger section. Docs: fork `docs/energy.md`.
+- 2026-11-19 Audit #9 closed (docs only, no model change; user): PatEx's energy-branch
+  own use is not passed. Power-plant own use is in the net efficiencies and refinery fuel
+  in the `oil refining` link loss; refinery gas and electricity, coke ovens, other energy
+  industries and biogas-upgrading electricity are left out (second-order; gas import cap
+  looser by that gas). Electricity grid losses are already modelled (distribution link
+  0.97, endogenous line losses), so PatEx's rate is not added (double count); calibration
+  as a sensitivity in TODO. Q23 to Climact (frozen branches). Fork `docs/energy.md`.
+- 2026-11-18 Audit #8 closed (fork, not pushed): 2030 TYNDP values stay ceilings only
+  (realistic upper bound, not national ambitions; no build rates after 2030, results meant
+  to inform policy; user). Solar of AT, CH, HU, EE, NO had no 2030 cap (EU28 run: CH 92,
+  HU 70, AT 66 GW): now IRENA end-2025 + 5 × mean addition 2023–25 (AT 21.1, CH 15.9,
+  HU 14.7, EE 1.8, NO 1.8 GW; `update_renewables_planned.py --from-csv`, column
+  `solar_source`). Ground-PV potential extended to the 19 other EU28 countries (national
+  farmland rules read 2026-11-18, shares 0.5 % / 1 %, NWE values reproduced exactly).
+  Existing PV rooftop share: national data replace the proxies of SE 0.923, PT 0.482,
+  RO 0.559, SI 0.545, SK 0.550 (BE, LU, NO, HR, BG, LV keep a proxy). Docs:
+  `docs/energy.md`.
 - 2026-11-18 pypsa2html (local, D26): decentral heat buses shared out by sector pro rata
   of their loads (agriculture heat, low-temperature industry heat where no district
   heating): SE01 balances; agriculture heat gets its bus's real fuel mix. Fork docs

@@ -153,3 +153,16 @@ def test_waste_to_energy_on_eu_share_and_factor():
     assert out.at["NO", "fuel"] == pytest.approx(1.5)
     assert out.at["GB", "co2"] == pytest.approx(12.0 * 0.35)
     assert out.at["XX", "fuel"] == 0.0  # no EU source: nothing, not inf
+
+
+def test_non_modelled_co2_share_of_eu_inventory():
+    from patex_pypsa.fallback import trend_non_modelled
+
+    cols = ["non-modelled co2 fugitive", "non-modelled co2 agriculture"]
+    src_c = pd.DataFrame({cols[0]: [4.6, 2.2], cols[1]: [1.3, 0.0]}, index=["GB", "NO"])
+    src_eu = pd.DataFrame({cols[0]: [46.0, 44.0], cols[1]: [10.0, 0.0]}, index=["GB", "NO"])
+    out = trend_non_modelled(src_c, src_eu, pd.Series({cols[0]: 20.0, cols[1]: 5.0}))
+    assert out.at["GB", cols[0]] == pytest.approx(20.0 * 4.6 / 46.0)
+    assert out.at["NO", cols[0]] == pytest.approx(20.0 * 2.2 / 44.0)
+    assert out.at["GB", cols[1]] == pytest.approx(0.65)
+    assert out.at["NO", cols[1]] == 0.0  # no EU source: 0, not NaN
