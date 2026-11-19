@@ -7,6 +7,18 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-19 Audits #12–#21 (low; fork `31922120`, on `develop`): #12 agriculture split
+  of non-IDEES countries by each use's IDEES share (upstream: electricity share for all,
+  ~70 % of GB / NO agriculture energy lost); #13 no upstream CO2 for imported solid
+  biomass (territorial cap); #14 refinery factor converted to the link's input basis
+  (was too high by 1 / (1 − f / ci)); #16 oil cap scope documented (not binding); #17 ledger: EU sums only for
+  EU-level loads, fallback countries on their own rows (also the naphtha feedstock CO2
+  row), refinery checked per output; #18 NO 2030 offshore = National Trends+ 0 by the
+  2030 rule (documented); #19 tracking PV × upstream land factor in the ground-PV cap;
+  #20 cross-border base before brownfield; #21 CO2 intensities over the modelled PatEx
+  countries (bundle `patex_co2_weights_{h}.csv`, re-exported). #15 (onshore potentials)
+  waits for Julien. Nuclear scenario S3 chosen (user): the current `nuclear_fleet`
+  configuration.
 - 2026-11-19 Audit #11 (fork `79cf7bf4`, on `develop`): the LP kept fractions of
   reactors in their extension (2030: none of 31 French 900 MW units whole, trimmed to
   lower the must-run floor). `config.patex.yaml`: `nuclear_fleet.optional_extension:
