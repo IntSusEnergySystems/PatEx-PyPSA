@@ -11,8 +11,10 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   capped per country at JRC ENSPRESO "Reference – Large turbines" (current legal setbacks,
   one method for all; `renewable_limits.onshore_potential_file`), not at national goals
   (circular for a model meant to test plans; DE reported against its 160 GW goal, no
-  exception). 2030: planned caps, present for every modelled country. CH, NO: not in
-  ENSPRESO, PyPSA-Eur potential.
+  exception). 2030: planned caps, present for every modelled country. CH 16.0 GW (BFE
+  Windpotenzial Schweiz 2022), NO 115.5 GW (proxy Sweden, no official potential). Per-node
+  potentials scaled down to the cap (one limit spread over nodes and classes, as offshore;
+  fork `da3d3c02`).
 - 2026-11-19 Audits #12–#21 (low; fork `31922120`, on `develop`): #12 agriculture split
   of non-IDEES countries by each use's IDEES share (upstream: electricity share for all,
   ~70 % of GB / NO agriculture energy lost); #13 no upstream CO2 for imported solid
