@@ -40,9 +40,8 @@ add, or move items to "Done" with the commit.
   (Torness), EU28 runs (Asco, Vandellos on Mallorca); bundle to nic6 first.
 - [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
   power and heat); use BFE statistics if CH matters (EU28 runs).
-- [ ] **Audit #15 onshore wind potentials** (decision Julien): PyPSA-Eur potential vs JRC
-  ENSPRESO "Reference – Large turbines" for all EU28 countries; the EU28 −80 % run builds
-  more than ENSPRESO's reference in DK, DE, AT in 2040 (figures in the private notes).
+- [ ] **Onshore wind of CH and NO after 2030** (audit #15): not in ENSPRESO, PyPSA-Eur's
+  potential kept (no cap); find an official national source (BFE, NVE) if they matter.
 - [ ] **Rerun after audits #11–#21**: bundle (new `patex_co2_weights_{h}.csv`) and both
   repos to nic6; ledger (per-country rows now, refinery per output), log lines `CO2
   intensity over`, `extension investment`.

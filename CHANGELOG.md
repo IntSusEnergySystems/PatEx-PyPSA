@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-19 Audit #15 (fork `c6f98af2`, on `develop`; user): onshore wind after 2030
+  capped per country at JRC ENSPRESO "Reference – Large turbines" (current legal setbacks,
+  one method for all; `renewable_limits.onshore_potential_file`), not at national goals
+  (circular for a model meant to test plans; DE reported against its 160 GW goal, no
+  exception). 2030: planned caps, present for every modelled country. CH, NO: not in
+  ENSPRESO, PyPSA-Eur potential.
 - 2026-11-19 Audits #12–#21 (low; fork `31922120`, on `develop`): #12 agriculture split
   of non-IDEES countries by each use's IDEES share (upstream: electricity share for all,
   ~70 % of GB / NO agriculture energy lost); #13 no upstream CO2 for imported solid
@@ -16,8 +22,7 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   row), refinery checked per output; #18 NO 2030 offshore = National Trends+ 0 by the
   2030 rule (documented); #19 tracking PV × upstream land factor in the ground-PV cap;
   #20 cross-border base before brownfield; #21 CO2 intensities over the modelled PatEx
-  countries (bundle `patex_co2_weights_{h}.csv`, re-exported). #15 (onshore potentials)
-  waits for Julien. Nuclear scenario S3 chosen (user): the current `nuclear_fleet`
+  countries (bundle `patex_co2_weights_{h}.csv`, re-exported). Nuclear scenario S3 chosen (user): the current `nuclear_fleet`
   configuration.
 - 2026-11-19 Audit #11 (fork `79cf7bf4`, on `develop`): the LP kept fractions of
   reactors in their extension (2030: none of 31 French 900 MW units whole, trimmed to
