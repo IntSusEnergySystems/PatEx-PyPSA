@@ -7,7 +7,8 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
-- 2026-11-19 Audit #10 (fork `6ccafec1`, PATEX_PyPSA `9e620d4`, not pushed; run pending):
+- 2026-11-19 Audit #10 (fork `6ccafec1`, PATEX_PyPSA `9e620d4`; merged with #8 and #9 into
+  `master`, not pushed; NWE reference rerun validated, figures in the private notes):
   CO2 in the cap's 1990 baseline without a flow in the model (CRF 1.A.1.c coke ovens /
   other energy industries, 1.B fugitive, 3.G/H liming and urea) added as fixed
   emissions (`patex.non_modelled_emissions`, true in `config.patex.yaml`): bus
