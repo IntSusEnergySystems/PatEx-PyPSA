@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-19 Audit #10 (fork `6ccafec1`, PATEX_PyPSA `9e620d4`, not pushed; run pending):
+  CO2 in the cap's 1990 baseline without a flow in the model (CRF 1.A.1.c coke ovens /
+  other energy industries, 1.B fugitive, 3.G/H liming and urea) added as fixed
+  emissions (`patex.non_modelled_emissions`, true in `config.patex.yaml`): bus
+  `non-modelled emissions`, constant load per country, one link to `co2 atmosphere`, no
+  capture (user: fixed emissions in the CO2 balance rather than a smaller cap). Bundle
+  columns `non-modelled co2 solid fuels` / `fugitive` / `agriculture` (PatEx `others`
+  CO2e × CO2 share of the last inventory year, dataset `elc/power-gaes-additional`;
+  liming + urea CO2); fallback countries: UNFCCC share of the PatEx countries × PatEx EU
+  value. Ledger section. Docs: fork `docs/energy.md`.
 - 2026-11-19 Audit #9 closed (docs only, no model change; user): PatEx's energy-branch
   own use is not passed. Power-plant own use is in the net efficiencies and refinery fuel
   in the `oil refining` link loss; refinery gas and electricity, coke ovens, other energy

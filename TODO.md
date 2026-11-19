@@ -41,7 +41,7 @@ add, or move items to "Done" with the commit.
   `data/nuclear_fleet.csv` and a `nuclear_fleet` option per scenario.
 - [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
   power and heat); use BFE statistics if CH matters (EU28 runs).
-- [ ] **Code audit #10–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
+- [ ] **Code audit #11–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
 - [ ] Sensitivity (audit #9, optional): electricity distribution efficiency calibrated to
   PatEx's grid-loss rate minus the modelled transmission losses (upstream: 0.97;
   modelled losses well below PatEx's, `FINDINGS.md`).
@@ -93,9 +93,9 @@ Each as an option with its data retrieved online (rule + source + date in the fo
   COP and ambient heat.
 - [ ] **T11 Scenario settings (Q16)**: CO₂ target (EU or national), nuclear, CCS, import
   limits. The relative cap's 1990 baseline is the inventory (CO2 only): make the model's
-  total comparable (fork `docs/energy.md`): carbon missing from the physical count (steel
-  coke ovens / blast-furnace gases, fugitive 1.B, refining of exported products), PatEx's
-  CO2e (process emissions) vs CO2-only baseline (audit #10).
+  total comparable (fork `docs/energy.md`): carbon missing from the physical count
+  (blast-furnace gases, refining of exported products), PatEx's CO2e (process emissions)
+  vs CO2-only baseline. Done (audit #10): CRF 1.A.1.c, 1.B, 3.G/H as fixed emissions.
 
 ## Later
 
