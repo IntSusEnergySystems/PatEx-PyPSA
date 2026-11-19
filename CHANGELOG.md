@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-19 Audit #9 closed (docs only, no model change; user): PatEx's energy-branch
+  own use is not passed. Power-plant own use is in the net efficiencies and refinery fuel
+  in the `oil refining` link loss; refinery gas and electricity, coke ovens, other energy
+  industries and biogas-upgrading electricity are left out (second-order; gas import cap
+  looser by that gas). Electricity grid losses are already modelled (distribution link
+  0.97, endogenous line losses), so PatEx's rate is not added (double count); calibration
+  as a sensitivity in TODO. Q23 to Climact (frozen branches). Fork `docs/energy.md`.
 - 2026-11-18 Audit #8 closed (fork, not pushed): 2030 TYNDP values stay ceilings only
   (realistic upper bound, not national ambitions; no build rates after 2030, results meant
   to inform policy; user). Solar of AT, CH, HU, EE, NO had no 2030 cap (EU28 run: CH 92,

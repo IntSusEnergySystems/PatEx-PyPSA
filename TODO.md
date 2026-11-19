@@ -41,7 +41,10 @@ add, or move items to "Done" with the commit.
   `data/nuclear_fleet.csv` and a `nuclear_fleet` option per scenario.
 - [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
   power and heat); use BFE statistics if CH matters (EU28 runs).
-- [ ] **Code audit #9–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
+- [ ] **Code audit #10–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
+- [ ] Sensitivity (audit #9, optional): electricity distribution efficiency calibrated to
+  PatEx's grid-loss rate minus the modelled transmission losses (upstream: 0.97;
+  modelled losses well below PatEx's, `FINDINGS.md`).
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
   resolution removes batteries and distorts solar, `REPORT_REVIEW.md`), then publish.
 - [ ] Options for later runs: cold-year sensitivity (2010) for heating peaks; NESO embedded

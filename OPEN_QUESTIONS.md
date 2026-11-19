@@ -65,6 +65,13 @@ the sector doc and deleting it here.
   twice) or does it include something else? No effect on the model since the ammonia
   route is optimised (PyPSA-Eur computes the reforming CO2), but it matters for PatEx's
   own totals.
+- **Q23 Energy-branch own use frozen (2026-11-19, audit #9).** In
+  `elc_energy-sankey-detailed`, the own use of coke ovens and blast furnaces (`CO-BF-fec`)
+  and of the other energy industries (`other-energy-industries-fec`: extraction, mines, …)
+  is the same in every year 2021–2050, although fossil extraction and blast-furnace steel
+  decline in the scenario. Intended (kept at the base year) or a missing link to the
+  activity? Not passed to PyPSA-Eur (fork `docs/energy.md`), so it matters for PatEx's own
+  balances and emissions only.
 - **Q15 PAC 2.0 lever file (T6)** → `runs/pac2/patex/levers.json` (runs use levers = 2).
 - **Q17 Fossil imports and domestic production (T29).** For gas and coal, PatEx imports
   `demand × energy-net-import-refineries[%]` and books the rest as primary production,
