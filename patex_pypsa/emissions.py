@@ -208,3 +208,74 @@ def refinery_co2_intensity(tables: dict[str, pd.DataFrame], horizon: int) -> flo
     if out <= 0:
         raise ValueError(f"no PatEx refinery output in {horizon}")
     return em / out
+
+
+#: Emissions of the 1990 inventory scope with no flow in PyPSA-Eur (audit #10): bundle
+#: column → (PatEx run variable, dimension, values). PatEx's energy-sector ``others``
+#: are CO2e (CO2 + CH4 + N2O, ``energy_supply.carbon.other_emissions``); agriculture
+#: liming and urea are CO2.
+OTHERS = "elc_emissions-by-way-of-prod[MtCO2e]"
+AGRICULTURE = "agr_emissions-by-emissions-type-gaes[MtCO2e]"
+NON_MODELLED = {
+    "non-modelled co2 solid fuels": "solid-fuel-manufacturing",  # CRF 1.A.1.c
+    "non-modelled co2 fugitive": "fugitive",  # CRF 1.B
+}
+NON_MODELLED_AGRICULTURE = {
+    "non-modelled co2 agriculture": ["3G-liming", "3H-urea-application"],  # CRF 3.G, 3.H
+}
+NON_MODELLED_COLUMNS = [*NON_MODELLED, *NON_MODELLED_AGRICULTURE]
+INVENTORY = "co2[Mt]"
+
+
+def load_other_energy_inventory(dataset: str, countries: list[str]) -> pd.DataFrame:
+    """PatEx's inventory CO2 of the energy-sector ``others`` (``elc/power-gaes-additional``,
+    historical years): ``Country, Years, way-of-production, co2[Mt]``."""
+    from patex.core.data import OTS_ONLY
+    from patex.core.dataset import Dataset
+
+    ds = Dataset(dataset, country_filter="|".join(countries), max_year=2050, levers={})
+    df = ds.load("elc", "power-gaes-additional", OTS_ONLY)
+    df = df[df["gaes"] == "CO2"]
+    df = df.groupby(["Country", "Years", "way-of-production"], as_index=False)[
+        "power-gaes-additional[Gt]"
+    ].sum()
+    df[INVENTORY] = df.pop("power-gaes-additional[Gt]") * 1000.0
+    return df
+
+
+def non_modelled_co2(
+    tables: dict[str, pd.DataFrame], inventory: pd.DataFrame, horizon: int
+) -> pd.DataFrame:
+    """CO2 [Mt] per country of the inventory items PyPSA-Eur has no flow for (audit #10):
+    solid fuel manufacturing (coke ovens…, CRF 1.A.1.c), fugitive (1.B), agricultural
+    liming and urea (3.G, 3.H).
+
+    PatEx scales each gas of the energy-sector ``others`` on the refinery emissions
+    with the last inventory year's ratio, and reports their CO2e sum. The CO2 part at
+    the horizon = CO2e × the CO2 share of that last year (inventory CO2 / PatEx CO2e,
+    per country and item): exact while the refineries' gas mix stays as it was.
+    """
+    others = tables[OTHERS]
+    last = int(inventory["Years"].max())
+    inv = inventory[inventory["Years"] == last].set_index(["Country", "way-of-production"])[
+        INVENTORY
+    ]
+
+    def by_item(year: int) -> pd.Series:
+        t = others[others["Years"] == year]
+        return t.groupby(["Country", "way-of-production"])[OTHERS].sum()
+
+    base = by_item(last)
+    share = (inv.reindex(base.index) / base.where(base > 0)).fillna(1.0).clip(0.0, 1.0)
+    co2 = by_item(horizon)
+    co2 = (co2 * share.reindex(co2.index).fillna(1.0)).unstack(fill_value=0.0)
+    out = pd.DataFrame(
+        {col: co2[wop] if wop in co2 else 0.0 for col, wop in NON_MODELLED.items()},
+        index=co2.index,
+    )
+    agr = tables[AGRICULTURE]
+    for col, types in NON_MODELLED_AGRICULTURE.items():
+        a = agr[(agr["Years"] == horizon) & (agr["gaes"] == "CO2") & agr["emission-type"].isin(types)]
+        out = out.reindex(out.index.union(a["Country"].unique()))
+        out[col] = a.groupby("Country")[AGRICULTURE].sum().reindex(out.index).fillna(0.0)
+    return out.fillna(0.0)[NON_MODELLED_COLUMNS]

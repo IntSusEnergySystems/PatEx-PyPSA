@@ -25,6 +25,9 @@ it like a PatEx country. Rules (user, 2026-11-12):
 - **Waste-to-energy** (non-renewable waste in power and heat plants): the
   country's share of the EU in Eurostat's input to electricity and heat generation,
   applied to PatEx's EU fuel; CO2 at PatEx's EU factor.
+- **Non-modelled CO2** (audit #10: coke ovens and other energy industries, fugitive,
+  agricultural liming and urea): the country's share of the EU in the UNFCCC inventory
+  (CRF 1.A.1.c, 1.B, 3.G + 3.H; same year on both sides) × PatEx's EU value.
 - **Industry** places the country relative to the EU in one source (Eurostat energy
   balances, UNFCCC inventory), same year on both sides, and applies that to PatEx's
   EU values: ``x_c(h) = x_EU,PatEx(h) × src_c / src_EU``. This keeps PatEx's carrier
@@ -300,6 +303,20 @@ def trend_waste_to_energy(
     fuel = fuel.where(src_eu.reindex(src_c.index) > 0, 0.0).fillna(0.0)
     factor = eu_co2 / eu_fuel if eu_fuel > 0 else 0.0
     return pd.DataFrame({"fuel": fuel, "co2": fuel * factor})
+
+
+def trend_non_modelled(
+    src_c: pd.DataFrame, src_eu: pd.DataFrame, eu_h: pd.Series
+) -> pd.DataFrame:
+    """Non-modelled CO2 [Mt] of the countries of ``src_c`` (audit #10): per column,
+    PatEx's EU value at the horizon (``eu_h``) × the country's share of the EU in the
+    inventory (``src_c`` / ``src_eu``, same year, rows = countries); no EU source: 0."""
+    out = pd.DataFrame(index=src_c.index)
+    for col in src_c.columns:
+        den = src_eu[col].reindex(src_c.index)
+        share = (src_c[col] / den.where(den > 0)).fillna(0.0)
+        out[col] = float(eu_h.get(col, 0.0)) * share
+    return out
 
 
 def trend_parameters(

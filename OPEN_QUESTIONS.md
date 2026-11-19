@@ -93,8 +93,9 @@ the sector doc and deleting it here.
   import limits (electricity and per fuel), cross-border capacities (TYNDP?). The relative
   cap's 1990 baseline is the CO2-only inventory; the model counts physical carbon (no CRF
   calibration, see the fork's `docs/energy.md`), so the scope differs on refining of
-  exported products, steel coke ovens / blast-furnace gases, fugitive emissions, PatEx's
-  CO2e process emissions, plastics end of life, bunkers. A strict cap on a few countries
+  exported products, blast-furnace gases, PatEx's CO2e process emissions, bunkers
+  (coke ovens / other energy industries, fugitive, liming and urea: fixed emissions since
+  audit #10; plastics end of life aligned, audit #2). A strict cap on a few countries
   can be infeasible (BE-LU-NL 2030, T20).
 
 ## Ours

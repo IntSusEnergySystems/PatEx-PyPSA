@@ -394,6 +394,22 @@ if "waste to energy fuel" in bundles["parameters"] and len(wte_stores):
     hvc_air = n.links.index[n.links.carrier == "HVC to air"]
     print(f"  HVC to air links: {len(hvc_air)} (0 expected with patex.waste_to_energy)")
 
+# Non-modelled emissions (patex.non_modelled_emissions, audit #10): fixed CO2 per
+# country vs the bundle (GB / NO / other fallback countries: EU trend, not in the bundle)
+nm_cols = [c for c in bundles["parameters"].columns if c.startswith("non-modelled co2")]
+nm = n.loads[n.loads.carrier == "non-modelled emissions"]
+if nm_cols and len(nm):
+    w = n.snapshot_weightings.generators
+    got = -n.get_switchable_as_dense("Load", "p_set")[nm.index].multiply(w, axis=0).sum()
+    got = got.groupby(nm.index.str[:2]).sum() / 1e6 / nyears
+    want = bundles["parameters"][nm_cols].sum(axis=1)
+    print("\nNon-modelled emissions [MtCO2/a]: country, network, PatEx (CRF 1.A.1.c + 1.B + 3.G/H)")
+    for c in sorted(got.index):
+        print(f"  {c:4s} {got[c]:8.3f} {want.get(c, float('nan')):8.3f}")
+    print(f"  total {got.sum():.3f}; links to co2 atmosphere: "
+          f"{(n.links.carrier == 'non-modelled emissions').sum()} (1 expected), "
+          "no capture link expected")
+
 # CO2 intensity of the links burning each fuel
 co2 = pd.read_csv(inputs / f"patex_co2_intensity_{args.horizon}.csv", index_col=0)["CO2 intensity"]
 fuel_links = {

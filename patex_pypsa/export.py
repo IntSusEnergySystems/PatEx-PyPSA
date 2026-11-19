@@ -36,6 +36,7 @@ from .emissions import (
     co2_intensity,
     fossil_energy,
     industry_factor,
+    non_modelled_co2,
     refinery_co2_intensity,
     waste_to_energy,
 )
@@ -269,6 +270,7 @@ def export_coupling_dir(
     heat_technologies: pd.DataFrame | None = None,
     levers_default: float | None = None,
     levers_file: str | Path | None = None,
+    other_energy_inventory: pd.DataFrame | None = None,
 ) -> Path:
     """Write ``<coupling_dir>/pypsa_inputs`` for ``horizons``.
 
@@ -282,6 +284,11 @@ def export_coupling_dir(
     or the ``dataset`` with the levers of the PatEx run (``levers_default`` and / or
     ``levers_file``, as for ``patex run``). Without them, no heating efficiencies are
     written and the district heat share stays on the final-energy base.
+
+    The CO2 of inventory items without a flow in PyPSA-Eur (audit #10) needs PatEx's
+    inventory of the energy-sector ``others`` (``emissions.load_other_energy_inventory``):
+    pass it as ``other_energy_inventory`` or give the ``dataset``; without either, no
+    ``non-modelled co2`` columns are written.
     """
     coupling_dir = Path(coupling_dir)
     mappings_dir = Path(mappings_dir) if mappings_dir else default_mappings_dir()
@@ -350,6 +357,12 @@ def export_coupling_dir(
             1.0 if levers_default is None else levers_default,  # patex run's default
             levers_file,
         )
+    if other_energy_inventory is None and dataset:
+        from .emissions import load_other_energy_inventory
+
+        other_energy_inventory = load_other_energy_inventory(dataset, patex_countries)
+    if other_energy_inventory is None:
+        logger.warning("no PatEx inventory of energy-sector others: no non-modelled CO2")
     if heat_technologies is not None:
         heat_technologies.to_csv(
             out_dir / "patex_heat_technologies.csv", index=False, float_format="%.6f"
@@ -389,6 +402,12 @@ def export_coupling_dir(
             par["waste to energy renewable fuel"] = (
                 wte["fuel_res"].reindex(par.index).fillna(0.0)
             )
+        if other_energy_inventory is not None:
+            # inventory items without a flow in PyPSA-Eur (audit #10), MtCO2
+            nm = non_modelled_co2(tables, other_energy_inventory, h).rename(index=country_map)
+            par = wides["parameters"]
+            for col in nm.columns:
+                par[col] = nm[col].reindex(par.index).fillna(0.0)
         for target, wide in wides.items():
             wide.to_csv(out_dir / f"{TARGET_FILES[target]}_{h}.csv", float_format="%.6f")
 
@@ -401,7 +420,7 @@ def export_coupling_dir(
         "agriculture_shares_sha256": sha256(mappings_dir / AGRICULTURE_SHARES_FILE),
         "countries": sorted(long["country"].unique()),
         "horizons": horizons,
-        "units": "TWh/a; process emissions MtCO2e/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; heating efficiencies [-] (useful / final)",
+        "units": "TWh/a; process emissions MtCO2e/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; non-modelled co2 * MtCO2/a; heating efficiencies [-] (useful / final)",
         "co2_factors": dataset or ("given" if co2_factors is not None else None),
         "heating_efficiencies": (
             {"dataset": dataset, "levers_default": levers_default,
