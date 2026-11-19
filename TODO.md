@@ -12,6 +12,9 @@ add, or move items to "Done" with the commit.
 
 - [ ] **Rerun after audit #8 + nuclear placement fix**: NWE reference and EU28 −80 % (24h,
   3h) on nic6 with the new 2030 solar caps, EU28 ground-PV caps and rooftop shares.
+  EU28 reruns also carry audit #11 (fork `79cf7bf4`: every nuclear extension kept whole,
+  LTO cost in the reported costs; check the log line `extension investment` and the
+  nuclear capex).
 
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,
@@ -41,7 +44,7 @@ add, or move items to "Done" with the commit.
   `data/nuclear_fleet.csv` and a `nuclear_fleet` option per scenario.
 - [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
   power and heat); use BFE statistics if CH matters (EU28 runs).
-- [ ] **Code audit #11–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
+- [ ] **Code audit #12–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
 - [ ] Sensitivity (audit #9, optional): electricity distribution efficiency calibrated to
   PatEx's grid-loss rate minus the modelled transmission losses (upstream: 0.97;
   modelled losses well below PatEx's, `FINDINGS.md`).

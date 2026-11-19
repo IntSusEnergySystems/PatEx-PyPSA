@@ -7,6 +7,15 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-19 Audit #11 (fork `79cf7bf4`, on `develop`): the LP kept fractions of
+  reactors in their extension (2030: none of 31 French 900 MW units whole, trimmed to
+  lower the must-run floor). `config.patex.yaml`: `nuclear_fleet.optional_extension:
+  false` (every reactor runs its whole extension; extension or not = nuclear scenario
+  S1–S4) and new key `extension_investment: 737` EUR2025/kW_e (NEA Projected Costs of
+  Generating Electricity 2020, USD2018 700/kW_e central, ECB rate, euro-area HICP),
+  annualised over 10 years at 7 % on top of the fixed O&M; fixed capacity, so only the
+  reported costs change (user: cost in the results). Myopic "cannot come back" rule never
+  binds with 10-year steps (documented). Fork `docs/energy.md`.
 - 2026-11-19 Audit #10 (fork `6ccafec1`, PATEX_PyPSA `9e620d4`; merged with #8 and #9 into
   `master`, not pushed; NWE reference rerun validated, figures in the private notes):
   CO2 in the cap's 1990 baseline without a flow in the model (CRF 1.A.1.c coke ovens /
