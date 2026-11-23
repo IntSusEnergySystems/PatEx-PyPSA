@@ -12,8 +12,12 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   load and weather 2023, GB on DUKES), new section `existing_only`: power, grid and
   heating frozen at existing capacity (`scripts/_existing_only.py`), IRENA Renewable
   Energy Statistics 2026 (2024-2025 MW, `data/renewable_capacities_2025.csv`) in place of
-  IRENASTAT's, CO2 at the 2025 EUA average 74 EUR/t (ESMA 2026) on the atmosphere store,
-  no cap, load shedding as backstop. Fork `docs/existing_2025.md`.
+  IRENASTAT's, CO2 at the 2025 EUA average 74 EUR/t (ESMA 2026), no cap, load
+  shedding as backstop. Then (user: price rather than cap, ETS scope): the price is
+  charged on the emitting links of the ETS sectors only (aviation 0.39, shipping 0.45,
+  buildings / road / agriculture / waste incineration 0), and plastics end of life
+  follows the inventory (2023 non-renewable waste burned for energy, Eurostat / DUKES /
+  BFE, IPCC factors, must-burn in waste CHPs). Fork `docs/existing_2025.md`.
 - 2026-11-23 International shipping fuel mix from the IEA NZE (user; fork and bundle, on
   `develop`): `patex.shipping_override` (`scripts/_shipping_override.py`, `add_shipping`)
   splits PatEx's international bunkers (all fuels) by the IEA Net Zero Roadmap 2023
