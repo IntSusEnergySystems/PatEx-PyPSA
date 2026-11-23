@@ -16,6 +16,9 @@ add, or move items to "Done" with the commit.
   also with the nuclear fleet without the 4-year rule (fork, 2026-11-23: 2040 +24.7 GW)
   and the IEA NZE shipping mix (`patex.shipping_override`, 2026-11-23; check the log line
   `patex.shipping_override`, the ledger's shipping rows and shares, NH3 / gas balances).
+- [ ] **Base-year run 2025** (`config/config.existing2025.yaml`): dry run and build on
+  nic6 (2026-11-23), then solve and compare with 2025 statistics (generation by fuel,
+  CO2 of power, prices); check load shedding is 0.
 - [ ] **S2 scenario**: `patex/S2-enhanced.pkl` is EU27-only (no country rows, no lever
   settings); the link needs a 25-country run (`--levers-file` with S2's levers) or a
   per-country S2 pickle (asked 2026-11-23).

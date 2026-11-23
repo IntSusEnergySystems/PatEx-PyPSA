@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-23 Base-year run 2025 on existing capacities (user; fork, on `develop`):
+  `config/config.existing2025.yaml`, no PatEx, upstream demand (energy totals 2023,
+  load and weather 2023, GB on DUKES), new section `existing_only`: power, grid and
+  heating frozen at existing capacity (`scripts/_existing_only.py`), IRENA Renewable
+  Energy Statistics 2026 (2024-2025 MW, `data/renewable_capacities_2025.csv`) in place of
+  IRENASTAT's, CO2 at the 2025 EUA average 74 EUR/t (ESMA 2026) on the atmosphere store,
+  no cap, load shedding as backstop. Fork `docs/existing_2025.md`.
 - 2026-11-23 International shipping fuel mix from the IEA NZE (user; fork and bundle, on
   `develop`): `patex.shipping_override` (`scripts/_shipping_override.py`, `add_shipping`)
   splits PatEx's international bunkers (all fuels) by the IEA Net Zero Roadmap 2023
