@@ -12,7 +12,8 @@ add, or move items to "Done" with the commit.
 
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
   #11–#21 validated 2026-11-23 (jobs 106466 / 106467; ground-PV caps bind in every
-  country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h).
+  country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h), now
+  also with the nuclear fleet without the 4-year rule (fork, 2026-11-23: 2040 +24.7 GW).
 
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,

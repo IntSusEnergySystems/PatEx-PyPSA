@@ -7,6 +7,11 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-23 Nuclear fleet without the 4-year rule (user; fork, on `develop`):
+  `nuclear_fleet.min_remaining_years: 0` in `config.patex.yaml`, so a reactor counts at
+  every horizon it still runs after (fork default stays 4). From `data/nuclear_fleet.csv`
+  (net GW, EU28 + CH + NO): 2030 98.3 → 100.5, 2040 54.5 → 79.1 (26 units ending
+  2041–2044, mostly French 900 MW), 2050 18.4 → 22.4. Needs the reruns.
 - 2026-11-23 Audits #11–#21 and #15 validated and merged into `master` (fork `9c483c39`,
   PATEX_PyPSA `ee2bdcd`), pushed with the user's go: EU28 −80 % 3h 2040-only run (nic6 jobs
   106466 / 106467) optimal, ledger = bundle on every PatEx row, fallback countries on their
