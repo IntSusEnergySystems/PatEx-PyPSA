@@ -111,6 +111,57 @@ def co2_intensity(energy: pd.DataFrame, factors: pd.DataFrame, horizon: int) -> 
     return pd.Series(out, name="CO2 intensity").rename_axis("carrier")
 
 
+def co2_weights(
+    energy: pd.DataFrame,
+    factors: pd.DataFrame,
+    tables: dict[str, pd.DataFrame],
+    horizon: int,
+) -> pd.DataFrame:
+    """Per country: fossil final energy ``<carrier> TWh`` and its CO2 ``<carrier> MtCO2``
+    per PyPSA-Eur carrier, refinery ``oil refining MtCO2`` (before capture) and
+    ``oil refining TWh`` (output), so that a run can weight the intensities over the
+    countries it models (audit #21; ``weighted_co2_intensity``)."""
+    e = energy[energy["Years"] == horizon]
+    merged = e.merge(factors, on=["Country", "sector", "energy-carrier"], how="left")
+    merged["MtCO2"] = merged["TWh"] * merged[FACTOR].fillna(0.0)
+    cols = {}
+    for carrier, fuels in PYPSA_CARRIERS.items():
+        sel = merged[merged["energy-carrier"].isin(fuels)]
+        cols[f"{carrier} TWh"] = sel.groupby("Country")["TWh"].sum()
+        cols[f"{carrier} MtCO2"] = sel.groupby("Country")["MtCO2"].sum()
+    em = tables[REFINERY_EMISSIONS]
+    em = em[
+        (em["Years"] == horizon)
+        & (em["emissions-or-capture"] == "emissions")
+        & (em["module"] == "elc")
+        & (em["sector"] == "refineries")
+    ]
+    out = tables[REFINERY_OUTPUT]
+    out = out[
+        (out["Years"] == horizon)
+        & (out["way-of-production"] == "refineries-oil")
+        & (out["energy-carrier"] == "liquid")
+    ]
+    cols["oil refining MtCO2"] = em.groupby("Country")[REFINERY_EMISSIONS].sum()
+    cols["oil refining TWh"] = out.groupby("Country")[REFINERY_OUTPUT].sum()
+    return pd.DataFrame(cols).fillna(0.0).rename_axis("country")
+
+
+def weighted_co2_intensity(
+    weights: pd.DataFrame, countries: list[str], fallback: pd.Series
+) -> pd.Series:
+    """CO2 intensities [tCO2/MWh] over ``countries`` (the PatEx countries of a run):
+    Σ MtCO2 / Σ TWh per carrier and for ``oil refining`` (per MWh of output). A carrier
+    the countries do not use keeps its ``fallback`` value (the bundle's, all countries)."""
+    w = weights.reindex([c for c in countries if c in weights.index])
+    out = fallback.copy()
+    for carrier in [*PYPSA_CARRIERS, "oil refining"]:
+        twh = w.get(f"{carrier} TWh", pd.Series(dtype=float)).sum()
+        if twh > 0:
+            out[carrier] = w[f"{carrier} MtCO2"].sum() / twh
+    return out
+
+
 def industry_factor(factors: pd.DataFrame, carrier: str) -> pd.Series:
     """Country → PatEx industry CO2 factor of ``carrier`` [tCO2/MWh = MtCO2/TWh]."""
     f = factors[(factors["sector"] == "ind") & (factors["energy-carrier"] == carrier)]

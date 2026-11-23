@@ -10,14 +10,15 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
-- [ ] **Rerun after audit #8 + nuclear placement fix**: NWE reference and EU28 −80 % (24h,
-  3h) on nic6 with the new 2030 solar caps, EU28 ground-PV caps and rooftop shares.
+- [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
+  #11–#21 validated 2026-11-23 (jobs 106466 / 106467; ground-PV caps bind in every
+  country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h).
 
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,
   2021–2040 / 2041–2060 vs 1995–2014), possibly seasonal shifts.
 - [ ] **T5 Push**: only with the user's written consent in the chat (`master` and
-  `develop` last merged and pushed 2026-11-16, user's go).
+  `develop` last merged and pushed 2026-11-23, user's go).
 - [ ] **Audit #6 proxies** (borrowing accepted, user 2026-11-18): BE (NL), LU (DE), NO
   (FI), HR (AT, HU), BG (GR, HU), LV (LT, EE) still borrow a similar country's share.
   Replace with national data if found; BE first (ground cap binds): IEA PVPS NSR
@@ -35,13 +36,13 @@ add, or move items to "Done" with the commit.
   further report remarks piece by piece.
 - [ ] **Rerun after the nuclear placement fix** (fork `c1adfc33`): reference NWE run
   (Torness), EU28 runs (Asco, Vandellos on Mallorca); bundle to nic6 first.
-- [ ] **Nuclear scenarios S1–S4** (user, 2026-11-18): capacities computed outside the model
-  (`private_notes/nuclear_research/scenarios_2026-11-18.py`, planned units with sources);
-  to the model only if Julien / CAN choose one (Q16): planned-units file next to
-  `data/nuclear_fleet.csv` and a `nuclear_fleet` option per scenario.
 - [ ] **CH waste-to-energy**: 0 in the model (Eurostat has no Swiss input of waste to
   power and heat); use BFE statistics if CH matters (EU28 runs).
-- [ ] **Code audit #11–#21** (`AUDIT_2026-11-12.md`), one at a time with Julien.
+- [ ] **NO onshore potential** (audit #15): proxy Sweden (115.5 GW); replace if NVE
+  publishes a national technical potential.
+- [ ] **Rerun after audits #11–#21**: bundle (new `patex_co2_weights_{h}.csv`) and both
+  repos to nic6; ledger (per-country rows now, refinery per output), log lines `CO2
+  intensity over`, `extension investment`.
 - [ ] Sensitivity (audit #9, optional): electricity distribution efficiency calibrated to
   PatEx's grid-loss rate minus the modelled transmission losses (upstream: 0.97;
   modelled losses well below PatEx's, `FINDINGS.md`).

@@ -12,6 +12,7 @@ Layout (mirrors TIMES_PyPSA's ``<coupling_dir>``)::
         ├── patex_heat_technologies.csv    # PatEx heating efficiencies and technology mix used (dataset, levers of the run)
         ├── patex_supply_{h}.csv           # country × fuel gross imports, domestic production [TWh/a]
         ├── patex_co2_intensity_{h}.csv    # PyPSA-Eur carrier → CO2 intensity [tCO2/MWh], + oil refining
+        ├── patex_co2_weights_{h}.csv      # per country: fossil TWh and CO2 per carrier, refinery CO2 / output
         ├── patex_co2_factors.csv          # PatEx factors used (sector, fuel) [tCO2/MWh]
         ├── patex_demands_long.csv         # every horizon, long format, for QA
         ├── sankey_flows.csv               # fuel → sector → PyPSA-Eur input [TWh], for the report
@@ -34,6 +35,7 @@ from . import __version__
 from .agriculture import split_agriculture
 from .emissions import (
     co2_intensity,
+    co2_weights,
     fossil_energy,
     industry_factor,
     non_modelled_co2,
@@ -380,6 +382,10 @@ def export_coupling_dir(
             intensity = co2_intensity(energy, co2_factors, h)
             intensity["oil refining"] = refinery_co2_intensity(tables, h)
             intensity.to_csv(out_dir / f"patex_co2_intensity_{h}.csv", float_format="%.6f")
+            # per-country weights: the run re-weights over its modelled countries (audit #21)
+            co2_weights(energy, co2_factors, tables, h).rename(index=country_map).to_csv(
+                out_dir / f"patex_co2_weights_{h}.csv", float_format="%.6f"
+            )
         heat_eff = None
         if heat_technologies is not None:
             # PatEx useful / final heat per country (audit #4); the final heat must be

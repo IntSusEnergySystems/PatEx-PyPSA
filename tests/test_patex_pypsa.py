@@ -201,6 +201,58 @@ def test_co2_intensity_weights_factors_by_patex_energy():
         co2_intensity(energy.assign(sector="agr"), factors, 2030)
 
 
+def test_co2_intensity_over_the_modelled_countries():
+    """Per-country weights re-weighted over the countries of a run (audit #21): the
+    full set gives the bundle's intensity, a subset its own; unused carriers keep
+    the fallback."""
+    from patex_pypsa.emissions import (
+        REFINERY_EMISSIONS,
+        REFINERY_OUTPUT,
+        co2_intensity,
+        co2_weights,
+        refinery_co2_intensity,
+        weighted_co2_intensity,
+    )
+
+    energy = pd.DataFrame(
+        {
+            "Country": ["BE", "BE", "FR"],
+            "Years": 2030,
+            "sector": "tra",
+            "energy-carrier": ["liquid-ff-diesel", "gaseous-ff-natural", "liquid-ff-diesel"],
+            "TWh": [3.0, 2.0, 1.0],
+        }
+    )
+    factors = pd.DataFrame(
+        {
+            "Country": ["BE", "BE", "FR"],
+            "sector": "tra",
+            "energy-carrier": ["liquid-ff-diesel", "gaseous-ff-natural", "liquid-ff-diesel"],
+            "tCO2/MWh": [0.26, 0.20, 0.30],
+        }
+    )
+    tables = {
+        REFINERY_EMISSIONS: pd.DataFrame(
+            {"Country": ["BE", "FR"], "Years": 2030, "emissions-or-capture": "emissions",
+             "module": "elc", "sector": "refineries", REFINERY_EMISSIONS: [1.0, 3.0]}
+        ),
+        REFINERY_OUTPUT: pd.DataFrame(
+            {"Country": ["BE", "FR"], "Years": 2030, "way-of-production": "refineries-oil",
+             "energy-carrier": "liquid", REFINERY_OUTPUT: [100.0, 100.0]}
+        ),
+    }
+    full = co2_intensity(energy, factors, 2030)
+    full["oil refining"] = refinery_co2_intensity(tables, 2030)
+    w = co2_weights(energy, factors, tables, 2030)
+    both = weighted_co2_intensity(w, ["BE", "FR"], full)
+    assert both.drop("coal").to_dict() == pytest.approx(full.drop("coal").to_dict())
+    be = weighted_co2_intensity(w, ["BE", "GB"], full)  # GB: not in PatEx, ignored
+    assert be["oil"] == pytest.approx(0.26)
+    assert be["oil refining"] == pytest.approx(0.01)
+    assert be["coal"] is full["coal"] or pd.isna(be["coal"]) and pd.isna(full["coal"])  # unused: fallback
+    assert weighted_co2_intensity(w, ["FR"], full)["gas"] == full["gas"]
+
+
 @pytest.mark.skipif(not SYNTHETIC_RUN.exists(), reason="no synthetic PatEx run (patex/xx.pkl)")
 def test_canonical_rules_on_synthetic_run(tmp_path):
     tables = load_patex_tables(SYNTHETIC_RUN)
@@ -238,6 +290,8 @@ def test_canonical_rules_on_synthetic_run(tmp_path):
     ci = pd.read_csv(out / "patex_co2_intensity_2030.csv", index_col=0)["CO2 intensity"]
     assert ci.drop("oil refining").to_dict() == pytest.approx({"gas": 0.3, "oil": 0.3, "coal": 0.3})
     assert ci["oil refining"] > 0
+    w = pd.read_csv(out / "patex_co2_weights_2030.csv", index_col=0)
+    assert {"oil TWh", "oil MtCO2", "oil refining MtCO2", "oil refining TWh"} <= set(w.columns)
     with pytest.raises(ValueError, match="horizon 2033"):
         export_coupling_dir(tmp_path, SYNTHETIC_RUN, [2033], allow_negative=True)
 

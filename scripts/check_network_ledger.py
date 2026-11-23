@@ -6,7 +6,8 @@
 Run in the pixi env of PyPSA-Eur (needs pypsa). For each PatEx country of the network,
 compares the annual exogenous loads [TWh/a, process emissions MtCO2/a] with the bundle.
 Loads that PyPSA-Eur aggregates at EU level (``regional_oil_demand: false``) are
-compared with the sum over the PatEx countries of the network. ``ratio`` should be 1
+compared with the sum over the PatEx countries of the network (+ the EU-level load);
+countries without PatEx data are listed on their own (``nan`` PatEx value). ``ratio`` should be 1
 except where noted. Then: CO2 intensities of the fuel links, EV fleet (charger
 capacity / charge rate), district heating share of the building heat loads, district
 heat [TWh] against PatEx's (audit #4) and district heating loss rate. Building heat is
@@ -206,12 +207,18 @@ for name, (carriers, bundle, expression, note) in CHECKS.items():
     if name == "process emissions":  # a negative load on the process emissions bus
         network = -network
     patex = signed_sum(bundles[bundle], expression)
-    eu_level = network.drop(countries, errors="ignore").sum() > 0
-    if eu_level:  # aggregated at EU level: compare the sums
-        rows.append((name, "EU", network.sum(), patex.reindex(countries).sum(), note))
+    # only loads located at "EU" are aggregated; loads of countries without PatEx data
+    # (GB, NO... fallback, EU trend) are listed on their own, never mixed into the
+    # PatEx comparison (audit #17)
+    if network.get("EU", 0.0) != 0:  # aggregated at EU level: compare the sums
+        total = network.reindex([*countries, "EU"]).fillna(0.0).sum()
+        rows.append((name, "EU", total, patex.reindex(countries).sum(), note))
     else:
         for ct in countries:
             rows.append((name, ct, network.get(ct, 0.0), patex.get(ct, 0.0), note))
+    for ct in network.index.difference([*countries, "EU"]):
+        if network[ct] != 0:
+            rows.append((name, ct, network[ct], float("nan"), "fallback country, not in PatEx"))
 
 heat = [c for c in loads.index if c.endswith(" heat") and not c.startswith("agriculture")]
 has_patex_eff = "total residential space efficiency" in bundles["parameters"]
@@ -229,7 +236,9 @@ if (args.heating_efficiencies or has_patex_eff) and heat:
 # CO2 released by the naphtha link (steam cracker share of the naphtha carbon)
 naphtha = n.links.index[n.links.carrier == "naphtha for industry"]
 if len(naphtha) and "naphtha for industry" in loads.index:
-    feedstock_co2 = (n.links.loc[naphtha, "efficiency2"].mean() * loads.loc["naphtha for industry"]).sum()
+    # PatEx countries (+ an EU-level load) only: fallback countries are not in PatEx
+    naphtha_load = loads.loc["naphtha for industry"].reindex([*countries, "EU"]).fillna(0.0)
+    feedstock_co2 = (n.links.loc[naphtha, "efficiency2"].mean() * naphtha_load).sum()
     rows.append(
         (
             "process emission from feedstock",
@@ -412,6 +421,11 @@ if nm_cols and len(nm):
 
 # CO2 intensity of the links burning each fuel
 co2 = pd.read_csv(inputs / f"patex_co2_intensity_{args.horizon}.csv", index_col=0)["CO2 intensity"]
+weights_file = inputs / f"patex_co2_weights_{args.horizon}.csv"
+if weights_file.exists():  # over the PatEx countries of the network (audit #21)
+    from patex_pypsa.emissions import weighted_co2_intensity
+
+    co2 = weighted_co2_intensity(pd.read_csv(weights_file, index_col=0), countries, co2)
 fuel_links = {
     "gas": ["gas for industry", "land transport gas", "gas for cooking"],
     "oil": ["oil for industry", "land transport oil", "oil for cooking"],
@@ -422,5 +436,8 @@ print("\nCO2 intensity [tCO2/MWh]: carrier, link checked, network, PatEx")
 for carrier, links in fuel_links.items():
     for link in links:
         eff = n.links.loc[n.links.carrier == link, "efficiency2"]
+        if carrier == "oil refining":
+            # emitted per MWh of crude input; PatEx's factor is per MWh of output
+            eff = eff / n.links.loc[n.links.carrier == link, "efficiency"]
         if len(eff) and carrier in co2:
             print(f"  {carrier:12s} {link:20s} {eff.mean():.6f} {co2[carrier]:.6f}")

@@ -7,6 +7,40 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-23 Audits #11–#21 and #15 validated and merged into `master` (fork `9c483c39`,
+  PATEX_PyPSA `ee2bdcd`), pushed with the user's go: EU28 −80 % 3h 2040-only run (nic6 jobs
+  106466 / 106467) optimal, ledger = bundle on every PatEx row, fallback countries on their
+  own rows, CO2 = cap in `co2_by_sector.py`, all audit log lines present; onshore caps at
+  the ENSPRESO value in DK, BE, EE, IE, LU, NL (DE, PL, GB close). The EU28 ground-PV caps
+  (audit #8) bind in every country. Figures in the private notes.
+- 2026-11-19 Audit #15 (fork `c6f98af2`, on `develop`; user): onshore wind after 2030
+  capped per country at JRC ENSPRESO "Reference – Large turbines" (current legal setbacks,
+  one method for all; `renewable_limits.onshore_potential_file`), not at national goals
+  (circular for a model meant to test plans; DE reported against its 160 GW goal, no
+  exception). 2030: planned caps, present for every modelled country. CH 16.0 GW (BFE
+  Windpotenzial Schweiz 2022), NO 115.5 GW (proxy Sweden, no official potential). Per-node
+  potentials scaled down to the cap (one limit spread over nodes and classes, as offshore;
+  fork `da3d3c02`).
+- 2026-11-19 Audits #12–#21 (low; fork `31922120`, on `develop`): #12 agriculture split
+  of non-IDEES countries by each use's IDEES share (upstream: electricity share for all,
+  ~70 % of GB / NO agriculture energy lost); #13 no upstream CO2 for imported solid
+  biomass (territorial cap); #14 refinery factor converted to the link's input basis
+  (was too high by 1 / (1 − f / ci)); #16 oil cap scope documented (not binding); #17 ledger: EU sums only for
+  EU-level loads, fallback countries on their own rows (also the naphtha feedstock CO2
+  row), refinery checked per output; #18 NO 2030 offshore = National Trends+ 0 by the
+  2030 rule (documented); #19 tracking PV × upstream land factor in the ground-PV cap;
+  #20 cross-border base before brownfield; #21 CO2 intensities over the modelled PatEx
+  countries (bundle `patex_co2_weights_{h}.csv`, re-exported). Nuclear scenario S3 chosen (user): the current `nuclear_fleet`
+  configuration.
+- 2026-11-19 Audit #11 (fork `79cf7bf4`, on `develop`): the LP kept fractions of
+  reactors in their extension (2030: none of 31 French 900 MW units whole, trimmed to
+  lower the must-run floor). `config.patex.yaml`: `nuclear_fleet.optional_extension:
+  false` (every reactor runs its whole extension; extension or not = nuclear scenario
+  S1–S4) and new key `extension_investment: 737` EUR2025/kW_e (NEA Projected Costs of
+  Generating Electricity 2020, USD2018 700/kW_e central, ECB rate, euro-area HICP),
+  annualised over 10 years at 7 % on top of the fixed O&M; fixed capacity, so only the
+  reported costs change (user: cost in the results). Myopic "cannot come back" rule never
+  binds with 10-year steps (documented). Fork `docs/energy.md`.
 - 2026-11-19 Audit #10 (fork `6ccafec1`, PATEX_PyPSA `9e620d4`; merged with #8 and #9 into
   `master`, not pushed; NWE reference rerun validated, figures in the private notes):
   CO2 in the cap's 1990 baseline without a flow in the model (CRF 1.A.1.c coke ovens /
