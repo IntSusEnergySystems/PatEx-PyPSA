@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-23 Audits #11–#21 and #15 validated and merged into `master` (fork `9c483c39`,
+  PATEX_PyPSA `ee2bdcd`), pushed with the user's go: EU28 −80 % 3h 2040-only run (nic6 jobs
+  106466 / 106467) optimal, ledger = bundle on every PatEx row, fallback countries on their
+  own rows, CO2 = cap in `co2_by_sector.py`, all audit log lines present; onshore caps at
+  the ENSPRESO value in DK, BE, EE, IE, LU, NL (DE, PL, GB close). The EU28 ground-PV caps
+  (audit #8) bind in every country. Figures in the private notes.
 - 2026-11-19 Audit #15 (fork `c6f98af2`, on `develop`; user): onshore wind after 2030
   capped per country at JRC ENSPRESO "Reference – Large turbines" (current legal setbacks,
   one method for all; `renewable_limits.onshore_potential_file`), not at national goals
