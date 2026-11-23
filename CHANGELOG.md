@@ -7,6 +7,15 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-23 International shipping fuel mix from the IEA NZE (user; fork and bundle, on
+  `develop`): `patex.shipping_override` (`scripts/_shipping_override.py`, `add_shipping`)
+  splits PatEx's international bunkers (all fuels) by the IEA Net Zero Roadmap 2023
+  (p. 94) shares mapped by the user: ammonia 0 / 12.6 / 63 % (2030 / 2040 / 2050), gas
+  3 / 9 / 15 %, methanol 0.6 / 1.8 / 3 %, oil the rest; new loads `shipping ammonia` (NH3
+  bus) and `shipping gas` (gas bus, combustion CO2); final energy without conversion;
+  domestic navigation unchanged. Bundle columns `hydrogen / electricity international
+  navigation` (re-exported, other values unchanged); ledger check compares all shipping
+  fuels with PatEx's total and prints the international shares. Needs the reruns.
 - 2026-11-23 Nuclear fleet without the 4-year rule (user; fork, on `develop`):
   `nuclear_fleet.min_remaining_years: 0` in `config.patex.yaml`, so a reactor counts at
   every horizon it still runs after (fork default stays 4). From `data/nuclear_fleet.csv`

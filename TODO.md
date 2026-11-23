@@ -13,7 +13,12 @@ add, or move items to "Done" with the commit.
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
   #11–#21 validated 2026-11-23 (jobs 106466 / 106467; ground-PV caps bind in every
   country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h), now
-  also with the nuclear fleet without the 4-year rule (fork, 2026-11-23: 2040 +24.7 GW).
+  also with the nuclear fleet without the 4-year rule (fork, 2026-11-23: 2040 +24.7 GW)
+  and the IEA NZE shipping mix (`patex.shipping_override`, 2026-11-23; check the log line
+  `patex.shipping_override`, the ledger's shipping rows and shares, NH3 / gas balances).
+- [ ] **S2 scenario**: `patex/S2-enhanced.pkl` is EU27-only (no country rows, no lever
+  settings); the link needs a 25-country run (`--levers-file` with S2's levers) or a
+  per-country S2 pickle (asked 2026-11-23).
 
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,
