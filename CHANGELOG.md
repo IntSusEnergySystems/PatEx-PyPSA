@@ -7,6 +7,19 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-24 Onshore wind potential with the pypsa-wal method (user; fork `cbe72799`,
+  `workflow_onwind_eu/`, stand-alone, not read by the model): pypsa-wal's
+  `workflow_onwind_wal` rules (Walloon setbacks for a 4 MW / 185 m turbine, nature,
+  landscape, flood, slope >= 7 %, aviation, radar, machines placed 5 D apart in parks with
+  the open-horizon rule, 25 % allowance) on European data: GHSL R2023A built-up
+  (dwellings >= 375 m2/cell, residential zones >= 1000 m2), OSM 2026-11-22 (roads
+  motorway-primary, railways, waterways, power lines; extracts filtered on nic6, job
+  113293), WDPA Nov 2026 national designations (EEA CDDA server unreachable), GLO-90
+  slope >= 7.5 %, JRC flood RP100, OurAirports 9.25 km, OPERA radars 5 km; thresholds
+  calibrated on Wallonia (within 15 % of the Walloon workflow there). 139 NUTS2 regions
+  of NWE9 in three variants (walloon zoning, generic, generic without landscape), 21 min
+  locally; results and reading in the fork's `docs/energy.md` ("Cross-check with the
+  pypsa-wal method"). EuroRegionalMap is not open data (OSM used instead).
 - 2026-11-23 Base-year run 2025 on existing capacities (user; fork, on `develop`):
   `config/config.existing2025.yaml`, no PatEx, upstream demand (energy totals 2023,
   load and weather 2023, GB on DUKES), new section `existing_only`: power, grid and

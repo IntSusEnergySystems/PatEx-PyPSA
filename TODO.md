@@ -65,6 +65,13 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
+- **Onshore wind caps vs the pypsa-wal method** (fork `cbe72799`, `docs/energy.md`
+  "Cross-check with the pypsa-wal method"): ENSPRESO reference kept for now. The Walloon
+  rules give about a quarter of ENSPRESO over the 8 countries (walloon zoning) and 76-93 %
+  of it with generic rules; FR, NL and DE differ most. Keep ENSPRESO, or use one of the
+  three variants (per NUTS2 results in `workflow_onwind_eu/results/nwe9/`), and the same
+  landscape choice as for ground PV? Extending to EU28 + CH would also give CH / NO a
+  computed value.
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
   (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; per-node
@@ -119,6 +126,8 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
 
+- 2026-11-24 Onshore wind potential with the pypsa-wal method on European data, NWE9,
+  compared with ENSPRESO (fork `cbe72799`, `workflow_onwind_eu/`; not in the model).
 - 2026-11-16 `develop` merged into `master` and pushed (both repos, user's go) after run
   `...-24h-2023-shift` with the GB fix validated (ledger 1, GB residual = DUKES level).
 - 2026-11-16 GB load scaled to DUKES "electricity available" (`patex.gb_load_dukes`, fork
