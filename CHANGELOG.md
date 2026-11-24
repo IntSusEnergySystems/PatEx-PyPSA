@@ -7,6 +7,17 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-24 Base-year run 2025, after the first solve (user; fork `4889edbb`,
+  `eea192e4`): 2025 fuel prices (`data/custom_costs_existing2025.csv`: gas and coal from
+  DG ENER quarterly reports Q4 2025, oil from World Bank Brent, lignite from ENTSO-E ERAA
+  2025 with per-country groups `existing_only.fuel_prices_by_country`); fossil plants at
+  their powerplantmatching efficiency (`existing_only.plant_efficiencies`); CH and NO
+  building heating stock (`existing_only.existing_heating_file`,
+  `scripts/build_existing_heating_ch_no.py`: BFE 2024, NVE/Energifakta 2024, SSB 2023,
+  sized at the median stock/peak ratio of the EC-study countries). Load shedding in the
+  first solve had been misplaced (`solving.options.load_shedding`, `defa9184`); V2G and
+  EV smart charging off (`a0a60459`). Re-solve: heat shedding 44 → 2.8 TWh; CO2 vs
+  inventory 2024 (Eurostat env_air_gge, DESNZ) in docs/existing_2025.md "Validation".
 - 2026-11-24 Onshore wind potential with the pypsa-wal method (user; fork `cbe72799`,
   `workflow_onwind_eu/`, stand-alone, not read by the model): pypsa-wal's
   `workflow_onwind_wal` rules (Walloon setbacks for a 4 MW / 185 m turbine, nature,
