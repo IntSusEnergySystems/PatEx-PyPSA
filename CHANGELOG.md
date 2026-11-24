@@ -20,6 +20,12 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   of NWE9 in three variants (walloon zoning, generic, generic without landscape), 21 min
   locally; results and reading in the fork's `docs/energy.md` ("Cross-check with the
   pypsa-wal method"). EuroRegionalMap is not open data (OSM used instead).
+  Same day, national-law variant (user): per German Land / UK nation / Belgian region /
+  country, distances from settlements and isolated dwellings, forest, Natura 2000 and
+  landscape areas from current rules (researched 2026-11-24, notes in
+  `workflow_onwind_eu/rules_research/`); JRC ENSPRESO distances where the law sets none,
+  Bavaria 1 000 m, forest outside Germany conifers only, Natura 2000 excluded (user's
+  choices); 8 countries 997 GW net vs ENSPRESO 1 551.
 - 2026-11-23 Base-year run 2025 on existing capacities (user; fork, on `develop`):
   `config/config.existing2025.yaml`, no PatEx, upstream demand (energy totals 2023,
   load and weather 2023, GB on DUKES), new section `existing_only`: power, grid and
