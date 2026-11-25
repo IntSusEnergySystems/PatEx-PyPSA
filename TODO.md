@@ -66,14 +66,13 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **Onshore wind caps vs the pypsa-wal method** (fork `9bb29903`, `docs/energy.md`
+- **Onshore wind caps vs the pypsa-wal method** (fork `abe91a62`, `docs/energy.md`
   "Cross-check with the pypsa-wal method"): ENSPRESO reference kept for now. National
-  variant v7 (2026-11-25), calibrated on the existing large turbines: 2 458 GW net over
-  NWE9 (1 827 without NO, ENSPRESO 1 551). In progress: (1) official national potential
-  studies as validation targets; (2) national building registers replacing the GHSL
-  dwelling proxy where the cap can bind (NL BAG, Flanders, DK BBR), then the same for the
-  other countries that bind or may bind (GB, IE ...); GLO-30 slope. Then decide: keep
-  ENSPRESO or use the national variant as the cap; CH / NO computed values.
+  variant v9 (2026-11-26, runs on nic6): calibrated on the existing turbines, dwellings
+  from official registers in NL, Flanders, Wallonia, LU; 2 435 GW net over NWE9 (1 805
+  without NO, ENSPRESO 1 551; BE 11.9, NL 28.9). Official planning studies are references
+  only (user). Open: Denmark's BBR (MitID login) for its dwellings; decide ENSPRESO or
+  the national variant as the cap; CH / NO computed values.
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
   (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; per-node

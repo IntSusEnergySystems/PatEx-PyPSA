@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-26 Onshore wind potential, national variant v9 (user; fork `abe91a62`,
+  runs on nic6 in a separate worktree): dwellings from official registers (NL Kadaster
+  BAG, Flanders GRAR, Wallonia SPW ICAR, LU OpenStreetMap addresses), turbine-site
+  addresses and economic zones dropped; Denmark keeps GHSL (its OSM addresses are not
+  dwellings); VOR beacons 3 km (calibrated on the turbines). BE 19.2 -> 11.9 GW (Flanders
+  9.0 -> 3.8, Wallonia 9.9 -> 7.8), NL 40.3 -> 28.9, NWE9 2 435 GW. Not calibrated on
+  eligible land or planning studies (user).
 - 2026-11-25 Onshore wind potential, national variant v7 (user; fork `9bb29903`,
   `workflow_onwind_eu/`, not read by the model): proxies calibrated on the large existing
   turbines (OpenStreetMap 2026-11): GHSL dwelling threshold 1 000 m2 per cell (French
