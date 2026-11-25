@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-25 Onshore wind potential, national variant v7 (user; fork `9bb29903`,
+  `workflow_onwind_eu/`, not read by the model): proxies calibrated on the large existing
+  turbines (OpenStreetMap 2026-11): GHSL dwelling threshold 1 000 m2 per cell (French
+  500 m law), settlements = built-up clusters >= 5 ha, 500 m floor to dwellings where not
+  statutory, flood areas admitted, airports 6 km (ICAO surfaces), slope 15 %, altitude
+  <= 1 500 m, CF >= 0.20 (GWA 3), existing wind-farm sites repowered first and counted in
+  the open-horizon rule. NWE9 2 458 GW net (v2: 1 587). Slope 20 / 15 / 10 %: 2 553 /
+  2 458 / 2 307 GW. Peat bogs stay excluded; no WindBG area ceiling (user).
 - 2026-11-24 Base-year run 2025, after the first solve (user; fork `4889edbb`,
   `eea192e4`): 2025 fuel prices (`data/custom_costs_existing2025.csv`: gas and coal from
   DG ENER quarterly reports Q4 2025, oil from World Bank Brent, lignite from ENTSO-E ERAA

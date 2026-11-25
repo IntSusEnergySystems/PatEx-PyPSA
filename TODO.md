@@ -66,15 +66,14 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **Onshore wind caps vs the pypsa-wal method** (fork `cbe72799`, `docs/energy.md`
-  "Cross-check with the pypsa-wal method"): ENSPRESO reference kept for now. The Walloon
-  rules give about a quarter of ENSPRESO over the 8 countries (walloon zoning) and 76-93 %
-  of it with generic rules; with each jurisdiction's own rules (national variant,
-  2026-11-24) 997 GW, 64 % of ENSPRESO; FR, NL, DE, DK, GB differ most. Flanders and NI
-  come out at or below installed capacity (distances stricter than practice). Keep
-  ENSPRESO, or use one of the four variants (per NUTS2 results in `workflow_onwind_eu/results/nwe9/`), and the same
-  landscape choice as for ground PV? Extending to EU28 + CH would also give CH / NO a
-  computed value.
+- **Onshore wind caps vs the pypsa-wal method** (fork `9bb29903`, `docs/energy.md`
+  "Cross-check with the pypsa-wal method"): ENSPRESO reference kept for now. National
+  variant v7 (2026-11-25), calibrated on the existing large turbines: 2 458 GW net over
+  NWE9 (1 827 without NO, ENSPRESO 1 551). In progress: (1) official national potential
+  studies as validation targets; (2) national building registers replacing the GHSL
+  dwelling proxy where the cap can bind (NL BAG, Flanders, DK BBR), then the same for the
+  other countries that bind or may bind (GB, IE ...); GLO-30 slope. Then decide: keep
+  ENSPRESO or use the national variant as the cap; CH / NO computed values.
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
   (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; per-node
