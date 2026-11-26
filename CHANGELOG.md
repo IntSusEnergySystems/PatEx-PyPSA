@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-26 Onshore wind potential, national variant v10 (user; fork `d9a81c70`, runs
+  on nic6): Denmark's dwellings from OpenStreetMap address nodes on house-sized building
+  footprints (calibrated on the 4 x height law: large turbines with two or more dwellings
+  within 8 %), DK 62.2 -> 18.6 GW; the 19 other model countries added (rules: statute
+  where found, else JRC109698 Table 2 lowered to the turbine 25th percentile; forest of
+  every type in FI, SE, LV; Polish protected landscape areas allowed; AT by Land, ES-GA,
+  ES-CL). Per-country OSM, WDPA and DEM jobs append to the shared layers.
 - 2026-11-26 Onshore wind potential, national variant v9 (user; fork `abe91a62`,
   runs on nic6 in a separate worktree): dwellings from official registers (NL Kadaster
   BAG, Flanders GRAR, Wallonia SPW ICAR, LU OpenStreetMap addresses), turbine-site
