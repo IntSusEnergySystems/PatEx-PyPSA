@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-26 Onshore wind potential, national variant v11 (user; fork `f0642b3e`,
+  `216c6703`, runs on nic6): every admitted forest type only within 3 km of a main road in
+  every jurisdiction (was: conifers only; no road condition for "all" in seven German
+  Laender, FI, SE, LV); landscape protection areas excluded in DE and PL (social
+  acceptance; ~12 % of the large turbines stand in them). DE 407.8 -> 297.8, PL 394.2 ->
+  313.9, FI 1255.1 -> 720.3, SE 1590.8 -> 926.0, LV 232.0 -> 206.0 GW; 28 countries
+  8 290 -> 6 874 GW.
 - 2026-11-26 Onshore wind potential, national variant v10 (user; fork `d9a81c70`, runs
   on nic6): Denmark's dwellings from OpenStreetMap address nodes on house-sized building
   footprints (calibrated on the 4 x height law: large turbines with two or more dwellings

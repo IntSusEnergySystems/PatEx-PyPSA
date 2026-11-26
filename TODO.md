@@ -66,9 +66,10 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **Onshore wind caps vs the pypsa-wal method** (fork `d9a81c70`, `docs/energy.md`
+- **Onshore wind caps vs the pypsa-wal method** (fork `216c6703`, `docs/energy.md`
   "Cross-check with the pypsa-wal method"): ENSPRESO reference kept for now. National
-  variant v10 (2026-11-26, runs on nic6): all 28 model countries; calibrated on the
+  variant v11 (2026-11-26, runs on nic6): all 28 model countries; forest only near main
+  roads everywhere, DE / PL landscape areas excluded (Julien); calibrated on the
   existing turbines; dwellings from official registers in NL, Flanders, Wallonia, LU and
   from OSM house-sized buildings in DK (Julien: no BBR, Flanders 500 m kept). BE 11.9,
   NL 28.9, DK 18.6 GW below ENSPRESO. Official planning studies are references only
