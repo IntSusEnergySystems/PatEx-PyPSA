@@ -7,15 +7,18 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
-- 2026-11-27 Ground PV land rules in the per-node potentials (user; fork `f2af3161`):
-  under `patex.enable`, `determine_availability_matrix` builds for `solar` / `solar-hsat`
-  a farmland and a brownfield / corridor exclusion container at 100 m (atlite's grid
-  rule, user) and combines them with the national farmland shares, so each node holds
-  its own land and the profiles follow it; new rule `build_ground_pv_masks` (WDPA raster,
-  GEBCO slope), hand script `prepare_ground_pv_wdpa.py`; national cap
-  (`ground_pv_file`) off in `config.patex.yaml` (user). Slope test was inverted in the
-  first draft (`np.greater` → `np.less`), caught by the BE check (brownfield 5.3 GW vs
-  5.45 in the CSV). Not yet run: HNV raster missing.
+- 2026-11-27 No single-axis tracking PV in PatEx runs (user; fork `2365a2c9`):
+  `config.patex.yaml` `electricity.renewable_carriers` without `solar-hsat`.
+- 2026-11-27 Ground PV land rules in the per-node potentials (atlite), **paused** (user):
+  fork branch `feature/ground-pv-atlite` (`f2af3161`): under `patex.enable`,
+  `determine_availability_matrix` builds a farmland and a brownfield / corridor
+  exclusion container at 100 m for `solar` / `solar-hsat` and combines them with the
+  national farmland shares; rule `build_ground_pv_masks`, script
+  `prepare_ground_pv_wdpa.py`; national cap off. BE check: brownfield 5.3 GW vs 5.45 in
+  the CSV (it caught an inverted slope test). Reverted on develop (`3014dba6`): the HNV
+  raster (downloaded 2026-11-12 into a scratchpad, lost at the reboot of 2026-11-25) is
+  unreachable (EEA SDI down), so runs keep the national cap. State:
+  `private_notes/ground_pv_atlite/STATUS.md`.
 - 2026-11-27 Onshore wind v13 and restriction ladder (user; fork `4bd6d161` .. `975bab3a`):
   setback distances re-researched for every jurisdiction (statute > guideline > noise
   limit via ISO 9613-2 > default 740 / 500 m; FI 1 250 m bill, NO 800 m, NIR 1 500 m),
