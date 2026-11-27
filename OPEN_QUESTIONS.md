@@ -11,15 +11,14 @@ the sector doc and deleting it here.
 
 ## For Climact
 
-- **Q24 PAC per-country runs vs the PAC EU27 run (2026-11-27, Julien asks Climact; blocks
-  the PAC-share downscaling of S2 / S2-enhanced).** Climact shared PAC as 27 country runs
-  (each with its own lever set) and one EU27 run (`PAC.pkl`, one lever set). Historical
-  years agree, but from 2025 the sum of the 27 country runs departs from the EU27 run,
-  mostly in buildings (figures in `FINDINGS.md`); some EU27 lever values differ from all
-  27 country values. Which one has been calibrated and stands for PAC: the EU27 run only,
-  or are the country runs meaningful scenarios too? If they are, could S2 and
-  S2-enhanced be run per country with the PAC country levers (no downscaling needed)?
-
+- **Q25 Implausible values in some PAC country runs (2026-11-27, T38b).** Found while
+  splitting S2 with the PAC country runs (figures in `FINDINGS.md`): (a) LT, residential
+  hot water: ambient heat far above the country's whole hot-water demand from 2030, so
+  the implied heating efficiency is far above any heat pump's; FI, GR (hot water) and HU
+  (services space) also above 6 in 2040–2050; (b) IE: negative solid-biomass production
+  in 2050. Data or lever issues in those runs? We replace those efficiencies by the EU
+  run's and take the negative value as 0. (Q24 answered 2026-11-27: the country runs
+  were made country by country, some with more care than others.)
 - **Q22 Heat-pump COP and ambient heat (2026-11-16, audit #4; Julien asks Climact).**
   (a) With levers 2, the `elec-hp` efficiency rows of `bld energy-efficiency` bring the
   heat-pump COP (useful / electricity) *down* over time in every country checked
