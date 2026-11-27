@@ -66,18 +66,13 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **Onshore wind caps vs the pypsa-wal method** (fork `505d174e`, `docs/energy.md`
-  "Cross-check with the pypsa-wal method"): ENSPRESO reference kept for now. National
-  variant v12 (2026-11-27, runs on nic6): all 28 model countries; forest and transitional
-  woodland-shrub only near main roads, DE / PL landscape areas excluded, military areas
-  (OSM; Swedish armed forces' stop areas), no existing-site exemption, dwellings from
-  official registers in NL / BE and from OSM buildings elsewhere (replacing GHSL where
-  addresses are imported, added to it elsewhere) (Julien). 28 countries 4 943 GW
-  (ENSPRESO 4 835, ENSPRESO 2 1 304 without GB). Open: decide ENSPRESO 1 / 2 or the
-  national variant as the cap; slope 15 % vs southern ridge turbines (GR 50 % above);
-  5 D x 7 D spacing and grid / road distance tests; unmapped: Finnish / Estonian /
-  German defence zones (no public GIS), reindeer herding areas, Italy's aree idonee,
-  CORINE 2006 -> 2018 / CLC+.
+- **Onshore wind cap** (fork `ee8526df`): national-law variant v12 used as the cap after
+  2030 "for now" (Julien, 2026-11-27; `data/onshore_wind_potential_national_v12.csv`;
+  ENSPRESO file kept). Open: rerun the model with it; slope 15 % vs southern ridge
+  turbines (GR 50 % above); 5 D x 7 D spacing and grid / road distance tests; DE DVOR
+  7 km; unmapped: Finnish / Estonian / German defence zones (no public GIS), reindeer
+  herding areas, Italy's aree idonee, CORINE 2006 -> 2018 / CLC+. Results of a run:
+  `workflow_onwind_eu/scripts/summarize_results.py` (tables + GeoPackage for a map).
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
   (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; per-node

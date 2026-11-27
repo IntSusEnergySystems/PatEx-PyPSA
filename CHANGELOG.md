@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-27 Onshore wind cap after 2030: national-law variant v12 instead of ENSPRESO
+  (user, "for now"; fork `ee8526df`, `1faca831`): `config.patex.yaml`
+  `onshore_potential_file: data/onshore_wind_potential_national_v12.csv` (CY, MT:
+  ENSPRESO), `update_onshore_wind_potential.py --onwind-eu`; run summary script
+  `workflow_onwind_eu/scripts/summarize_results.py` (regions / countries CSV, GeoPackage
+  with regions and placed turbines).
 - 2026-11-27 Onshore wind potential, national variant v12 (user; fork `61883796` ..
   `505d174e`, runs on nic6): existing-site exemption removed; transitional woodland-shrub
   (CLC 29) under the forest rule; military and defence areas excluded (OSM military areas,
