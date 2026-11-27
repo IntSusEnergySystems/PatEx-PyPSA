@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-27 Onshore wind potential, national variant v12 (user; fork `61883796` ..
+  `505d174e`, runs on nic6): existing-site exemption removed; transitional woodland-shrub
+  (CLC 29) under the forest rule; military and defence areas excluded (OSM military areas,
+  Forsvarsmakten 2026 stop / obstacle-free areas); OSM dwellings in every country
+  (house-sized footprints with an address or a residential tag; replace GHSL in the 12
+  countries with imported address registers, added to GHSL in the others). 28 countries
+  6 874 -> 4 943 GW (OSM dwellings -1 106, CLC 29 -687, military -71, existing sites
+  -21); FI 720 -> 122, SE 926 -> 415, PL 314 -> 160, IE 182 -> 80 GW.
 - 2026-11-26 Onshore wind potential, national variant v11 (user; fork `f0642b3e`,
   `216c6703`, runs on nic6): every admitted forest type only within 3 km of a main road in
   every jurisdiction (was: conifers only; no road condition for "all" in seven German

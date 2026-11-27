@@ -66,16 +66,18 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **Onshore wind caps vs the pypsa-wal method** (fork `216c6703`, `docs/energy.md`
+- **Onshore wind caps vs the pypsa-wal method** (fork `505d174e`, `docs/energy.md`
   "Cross-check with the pypsa-wal method"): ENSPRESO reference kept for now. National
-  variant v11 (2026-11-26, runs on nic6): all 28 model countries; forest only near main
-  roads everywhere, DE / PL landscape areas excluded (Julien); calibrated on the
-  existing turbines; dwellings from official registers in NL, Flanders, Wallonia, LU and
-  from OSM house-sized buildings in DK (Julien: no BBR, Flanders 500 m kept). BE 11.9,
-  NL 28.9, DK 18.6 GW below ENSPRESO. Official planning studies are references only
-  (user). Open: decide ENSPRESO or the national variant as the cap; slope 15 % vs southern
-  ridge turbines (GR 50 % above); unmapped: Estonian defence height limits, Nordic
-  military / reindeer zones, Italy's aree idonee.
+  variant v12 (2026-11-27, runs on nic6): all 28 model countries; forest and transitional
+  woodland-shrub only near main roads, DE / PL landscape areas excluded, military areas
+  (OSM; Swedish armed forces' stop areas), no existing-site exemption, dwellings from
+  official registers in NL / BE and from OSM buildings elsewhere (replacing GHSL where
+  addresses are imported, added to it elsewhere) (Julien). 28 countries 4 943 GW
+  (ENSPRESO 4 835, ENSPRESO 2 1 304 without GB). Open: decide ENSPRESO 1 / 2 or the
+  national variant as the cap; slope 15 % vs southern ridge turbines (GR 50 % above);
+  5 D x 7 D spacing and grid / road distance tests; unmapped: Finnish / Estonian /
+  German defence zones (no public GIS), reindeer herding areas, Italy's aree idonee,
+  CORINE 2006 -> 2018 / CLC+.
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
   (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; per-node
