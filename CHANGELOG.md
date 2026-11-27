@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-27 **Merge `develop` into `master`** (fork `06d009cb`, local, not pushed; user's
+  go): national onshore wind cap v13 (`workflow_onwind_eu`, OSM dwellings, military
+  layer, restriction ladder and its page), no solar-hsat in PatEx runs. Validated: fork
+  tests 670 passed, `patex_pypsa` tests in both envs, dry runs of the PatEx test and
+  production configs. Fix on the way: plotting schema gets the coal-boiler colours of
+  `70e201ee` (`test_plotting_default_yaml_in_sync` failed). No PyPSA run with v13 yet.
 - 2026-11-27 No single-axis tracking PV in PatEx runs (user; fork `2365a2c9`):
   `config.patex.yaml` `electricity.renewable_carriers` without `solar-hsat`.
 - 2026-11-27 Ground PV land rules in the per-node potentials (atlite), **paused** (user):

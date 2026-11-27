@@ -29,8 +29,9 @@ add, or move items to "Done" with the commit.
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,
   2021–2040 / 2041–2060 vs 1995–2014), possibly seasonal shifts.
-- [ ] **T5 Push**: only with the user's written consent in the chat (`master` and
-  `develop` last merged and pushed 2026-11-23, user's go).
+- [ ] **T5 Push**: only with the user's written consent in the chat (last pushed
+  2026-11-23, user's go; fork `develop` merged into `master` locally 2026-11-27,
+  `06d009cb`, not pushed).
 - [ ] **Audit #6 proxies** (borrowing accepted, user 2026-11-18): BE (NL), LU (DE), NO
   (FI), HR (AT, HU), BG (GR, HU), LV (LT, EE) still borrow a similar country's share.
   Replace with national data if found; BE first (ground cap binds): IEA PVPS NSR
