@@ -7,6 +7,15 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-27 Ground PV land rules in the per-node potentials (user; fork `f2af3161`):
+  under `patex.enable`, `determine_availability_matrix` builds for `solar` / `solar-hsat`
+  a farmland and a brownfield / corridor exclusion container at 100 m (atlite's grid
+  rule, user) and combines them with the national farmland shares, so each node holds
+  its own land and the profiles follow it; new rule `build_ground_pv_masks` (WDPA raster,
+  GEBCO slope), hand script `prepare_ground_pv_wdpa.py`; national cap
+  (`ground_pv_file`) off in `config.patex.yaml` (user). Slope test was inverted in the
+  first draft (`np.greater` → `np.less`), caught by the BE check (brownfield 5.3 GW vs
+  5.45 in the CSV). Not yet run: HNV raster missing.
 - 2026-11-27 Onshore wind v13 and restriction ladder (user; fork `4bd6d161` .. `975bab3a`):
   setback distances re-researched for every jurisdiction (statute > guideline > noise
   limit via ISO 9613-2 > default 740 / 500 m; FI 1 250 m bill, NO 800 m, NIR 1 500 m),
