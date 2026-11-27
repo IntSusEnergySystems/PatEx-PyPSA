@@ -7,6 +7,122 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-27 No single-axis tracking PV in PatEx runs (user; fork `2365a2c9`):
+  `config.patex.yaml` `electricity.renewable_carriers` without `solar-hsat`.
+- 2026-11-27 Ground PV land rules in the per-node potentials (atlite), **paused** (user):
+  fork branch `feature/ground-pv-atlite` (`f2af3161`): under `patex.enable`,
+  `determine_availability_matrix` builds a farmland and a brownfield / corridor
+  exclusion container at 100 m for `solar` / `solar-hsat` and combines them with the
+  national farmland shares; rule `build_ground_pv_masks`, script
+  `prepare_ground_pv_wdpa.py`; national cap off. BE check: brownfield 5.3 GW vs 5.45 in
+  the CSV (it caught an inverted slope test). Reverted on develop (`3014dba6`): the HNV
+  raster (downloaded 2026-11-12 into a scratchpad, lost at the reboot of 2026-11-25) is
+  unreachable (EEA SDI down), so runs keep the national cap. State:
+  `private_notes/ground_pv_atlite/STATUS.md`.
+- 2026-11-27 Onshore wind v13 and restriction ladder (user; fork `4bd6d161` .. `975bab3a`):
+  setback distances re-researched for every jurisdiction (statute > guideline > noise
+  limit via ISO 9613-2 > default 740 / 500 m; FI 1 250 m bill, NO 800 m, NIR 1 500 m),
+  forest / landscape law checked (HU landscape zones excluded); 28 countries 4 943 ->
+  4 732 GW; cap switched to v13. Ladder A technical .. F wider protection (10 325 / 14 216
+  -> 3 816 GW), interactive page `workflow_onwind_eu/ladder_page/`.
+- 2026-11-27 Onshore wind cap after 2030: national-law variant v12 instead of ENSPRESO
+  (user, "for now"; fork `ee8526df`, `1faca831`): `config.patex.yaml`
+  `onshore_potential_file: data/onshore_wind_potential_national_v12.csv` (CY, MT:
+  ENSPRESO), `update_onshore_wind_potential.py --onwind-eu`; run summary script
+  `workflow_onwind_eu/scripts/summarize_results.py` (regions / countries CSV, GeoPackage
+  with regions and placed turbines).
+- 2026-11-27 Onshore wind potential, national variant v12 (user; fork `61883796` ..
+  `505d174e`, runs on nic6): existing-site exemption removed; transitional woodland-shrub
+  (CLC 29) under the forest rule; military and defence areas excluded (OSM military areas,
+  Forsvarsmakten 2026 stop / obstacle-free areas); OSM dwellings in every country
+  (house-sized footprints with an address or a residential tag; replace GHSL in the 12
+  countries with imported address registers, added to GHSL in the others). 28 countries
+  6 874 -> 4 943 GW (OSM dwellings -1 106, CLC 29 -687, military -71, existing sites
+  -21); FI 720 -> 122, SE 926 -> 415, PL 314 -> 160, IE 182 -> 80 GW.
+- 2026-11-26 Onshore wind potential, national variant v11 (user; fork `f0642b3e`,
+  `216c6703`, runs on nic6): every admitted forest type only within 3 km of a main road in
+  every jurisdiction (was: conifers only; no road condition for "all" in seven German
+  Laender, FI, SE, LV); landscape protection areas excluded in DE and PL (social
+  acceptance; ~12 % of the large turbines stand in them). DE 407.8 -> 297.8, PL 394.2 ->
+  313.9, FI 1255.1 -> 720.3, SE 1590.8 -> 926.0, LV 232.0 -> 206.0 GW; 28 countries
+  8 290 -> 6 874 GW.
+- 2026-11-26 Onshore wind potential, national variant v10 (user; fork `d9a81c70`, runs
+  on nic6): Denmark's dwellings from OpenStreetMap address nodes on house-sized building
+  footprints (calibrated on the 4 x height law: large turbines with two or more dwellings
+  within 8 %), DK 62.2 -> 18.6 GW; the 19 other model countries added (rules: statute
+  where found, else JRC109698 Table 2 lowered to the turbine 25th percentile; forest of
+  every type in FI, SE, LV; Polish protected landscape areas allowed; AT by Land, ES-GA,
+  ES-CL). Per-country OSM, WDPA and DEM jobs append to the shared layers.
+- 2026-11-26 Onshore wind potential, national variant v9 (user; fork `abe91a62`,
+  runs on nic6 in a separate worktree): dwellings from official registers (NL Kadaster
+  BAG, Flanders GRAR, Wallonia SPW ICAR, LU OpenStreetMap addresses), turbine-site
+  addresses and economic zones dropped; Denmark keeps GHSL (its OSM addresses are not
+  dwellings); VOR beacons 3 km (calibrated on the turbines). BE 19.2 -> 11.9 GW (Flanders
+  9.0 -> 3.8, Wallonia 9.9 -> 7.8), NL 40.3 -> 28.9, NWE9 2 435 GW. Not calibrated on
+  eligible land or planning studies (user).
+- 2026-11-25 Onshore wind potential, national variant v7 (user; fork `9bb29903`,
+  `workflow_onwind_eu/`, not read by the model): proxies calibrated on the large existing
+  turbines (OpenStreetMap 2026-11): GHSL dwelling threshold 1 000 m2 per cell (French
+  500 m law), settlements = built-up clusters >= 5 ha, 500 m floor to dwellings where not
+  statutory, flood areas admitted, airports 6 km (ICAO surfaces), slope 15 %, altitude
+  <= 1 500 m, CF >= 0.20 (GWA 3), existing wind-farm sites repowered first and counted in
+  the open-horizon rule. NWE9 2 458 GW net (v2: 1 587). Slope 20 / 15 / 10 %: 2 553 /
+  2 458 / 2 307 GW. Peat bogs stay excluded; no WindBG area ceiling (user).
+- 2026-11-24 Base-year run 2025, after the first solve (user; fork `4889edbb`,
+  `eea192e4`): 2025 fuel prices (`data/custom_costs_existing2025.csv`: gas and coal from
+  DG ENER quarterly reports Q4 2025, oil from World Bank Brent, lignite from ENTSO-E ERAA
+  2025 with per-country groups `existing_only.fuel_prices_by_country`); fossil plants at
+  their powerplantmatching efficiency (`existing_only.plant_efficiencies`); CH and NO
+  building heating stock (`existing_only.existing_heating_file`,
+  `scripts/build_existing_heating_ch_no.py`: BFE 2024, NVE/Energifakta 2024, SSB 2023,
+  sized at the median stock/peak ratio of the EC-study countries). Load shedding in the
+  first solve had been misplaced (`solving.options.load_shedding`, `defa9184`); V2G and
+  EV smart charging off (`a0a60459`). Re-solve: heat shedding 44 → 2.8 TWh; CO2 vs
+  inventory 2024 (Eurostat env_air_gge, DESNZ) in docs/existing_2025.md "Validation".
+- 2026-11-24 Onshore wind potential with the pypsa-wal method (user; fork `cbe72799`,
+  `workflow_onwind_eu/`, stand-alone, not read by the model): pypsa-wal's
+  `workflow_onwind_wal` rules (Walloon setbacks for a 4 MW / 185 m turbine, nature,
+  landscape, flood, slope >= 7 %, aviation, radar, machines placed 5 D apart in parks with
+  the open-horizon rule, 25 % allowance) on European data: GHSL R2023A built-up
+  (dwellings >= 375 m2/cell, residential zones >= 1000 m2), OSM 2026-11-22 (roads
+  motorway-primary, railways, waterways, power lines; extracts filtered on nic6, job
+  113293), WDPA Nov 2026 national designations (EEA CDDA server unreachable), GLO-90
+  slope >= 7.5 %, JRC flood RP100, OurAirports 9.25 km, OPERA radars 5 km; thresholds
+  calibrated on Wallonia (within 15 % of the Walloon workflow there). 139 NUTS2 regions
+  of NWE9 in three variants (walloon zoning, generic, generic without landscape), 21 min
+  locally; results and reading in the fork's `docs/energy.md` ("Cross-check with the
+  pypsa-wal method"). EuroRegionalMap is not open data (OSM used instead).
+  Same day, national-law variant (user): per German Land / UK nation / Belgian region /
+  country, distances from settlements and isolated dwellings, forest, Natura 2000 and
+  landscape areas from current rules (researched 2026-11-24, notes in
+  `workflow_onwind_eu/rules_research/`); JRC ENSPRESO distances where the law sets none,
+  Bavaria 1 000 m, forest outside Germany conifers only, Natura 2000 excluded (user's
+  choices); 8 countries 997 GW net vs ENSPRESO 1 551.
+- 2026-11-23 Base-year run 2025 on existing capacities (user; fork, on `develop`):
+  `config/config.existing2025.yaml`, no PatEx, upstream demand (energy totals 2023,
+  load and weather 2023, GB on DUKES), new section `existing_only`: power, grid and
+  heating frozen at existing capacity (`scripts/_existing_only.py`), IRENA Renewable
+  Energy Statistics 2026 (2024-2025 MW, `data/renewable_capacities_2025.csv`) in place of
+  IRENASTAT's, CO2 at the 2025 EUA average 74 EUR/t (ESMA 2026), no cap, load
+  shedding as backstop. Then (user: price rather than cap, ETS scope): the price is
+  charged on the emitting links of the ETS sectors only (aviation 0.39, shipping 0.45,
+  buildings / road / agriculture / waste incineration 0), and plastics end of life
+  follows the inventory (2023 non-renewable waste burned for energy, Eurostat / DUKES /
+  BFE, IPCC factors, must-burn in waste CHPs). Fork `docs/existing_2025.md`.
+- 2026-11-23 International shipping fuel mix from the IEA NZE (user; fork and bundle, on
+  `develop`): `patex.shipping_override` (`scripts/_shipping_override.py`, `add_shipping`)
+  splits PatEx's international bunkers (all fuels) by the IEA Net Zero Roadmap 2023
+  (p. 94) shares mapped by the user: ammonia 0 / 12.6 / 63 % (2030 / 2040 / 2050), gas
+  3 / 9 / 15 %, methanol 0.6 / 1.8 / 3 %, oil the rest; new loads `shipping ammonia` (NH3
+  bus) and `shipping gas` (gas bus, combustion CO2); final energy without conversion;
+  domestic navigation unchanged. Bundle columns `hydrogen / electricity international
+  navigation` (re-exported, other values unchanged); ledger check compares all shipping
+  fuels with PatEx's total and prints the international shares. Needs the reruns.
+- 2026-11-23 Nuclear fleet without the 4-year rule (user; fork, on `develop`):
+  `nuclear_fleet.min_remaining_years: 0` in `config.patex.yaml`, so a reactor counts at
+  every horizon it still runs after (fork default stays 4). From `data/nuclear_fleet.csv`
+  (net GW, EU28 + CH + NO): 2030 98.3 → 100.5, 2040 54.5 → 79.1 (26 units ending
+  2041–2044, mostly French 900 MW), 2050 18.4 → 22.4. Needs the reruns.
 - 2026-11-23 Audits #11–#21 and #15 validated and merged into `master` (fork `9c483c39`,
   PATEX_PyPSA `ee2bdcd`), pushed with the user's go: EU28 −80 % 3h 2040-only run (nic6 jobs
   106466 / 106467) optimal, ledger = bundle on every PatEx row, fallback countries on their

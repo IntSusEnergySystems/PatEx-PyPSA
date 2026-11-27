@@ -55,6 +55,8 @@ ENERGY_SHARES: dict[str, list[str]] = {
     "electricity aviation": ["total domestic aviation", "total international aviation"],
     "electricity navigation": ["total domestic navigation", "total international navigation"],
     "hydrogen navigation": ["total domestic navigation", "total international navigation"],
+    "hydrogen international navigation": ["total international navigation"],
+    "electricity international navigation": ["total international navigation"],
     "electricity residential space": ["total residential space"],
     "electricity residential water": ["total residential water"],
     "electricity residential cooking": ["total residential cooking"],

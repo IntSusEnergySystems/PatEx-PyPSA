@@ -19,6 +19,7 @@ import argparse
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pypsa
 
@@ -198,6 +199,33 @@ if "electricity cooling" not in loads.index and set(COOLING_COLUMNS) <= set(
         "cooling included (patex.cooling: false)",
     )
 
+# patex.shipping_override: international shipping has another fuel mix; compare the
+# total of all shipping fuels and the domestic hydrogen / electricity (fuel split of
+# the bunkers listed below the table)
+SHIPPING_FUELS = ["shipping oil", "H2 for shipping", "shipping methanol",
+                  "shipping ammonia", "shipping gas", "shipping electricity"]
+override = ((getattr(n, "meta", None) or {}).get("patex") or {}).get(
+    "shipping_override"
+) or {}
+shipping_override = bool(override.get("enable")) or bool(
+    {"shipping ammonia", "shipping gas"} & set(loads.index)
+)
+if shipping_override:
+    for key in ("shipping oil", "shipping hydrogen", "shipping electricity"):
+        CHECKS.pop(key)
+    CHECKS["shipping all fuels"] = (
+        SHIPPING_FUELS, "energy_totals", f"{NAVIGATION} + electricity navigation",
+        "patex.shipping_override: total kept",
+    )
+    CHECKS["shipping hydrogen (domestic)"] = (
+        ["H2 for shipping"], "energy_totals",
+        "hydrogen navigation - hydrogen international navigation", "",
+    )
+    CHECKS["shipping electricity (domestic)"] = (
+        ["shipping electricity"], "energy_totals",
+        "electricity navigation - electricity international navigation", "",
+    )
+
 rows = []
 for name, (carriers, bundle, expression, note) in CHECKS.items():
     present = [c for c in carriers if c in loads.index]
@@ -339,6 +367,37 @@ table["ratio"] = table.network / table.patex.where(table.patex != 0)
 pd.set_option("display.width", 200, "display.max_colwidth", 60)
 print(f"{args.network} vs {inputs} ({args.horizon}), TWh/a")
 print(table.round({"network": 3, "patex": 3, "ratio": 4}).to_string(index=False))
+
+# patex.shipping_override: fuel shares of the international bunkers (PatEx countries),
+# network vs the config shares; domestic oil = domestic navigation - domestic hydrogen
+if shipping_override:
+    et = bundles["energy_totals"].reindex(countries)
+    intl = (et["total international navigation"]
+            + et["electricity international navigation"]).sum()
+    dom_h2 = (et["hydrogen navigation"] - et["hydrogen international navigation"]).sum()
+    domestic = {"shipping oil": et["total domestic navigation"].sum() - dom_h2}
+    print(f"\nInternational shipping fuel shares (PatEx countries, {intl:.1f} TWh/a): "
+          "network, config")
+    shares = override.get("shares") or {}
+    fuels = {"shipping ammonia": "ammonia", "shipping gas": "gas",
+             "shipping methanol": "methanol", "shipping oil": None}
+    expected_other = 0.0
+    for carrier, key in fuels.items():
+        if carrier not in loads.index:
+            value = 0.0
+        else:
+            value = loads.loc[carrier].reindex([*countries, "EU"]).fillna(0.0).sum()
+        value = (value - domestic.get(carrier, 0.0)) / intl
+        if key is None:
+            target = 1.0 - expected_other
+        elif key in shares:
+            pts = {int(y): v for y, v in shares[key].items()}
+            ys = sorted(pts)
+            target = float(np.interp(args.horizon, ys, [pts[y] for y in ys]))
+            expected_other += target
+        else:
+            target = float("nan")
+        print(f"  {carrier:20s} {value:8.4f} {target:8.4f}")
 
 # supply caps (import_limits): network cap vs PatEx imports summed over the countries;
 # above 1 by the PatEx production that today's production cannot supply (gap, logged

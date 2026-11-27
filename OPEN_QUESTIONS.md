@@ -53,7 +53,10 @@ the sector doc and deleting it here.
   ammonia are expected to take a large share of shipping fuel by 2040–2050 (PyPSA-Eur's
   default: methanol 55 % in 2040, 80 % in 2045). Will PatEx add them? The link takes the
   fuel split from PatEx, so without them PyPSA-Eur has no methanol ships in PatEx
-  countries; ammonia ships would need a new load in PyPSA-Eur.
+  countries; ammonia ships would need a new load in PyPSA-Eur. Meanwhile (user,
+  2026-11-23) `patex.shipping_override` takes the international mix from the IEA NZE
+  2023 (ammonia, gas, methanol, oil; fork `docs/transport.md`); a PatEx answer would
+  replace it.
 - **Q20 Methanol final demand (2026-11-12; Julien asks Climact).** PatEx has no methanol
   demand: chemical methanol sits in "chemical-other" (no production figure), e-methanol
   is only a supply route of synthetic liquids, e-MTO is 0 in levers2. Request: a methanol

@@ -12,7 +12,19 @@ add, or move items to "Done" with the commit.
 
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
   #11–#21 validated 2026-11-23 (jobs 106466 / 106467; ground-PV caps bind in every
-  country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h).
+  country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h), now
+  also with the nuclear fleet without the 4-year rule (fork, 2026-11-23: 2040 +24.7 GW)
+  and the IEA NZE shipping mix (`patex.shipping_override`, 2026-11-23; check the log line
+  `patex.shipping_override`, the ledger's shipping rows and shares, NH3 / gas balances).
+- [ ] **Base-year run 2025** (`config/config.existing2025.yaml`): solved twice
+  (2026-11-24, figures in private FINDINGS). Open: (a) Germany still runs more hard coal
+  than lignite (uniform LP, no must-run / start-up costs; ERAA lignite price is a full
+  cost); (b) generation by fuel vs 2025 statistics (Eurostat / ENTSO-E) not yet compared;
+  (c) road CO2 −10 % and buildings +8 % vs inventory 2024: check energy totals 2023 vs
+  2024/2025; (d) heat shedding 2.8 TWh (PL, CZ, IT: 2012 stock).
+- [ ] **S2 scenario**: `patex/S2-enhanced.pkl` is EU27-only (no country rows, no lever
+  settings); the link needs a 25-country run (`--levers-file` with S2's levers) or a
+  per-country S2 pickle (asked 2026-11-23).
 
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,
@@ -54,10 +66,19 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
+- **Onshore wind cap** (fork `975bab3a`): national-law variant v13 used as the cap after
+  2030 (Julien, 2026-11-27; `data/onshore_wind_potential_national_v13.csv`, = ladder step
+  D). Open: rerun the model with it; restriction ladder A-F published (page
+  `workflow_onwind_eu/ladder_page/`); secondary-source distances to confirm (IT, RO, LT
+  height definition, HE repeal, SH metres, Spanish regions); slope vs southern ridge
+  turbines; unmapped FI / EE / DE defence zones, reindeer areas, aree idonee, CLC 2018.
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
-  (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; per-node
-  split; KBA (data on request).
+  (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; KBA (data
+  on request). Per-node split in atlite: **paused** on fork branch
+  `feature/ground-pv-atlite` (`f2af3161`; reverted on develop `3014dba6`, national cap
+  kept, user 2026-11-27), blocked on the HNV raster (EEA SDI unreachable); state and
+  resume steps in `private_notes/ground_pv_atlite/STATUS.md`.
 - **Rooftop PV**: policy floor (option A); later per-building JRC GeoPackages instead of the
   population split; deployable share as a sensitivity; GB national data.
 - **Grid costs**: reporting layers (existing grid, intra-country transmission) per country;
@@ -108,6 +129,9 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
 
+- 2026-11-24 Onshore wind potential with the pypsa-wal method on European data, NWE9,
+  compared with ENSPRESO (fork `cbe72799`, `workflow_onwind_eu/`; not in the model);
+  national-law variant added the same day (fork, next commit).
 - 2026-11-16 `develop` merged into `master` and pushed (both repos, user's go) after run
   `...-24h-2023-shift` with the GB fix validated (ledger 1, GB residual = DUKES level).
 - 2026-11-16 GB load scaled to DUKES "electricity available" (`patex.gb_load_dukes`, fork
