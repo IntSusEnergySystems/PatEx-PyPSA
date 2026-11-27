@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-27 Onshore wind v13 and restriction ladder (user; fork `4bd6d161` .. `975bab3a`):
+  setback distances re-researched for every jurisdiction (statute > guideline > noise
+  limit via ISO 9613-2 > default 740 / 500 m; FI 1 250 m bill, NO 800 m, NIR 1 500 m),
+  forest / landscape law checked (HU landscape zones excluded); 28 countries 4 943 ->
+  4 732 GW; cap switched to v13. Ladder A technical .. F wider protection (10 325 / 14 216
+  -> 3 816 GW), interactive page `workflow_onwind_eu/ladder_page/`.
 - 2026-11-27 Onshore wind cap after 2030: national-law variant v12 instead of ENSPRESO
   (user, "for now"; fork `ee8526df`, `1faca831`): `config.patex.yaml`
   `onshore_potential_file: data/onshore_wind_potential_national_v12.csv` (CY, MT:

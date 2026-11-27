@@ -66,13 +66,12 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **Onshore wind cap** (fork `ee8526df`): national-law variant v12 used as the cap after
-  2030 "for now" (Julien, 2026-11-27; `data/onshore_wind_potential_national_v12.csv`;
-  ENSPRESO file kept). Open: rerun the model with it; slope 15 % vs southern ridge
-  turbines (GR 50 % above); 5 D x 7 D spacing and grid / road distance tests; DE DVOR
-  7 km; unmapped: Finnish / Estonian / German defence zones (no public GIS), reindeer
-  herding areas, Italy's aree idonee, CORINE 2006 -> 2018 / CLC+. Results of a run:
-  `workflow_onwind_eu/scripts/summarize_results.py` (tables + GeoPackage for a map).
+- **Onshore wind cap** (fork `975bab3a`): national-law variant v13 used as the cap after
+  2030 (Julien, 2026-11-27; `data/onshore_wind_potential_national_v13.csv`, = ladder step
+  D). Open: rerun the model with it; restriction ladder A-F published (page
+  `workflow_onwind_eu/ladder_page/`); secondary-source distances to confirm (IT, RO, LT
+  height definition, HE repeal, SH metres, Spanish regions); slope vs southern ridge
+  turbines; unmapped FI / EE / DE defence zones, reindeer areas, aree idonee, CLC 2018.
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
   (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; per-node
