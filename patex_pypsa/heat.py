@@ -93,6 +93,12 @@ def load_heat_technologies(
         spec = json.loads(Path(levers_file).read_text())
         levers.update(spec.get("levers", {}))
         dynamic = spec.get("dynamic_levers", {})
+    if dynamic and len(countries) > 1:
+        # PatEx's dynamic levers support one region at a time ("dynamic levers are not
+        # supported with several regions"): load country by country
+        return pd.concat([load_heat_technologies(dataset, [c], levers_default, levers_file,
+                                                 max_year) for c in countries],
+                         ignore_index=True)
     ds = Dataset(
         dataset,
         country_filter="|".join(countries),
