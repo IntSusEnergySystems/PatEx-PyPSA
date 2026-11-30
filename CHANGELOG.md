@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-11-30 **S2 / S2-enhanced: three methods side by side** (fork `f9f98b72`, `develop`):
+  docs `downscaling.md` (T38), `downscaling_pac.md` (T38b, restored from `7f930493`),
+  `lever_fit.md` (T39); one run overlay per method and scenario (run name and
+  `coupling_dir` only). PatEx-PyPSA: `develop` reset to before T39 plus the shared fixes
+  (refinery CO2 intensity 0 without refinery, per-country heating technologies with
+  dynamic levers); T39 moved to `feature/lever-fit`, T38b branch recreated from `bba3601`.
 - 2026-11-27 **Merge `develop` into `master`** (fork `06d009cb`, local, not pushed; user's
   go): national onshore wind cap v13 (`workflow_onwind_eu`, OSM dwellings, military
   layer, restriction ladder and its page), no solar-hsat in PatEx runs. Validated: fork

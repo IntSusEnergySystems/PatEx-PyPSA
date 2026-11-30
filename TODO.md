@@ -22,9 +22,18 @@ add, or move items to "Done" with the commit.
   cost); (b) generation by fuel vs 2025 statistics (Eurostat / ENTSO-E) not yet compared;
   (c) road CO2 −10 % and buildings +8 % vs inventory 2024: check energy totals 2023 vs
   2024/2025; (d) heat shedding 2.8 TWh (PL, CZ, IT: 2012 stock).
-- [ ] **S2 scenario**: `patex/S2-enhanced.pkl` is EU27-only (no country rows, no lever
-  settings); the link needs a 25-country run (`--levers-file` with S2's levers) or a
-  per-country S2 pickle (asked 2026-11-23).
+- [ ] **S2 / S2-enhanced per country: three methods compared in parallel** (user,
+  2026-11-30), one branch, worktree and session each; the chosen one merges into
+  `develop`, the others stay as archived branches:
+  - T38 driver-based split: `feature/eu-downscale`, worktree `../PATEX_PyPSA-downscale`;
+  - T38b shares of the PAC country runs: `feature/eu-downscale-pac` (on top of T38),
+    worktree `../PATEX_PyPSA-pac`;
+  - T39 fitted country levers: `feature/lever-fit`, worktree `../PATEX_PyPSA-levers`.
+  Rules: shared fixes on `develop` first, then `git merge develop` in each branch; a
+  method branch adds only its own files; TODO/CHANGELOG entries of a method written when
+  it merges; handovers `../private_notes/NEXT_SESSION_{downscale,pac,levers}.md`; runs
+  `runs/<S>-{downscale,pac,levers}`; fork overlays `config/patex/<s>-<method>-eu28-3h-co2-90.yaml`
+  (fork `f9f98b72`). Backup of `develop` before the split: `backup/develop-2026-11-30`.
 
 - [ ] **Temperature shift** (`patex.temperature_shift`, +0.3 / +0.7 °C on the 2023 weather
   year): check against the IPCC AR6 Atlas (Western & Central Europe, SSP2-4.5,
