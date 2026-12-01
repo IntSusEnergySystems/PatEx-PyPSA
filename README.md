@@ -51,7 +51,7 @@ PATEX2PYPSA/
 │   ├── scripts/interconnection_check.py    # cross-border capacities vs limits
 │   ├── scripts/pypsa2html_config.py        # pypsa2html config of a run (HTML report)
 │   ├── scripts/hotmaps_cooling_table.py    # Hotmaps cooling profiles → fork data table
-│   ├── scripts/cluster/                    # nic6 environment and Slurm job script
+│   ├── scripts/cluster/                    # cluster environment and Slurm job script (nic6; Lemaitre4 copies in CLUSTER_NIC6.md)
 │   └── tests/
 ├── private_notes/                # outside git: PatEx figures (FINDINGS.md), session handover
 └── runs/<scenario>/              # one coupling bundle per scenario (created by runs, outside git)
@@ -182,7 +182,7 @@ The list of changed files and the reasons is in [MODEL_CHANGES.md](MODEL_CHANGES
 
 ```bash
 cd ../../PyPSA-Eur-CANEU
-# Snakemake workflows run on the nic6 cluster only (../../CLUSTER_NIC6.md), e.g. the BE test
+# Snakemake workflows run on the cluster only, Lemaitre4 since 2026-12-01 (../../CLUSTER_NIC6.md), e.g. the BE test
 pixi run snakemake --configfile config/test/config.overnight.yaml config/test/config.patex.yaml -c4
 # full runs: config/config.patex.yaml + overlays in config/patex/ (fork docs/README.md);
 # they use ../PATEX2PYPSA/runs/levers2 until the PAC 2.0 lever file (runs/pac2, T6) exists
