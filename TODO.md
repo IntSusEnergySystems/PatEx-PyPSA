@@ -158,8 +158,8 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
 
 - 2026-12-01 Data centres as a flat load of their own (`patex.data_centers`, default off):
-  Commission / IEA EU27 total, TYNDP 2026 growth and shares, today's (JRC 2022, IE CSO)
-  out of the base load; ledger and pypsa2html updated (fork, next commit).
+  Commission / IEA EU27 total, TYNDP 2026 growth and shares, on top of PatEx's base load
+  (today's, JRC 2022 / IE CSO, out of the measured load's shape only); ledger and pypsa2html updated (fork, next commit).
 
 - 2026-12-01 EV flexibility default = Elia High Flex extrapolated (PyPSA-Wal `scen_evflex`:
   market share 0.355 in 2040, 0.493 in 2050), generator `scripts/build_ev_charging_weights.py`

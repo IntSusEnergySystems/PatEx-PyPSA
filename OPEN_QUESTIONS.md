@@ -121,6 +121,6 @@ the sector doc and deleting it here.
   higher in 2030), or lower (sufficiency)? Ask CAN whether their scenario assumes one.
   (b) Today's level for France: JRC 2022 9.6 TWh vs SDES 2024 4.3–6 TWh. (c) Ireland
   below its metered level until about 2037 with the TYNDP 2040 share: floor at the
-  latest metered value (7.7 TWh 2025) or EirGrid's own forecast? (d) Does PatEx's
-  services electricity hold today's data centres at the JRC level (IE: check against
-  Eurostat services electricity), otherwise the subtraction removes too much.
+  latest metered value (7.7 TWh 2025) or EirGrid's own forecast? (d) PatEx's base load
+  assumed to hold no data centres (Julien, 2026-12-01: data centres added on top,
+  `in_patex_base_load: false`); to confirm with Climact.

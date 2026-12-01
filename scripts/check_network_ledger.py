@@ -203,18 +203,23 @@ if "electricity cooling" not in loads.index and set(COOLING_COLUMNS) <= set(
         "cooling included (patex.cooling: false)",
     )
 
-# patex.data_centers: today's data centres are out of the base load (PatEx's minus
-# them), the horizon's are their own load (Commission / TYNDP, no PatEx value)
+# patex.data_centers: the horizon's data centres are their own load (Commission /
+# TYNDP, no PatEx value); the base load stays PatEx's, unless in_patex_base_load
+# (today's data centres then out of it)
+dc_cfg = (((getattr(n, "meta", None) or {}).get("patex") or {}).get("data_centers") or {})
 if "data centres" in loads.index:
     today = pd.read_csv(args.data_centres_today, index_col=0)["twh"]
-    totals = bundles["energy_totals"]
-    has_dc = loads.loc["data centres"].reindex(totals.index).fillna(0.0) > 0
-    totals["data centres today"] = today.reindex(totals.index).where(has_dc, 0.0).fillna(0.0)
-    carriers, bundle, expression, note = CHECKS["base load"]
-    CHECKS["base load"] = (
-        carriers, bundle, f"{expression} - data centres today",
-        "; ".join(filter(None, [note, "minus today's data centres (patex.data_centers)"])),
-    )
+    if dc_cfg.get("in_patex_base_load", False):
+        totals = bundles["energy_totals"]
+        has_dc = loads.loc["data centres"].reindex(totals.index).fillna(0.0) > 0
+        totals["data centres today"] = (
+            today.reindex(totals.index).where(has_dc, 0.0).fillna(0.0)
+        )
+        carriers, bundle, expression, note = CHECKS["base load"]
+        CHECKS["base load"] = (
+            carriers, bundle, f"{expression} - data centres today",
+            "; ".join(filter(None, [note, "minus today's data centres (in_patex_base_load)"])),
+        )
 
 # patex.shipping_override: international shipping has another fuel mix; compare the
 # total of all shipping fuels and the domestic hydrogen / electricity (fuel split of
