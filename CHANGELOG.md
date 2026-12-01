@@ -611,8 +611,15 @@ Not modified. Used as is (`patex run`, dataset `47.x.4` on S3).
   curtailment, price statistics), electricity mix pie (year selector), capacity panels
   (PV, wind, batteries, electrolysis; storage by type) read on the networks; emissions
   page = by sector and by source.
-- Open: country and EU primary energy rises while the study-wide one falls: oil drawn
-  from the EU pool (`eupi → pet_fe`) is not counted in a country's primary energy.
+- Primary energy of a region (Julien's choice): its share of the study-wide crude
+  (refined oil and refinery losses), pro rata to its draw on the EU oil pool
+  (pypsa2html `84d3176`); countries add up to the study-wide figure.
+- Sankey balance fixes (pypsa2html `84d3176`), found with a tight-tolerance check of every
+  region: gas carbon at the network's (PatEx) intensity; electricity trade over border
+  branches only (internal line losses were booked as exports, which also inflated net
+  exports and electricity self-sufficiency of the EU group and multi-zone countries); AC
+  line losses as an edge; H2 compression electricity as a loss; naphtha process CO2 no
+  longer booked as oil losses; home-battery losses no longer drawn twice.
 
 ### 2026-11-09 — T32 PatEx CO2 stored in the bundle
 

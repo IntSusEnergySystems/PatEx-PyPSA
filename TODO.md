@@ -52,9 +52,12 @@ add, or move items to "Done" with the commit.
 - [ ] **EU28 reports**: 24h −80 % published (pypsa2html `d07a772`); 3h −80 % (job 104849,
   validated: 2920 snapshots, ledger = 24h run, CO2 = cap; FINDINGS) report to build and
   publish next to it. −90 % shed run (104850): diagnostic only, no report.
-- [ ] **Primary energy per country** (Julien's `html_report` check, 2026-12-01): country and
-  EU primary energy omits the oil drawn from the EU pool (`eupi → pet_fe`), so it rises
-  with the oil phase-out; study-wide it falls. Method to choose (pypsa2html `pec`).
+- [ ] **Electrobiofuels carbon vs PatEx oil intensity** (found 2026-12-01 by the Sankey
+  balance check): the link's CO2 uptake (`efficiency3`, upstream formula from
+  technology-data, 0.2571 t per MWh oil) is not rescaled by the `patex.co2_intensity` hook,
+  while every oil use burns at PatEx's intensity: the model emits CO2 that never entered
+  (FINDINGS). Proposed fork fix under `patex.enable`: uptake = oil output × oil intensity.
+  Awaiting Julien's go.
 - [ ] **Sankeys from the model only** (Julien, 2026-11-18): done for CO2, EU pools,
   biomass, gas, hydrogen, ammonia, crude oil, nuclear, decentral heat by sector
   (pypsa2html D26). Deliveries to final use are the sum of the final uses (pass-through). Julien sends
