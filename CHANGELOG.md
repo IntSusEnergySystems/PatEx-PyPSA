@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-01 **Carbon coherence** (fork `2661e840`, `develop`): under `patex.co2_intensity`,
+  after brownfield, every link at one CO2 intensity per fuel (`scripts/_carbon_coherence.py`):
+  combustion CO2 ports of every vintage sum to the horizon's intensity; fuels made from
+  biomass, biogas, H2 or captured CO2 draw exactly their outputs' carbon (electrobiofuels
+  and BtL drew technology-data's oil carbon while oil burns at PatEx's: CO2 created).
+  Found by the report's tight balance check. Fork tests 672 passed. Next solve.
 - 2026-11-30 **S2 / S2-enhanced: three methods side by side** (fork `f9f98b72`, `develop`):
   docs `downscaling.md` (T38), `downscaling_pac.md` (T38b, restored from `7f930493`),
   `lever_fit.md` (T39); one run overlay per method and scenario (run name and
