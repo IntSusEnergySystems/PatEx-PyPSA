@@ -177,6 +177,10 @@ p.add_argument("--horizon", type=int, required=True)
 p.add_argument("--heating-efficiencies", type=Path)
 p.add_argument("--year", type=int, default=2023, help="energy_totals_year")
 p.add_argument("--bev-charge-rate", type=float, default=0.011, help="sector.bev_charge_rate [MW]")
+p.add_argument(
+    "--data-centres-today", type=Path, default=Path("data/data_centres_today.csv"),
+    help="patex.data_centers: today's data centres [TWh], taken out of the base load",
+)
 args = p.parse_args()
 
 inputs = args.coupling_dir / "pypsa_inputs"
@@ -197,6 +201,19 @@ if "electricity cooling" not in loads.index and set(COOLING_COLUMNS) <= set(
     CHECKS["base load"] = (
         ["electricity"], "energy_totals", " + ".join(["electricity base load", *COOLING_COLUMNS]),
         "cooling included (patex.cooling: false)",
+    )
+
+# patex.data_centers: today's data centres are out of the base load (PatEx's minus
+# them), the horizon's are their own load (Commission / TYNDP, no PatEx value)
+if "data centres" in loads.index:
+    today = pd.read_csv(args.data_centres_today, index_col=0)["twh"]
+    totals = bundles["energy_totals"]
+    has_dc = loads.loc["data centres"].reindex(totals.index).fillna(0.0) > 0
+    totals["data centres today"] = today.reindex(totals.index).where(has_dc, 0.0).fillna(0.0)
+    carriers, bundle, expression, note = CHECKS["base load"]
+    CHECKS["base load"] = (
+        carriers, bundle, f"{expression} - data centres today",
+        "; ".join(filter(None, [note, "minus today's data centres (patex.data_centers)"])),
     )
 
 # patex.shipping_override: international shipping has another fuel mix; compare the
@@ -247,6 +264,12 @@ for name, (carriers, bundle, expression, note) in CHECKS.items():
     for ct in network.index.difference([*countries, "EU"]):
         if network[ct] != 0:
             rows.append((name, ct, network[ct], float("nan"), "fallback country, not in PatEx"))
+
+if "data centres" in loads.index:
+    dc = loads.loc["data centres"]
+    for ct in dc.index[dc != 0]:
+        rows.append(("data centres", ct, dc[ct], float("nan"),
+                     f"patex.data_centers, not PatEx; today {today.get(ct, float('nan')):.2f}"))
 
 heat = [c for c in loads.index if c.endswith(" heat") and not c.startswith("agriculture")]
 has_patex_eff = "total residential space efficiency" in bundles["parameters"]

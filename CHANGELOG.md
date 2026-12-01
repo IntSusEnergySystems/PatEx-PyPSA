@@ -7,6 +7,22 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-01 **Data centres** (`patex.data_centers`, default off; fork `develop`, user):
+  neither model has data centres as a demand (today's inside the measured load and
+  PatEx's services electricity, growth nowhere). Today's (JRC EUR 31841 Figure 2, 2022,
+  read from the vector bars; IE CSO metered) are taken out of the measured load and of
+  PatEx's base load; the horizon's added as flat load `data centres`: EU27 68 TWh 2024 /
+  114 TWh 2030 (COM(2026) 500, from IEA), then the TYNDP 2026 EU27 growth (158 / 190 /
+  234 TWh in 2035 / 2040 / 2050), split with TYNDP 2026 NT 2040 shares, no country below
+  today's. TYNDP's own levels not used (220 TWh in 2030, IE 2030 below today's metered).
+  Flat profile (EirGrid AIRAA 2025-2034). New `scripts/_patex_data_centres.py`,
+  `data/data_centres_{today,tyndp2026}.csv` (from `PATEX_PyPSA/scripts/data_centres_tables.py`;
+  sources stored in the fork's `data/data_centres/`), docs `energy.md` "Data centres";
+  ledger: base load minus today's data centres, rows `data centres`; pypsa2html carrier.
+  Checked on the composed 2030 network of the S2-enhanced EU28 run (base load ratio 1,
+  EU27 data centres 114 TWh). Fork tests 685 passed; patex_pypsa 40 / 41 (both envs);
+  pypsa2html 616. No run yet. Open points Q26.
+
 - 2026-12-01 **EV flexibility: Elia High Flex, extrapolated, as the default** (fork
   `7ab2a917`, `ff69fcef`, `develop`; user: base run, not a scenario): the `ev_flexibility`
   defaults `market_share` and `charging_weights` = PyPSA-Wal's `scen_evflex`: Elia AdeqFlex

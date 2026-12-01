@@ -116,3 +116,11 @@ the sector doc and deleting it here.
   `reduce_space_heat_exogenously: false` their heat stays at today's level up to 2050.
   Keep (simple, conservative) or apply PyPSA-Eur's reduction to them only (small hook)?
   GB and CH weigh the most (interconnections with FR, BE, DE, IT).
+- **Q26 Data centres (`patex.data_centers`, 2026-12-01).** (a) Which level for PAC 2.0:
+  Commission / IEA EU total with TYNDP shares (implemented), TYNDP NT as is (twice
+  higher in 2030), or lower (sufficiency)? Ask CAN whether their scenario assumes one.
+  (b) Today's level for France: JRC 2022 9.6 TWh vs SDES 2024 4.3–6 TWh. (c) Ireland
+  below its metered level until about 2037 with the TYNDP 2040 share: floor at the
+  latest metered value (7.7 TWh 2025) or EirGrid's own forecast? (d) Does PatEx's
+  services electricity hold today's data centres at the JRC level (IE: check against
+  Eurostat services electricity), otherwise the subtraction removes too much.

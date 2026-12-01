@@ -74,6 +74,11 @@ add, or move items to "Done" with the commit.
   modelled losses well below PatEx's, `FINDINGS.md`).
 - [ ] **Report of the reference run** (pypsa2html, 3h for published results: the 24h
   resolution removes batteries and distorts solar, `REPORT_REVIEW.md`), then publish.
+- [ ] **Data centres run** (`patex.data_centers`, fork 2026-12-01, off by default): enable
+  in the next EU28 run and compare with the same run without (capacities, CO2 price, gas,
+  system cost, DK / NL / PT); check the log lines `patex.data_centers` and `PatEx data
+  centres <ct>` and the ledger rows `data centres` / `base load`. Open points Q26; final
+  TYNDP 2026 edition to swap in when published (`scripts/data_centres_tables.py`).
 - [ ] Options for later runs: cold-year sensitivity (2010) for heating peaks; NESO embedded
   wind and solar to correct GB's hourly shape (NESO National Demand excludes them);
   national production data for fallback countries' industry (NO aluminium, alumina).
@@ -151,6 +156,10 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 ## Done
 
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
+
+- 2026-12-01 Data centres as a flat load of their own (`patex.data_centers`, default off):
+  Commission / IEA EU27 total, TYNDP 2026 growth and shares, today's (JRC 2022, IE CSO)
+  out of the base load; ledger and pypsa2html updated (fork, next commit).
 
 - 2026-12-01 EV flexibility default = Elia High Flex extrapolated (PyPSA-Wal `scen_evflex`:
   market share 0.355 in 2040, 0.493 in 2050), generator `scripts/build_ev_charging_weights.py`
