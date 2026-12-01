@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-01 **EV flexibility, ambitious case** (fork `7ab2a917`, `develop`): overlay
+  `config/patex/ev-flex-high.yaml` = PyPSA-Wal's `scen_evflex`: Elia AdeqFlex 2025
+  "Current commitments - High Flex" to 2036, then the steerable share (ceiling 0.85 =
+  1 - public charging) and the market share of it (ceiling 0.70, assumption) continued as
+  saturating logistics: market share 0.131 / 0.270 / 0.355 / 0.493 in 2030 / 35 / 40 / 50
+  (base 0.07 / 0.172 / 0.18 / 0.18). Generator `scripts/build_ev_charging_weights.py`
+  ported from PyPSA-Wal (reproduces the `ev_flexibility` defaults exactly); tests pin
+  defaults and overlay to it. Docs `transport.md` (why: German NEP 2037/2045 30-55 % of
+  households market-oriented in 2045, TYNDP 2024 whole fleet; minimum state of charge
+  explained). Research on per-country EV data: `private_notes/ev_research/`. No run yet.
 - 2026-12-01 **Carbon coherence** (fork `2661e840`, `develop`): under `patex.co2_intensity`,
   after brownfield, every link at one CO2 intensity per fuel (`scripts/_carbon_coherence.py`):
   combustion CO2 ports of every vintage sum to the horizon's intensity; fuels made from
