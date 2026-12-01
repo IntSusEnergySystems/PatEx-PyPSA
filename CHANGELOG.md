@@ -7,16 +7,18 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
-- 2026-12-01 **EV flexibility, ambitious case** (fork `7ab2a917`, `develop`): overlay
-  `config/patex/ev-flex-high.yaml` = PyPSA-Wal's `scen_evflex`: Elia AdeqFlex 2025
-  "Current commitments - High Flex" to 2036, then the steerable share (ceiling 0.85 =
+- 2026-12-01 **EV flexibility: Elia High Flex, extrapolated, as the default** (fork
+  `7ab2a917`, `ff69fcef`, `develop`; user: base run, not a scenario): the `ev_flexibility`
+  defaults `market_share` and `charging_weights` = PyPSA-Wal's `scen_evflex`: Elia AdeqFlex
+  2025 "Current commitments - High Flex" to 2036, then the steerable share (ceiling 0.85 =
   1 - public charging) and the market share of it (ceiling 0.70, assumption) continued as
   saturating logistics: market share 0.131 / 0.270 / 0.355 / 0.493 in 2030 / 35 / 40 / 50
-  (base 0.07 / 0.172 / 0.18 / 0.18). Generator `scripts/build_ev_charging_weights.py`
-  ported from PyPSA-Wal (reproduces the `ev_flexibility` defaults exactly); tests pin
-  defaults and overlay to it. Docs `transport.md` (why: German NEP 2037/2045 30-55 % of
-  households market-oriented in 2045, TYNDP 2024 whole fleet; minimum state of charge
-  explained). Research on per-country EV data: `private_notes/ev_research/`. No run yet.
+  (was 0.07 / 0.172 / 0.18 / 0.18). Nothing else changes (availability, 60 kWh, minimum
+  state of charge 0.8 at 07:00, no V2G). Generator `scripts/build_ev_charging_weights.py`
+  ported from PyPSA-Wal; tests pin the defaults to it. Docs `transport.md` (why: German NEP
+  2037/2045 30-55 % of households market-oriented in 2045, TYNDP 2024 whole fleet).
+  Research on per-country EV data: `private_notes/ev_research/`. Fork tests 676 passed.
+  No run yet (next runs on Lemaitre4).
 - 2026-12-01 **Carbon coherence** (fork `2661e840`, `develop`): under `patex.co2_intensity`,
   after brownfield, every link at one CO2 intensity per fuel (`scripts/_carbon_coherence.py`):
   combustion CO2 ports of every vintage sum to the horizon's intensity; fuels made from

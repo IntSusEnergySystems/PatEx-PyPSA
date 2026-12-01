@@ -135,8 +135,8 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 
 ## Later
 
-- [ ] **T40 EV flexibility per country (follow-up of the `ev-flex-high` overlay)**: the
-  overlay (2026-12-01) is Belgian (Elia) for every country. Candidates, sources in
+- [ ] **T40 EV flexibility per country**: the default (Elia High Flex extrapolated,
+  2026-12-01) is Belgian for every country. Candidates, sources in
   `private_notes/ev_research/EV_SOURCES_2026-12-01.md`: (a) scale the 2030-2035 market
   share per country with ACER-CEER 2026 smart-meter and dynamic-contract shares
   (convergence by 2040, EU smart-meter minimums); (b) per-country plugged-in shape from
@@ -152,9 +152,9 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
 
-- 2026-12-01 EV flexibility, ambitious case: overlay `config/patex/ev-flex-high.yaml`
-  (PyPSA-Wal `scen_evflex`: Elia High Flex extrapolated, market share 0.355 in 2040,
-  0.493 in 2050), generator `scripts/build_ev_charging_weights.py` ported (fork `7ab2a917`).
+- 2026-12-01 EV flexibility default = Elia High Flex extrapolated (PyPSA-Wal `scen_evflex`:
+  market share 0.355 in 2040, 0.493 in 2050), generator `scripts/build_ev_charging_weights.py`
+  ported (fork `7ab2a917`, `ff69fcef`).
 - 2026-11-24 Onshore wind potential with the pypsa-wal method on European data, NWE9,
   compared with ENSPRESO (fork `cbe72799`, `workflow_onwind_eu/`; not in the model);
   national-law variant added the same day (fork, next commit).
