@@ -124,7 +124,16 @@ def main():
         "landing": {"scenario": a.run, "node": countries[0], "page": "key_figures"},
         # key figures, emissions and Sankeys per country, EU and all countries only,
         # never per bidding zone (Julien's html_report notes, 2026-12-01)
-        "output": {"dir": a.html_dir, "plotly": "cdn", "aggregate_pages": AGGREGATE_PAGES},
+        "output": {
+            "dir": a.html_dir,
+            "plotly": "cdn",
+            "aggregate_pages": AGGREGATE_PAGES,
+            # Sankeys (Julien, 2026-12-01): sources are local production and imports
+            # only (the EU pools drawn as imports / exports); links under 0.05 % of the
+            # region's final energy (carbon: gross carbon) hidden
+            "sankey_merge_trade": True,
+            "sankey_min_share": 0.0005,
+        },
         "plots": PLOTS,
         "kpis": [{"id": k, "enabled": False} for k in KPIS_OFF],
     }
