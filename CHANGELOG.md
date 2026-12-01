@@ -602,6 +602,18 @@ Not modified. Used as is (`patex run`, dataset `47.x.4` on S3).
 
 ## PATEX_PyPSA
 
+### 2026-12-01 — Report layout from Julien's `html_report` notes
+
+- `scripts/pypsa2html_config.py`: key figures, emissions and Sankeys built per country, EU
+  and all countries only (pypsa2html `output.aggregate_pages`, `e362b4b`); key-figures page
+  = table (system cost, net GHG, capture and its origins, storage, utilisation, final and
+  primary energy, self-sufficiency, net electricity import, battery discharge,
+  curtailment, price statistics), electricity mix pie (year selector), capacity panels
+  (PV, wind, batteries, electrolysis; storage by type) read on the networks; emissions
+  page = by sector and by source.
+- Open: country and EU primary energy rises while the study-wide one falls: oil drawn
+  from the EU pool (`eupi → pet_fe`) is not counted in a country's primary energy.
+
 ### 2026-11-09 — T32 PatEx CO2 stored in the bundle
 
 - Rule `co2 stored` (`patex_parameters_{h}.csv`, Mt/a): `clm_total-emissions-CCS` × −1;

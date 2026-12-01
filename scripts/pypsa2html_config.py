@@ -36,6 +36,35 @@ EU27 = {
 }
 
 
+#: pages built only for countries, the EU group and all countries
+AGGREGATE_PAGES = ["key_figures", "emissions", "sankeys"]
+
+#: key-figures page: the table, the electricity mix (pie, one horizon at a time) and
+#: the capacity bar charts (PV, wind, batteries, electrolysis; storage by type);
+#: emissions page: by sector and by source
+PLOTS = {
+    "key_figures_ghg": False,
+    "key_figures_costs": False,
+    "key_figures_capacities": False,
+    "key_figures_elec_mix": True,
+    "key_figures_capacity_overview": True,
+    "key_figures_storage_overview": True,
+    "ghg_cum_by_sector": False,
+}
+
+#: key figures left out of the table: the list asked for is system cost, net GHG,
+#: capture (with its origins), storage, utilisation, final and primary energy,
+#: self-sufficiency, net electricity import, battery discharge, curtailment and
+#: price statistics; generation is in the mix pie, capacities in the bar charts
+KPIS_OFF = [
+    "co2_price", "ghg_cumulative",
+    "elec_nuclear", "elec_solar", "elec_wind", "elec_gas",
+    "cap_solar", "cap_onwind", "cap_offwind", "cap_nuclear", "cap_gas_power",
+    "cap_battery", "cap_electrolysis", "cap_power_to_heat", "cap_ccs",
+    "storage_battery", "storage_thermal", "storage_h2",
+]
+
+
 def country_groups(network_file):
     n = pypsa.Network(network_file)
     # Electricity buses carry the node locations pypsa2html detects.
@@ -93,7 +122,11 @@ def main():
             }
         ],
         "landing": {"scenario": a.run, "node": countries[0], "page": "key_figures"},
-        "output": {"dir": a.html_dir, "plotly": "cdn"},
+        # key figures, emissions and Sankeys per country, EU and all countries only,
+        # never per bidding zone (Julien's html_report notes, 2026-12-01)
+        "output": {"dir": a.html_dir, "plotly": "cdn", "aggregate_pages": AGGREGATE_PAGES},
+        "plots": PLOTS,
+        "kpis": [{"id": k, "enabled": False} for k in KPIS_OFF],
     }
     a.out.write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True))
     print(f"{a.out}: countries {countries}")
