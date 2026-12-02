@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Q21 answered: urea CO2 is not counted twice in PatEx** (docs only): PatEx
+  calibrates ammonia process CO2 on inventory 2.B.1, which is net of the CO2 recovered for
+  urea (IPCC 2006 Vol. 3 eq. 3.3), and urea application on 3.H; checked against UNFCCC v23.
+  The excess over feedstock-gas carbon is the plant's fuel gas (2.B.1 covers feedstock +
+  fuel). Fork `docs/industry.md` corrected; Q21 narrowed to the NL 3.H case (NL reports
+  3.H as IE). Figures in private FINDINGS.
+
 - 2026-12-01 **Data centres** (`patex.data_centers`, default off; fork `develop`, user):
   neither model has data centres as a demand (today's inside the measured load; PatEx
   has none, user 2026-12-01). Today's (JRC EUR 31841 Figure 2, 2022, read from the vector

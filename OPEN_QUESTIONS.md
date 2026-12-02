@@ -70,12 +70,10 @@ the sector doc and deleting it here.
   is only a supply route of synthetic liquids, e-MTO is 0 in levers2. Request: a methanol
   final demand (chemicals, and as a fuel, e.g. shipping, see Q14), so that PyPSA-Eur
   optimises its route as for ammonia. Until then nothing changes for methanol.
-- **Q21 Ammonia process CO2 and urea (2026-11-12).** PatEx's ammonia process CO2 per MWh
-  of feedstock gas is above the carbon natural gas contains, and urea application CO2 is
-  also booked in agriculture (3H): is the ammonia factor gross (urea carbon counted
-  twice) or does it include something else? No effect on the model since the ammonia
-  route is optimised (PyPSA-Eur computes the reforming CO2), but it matters for PatEx's
-  own totals.
+- **Q21 Urea CO2 in NL (2026-12-02; for Climact, minor).** The general question (urea
+  counted twice?) is answered, no (fork `docs/industry.md`). Left: NL reports 3.H as "IE"
+  (urea CO2 inside its gross 2.B.1), yet PatEx books a small 3.H for NL: which inventory
+  edition is PatEx's NL ammonia target, and should NL's 3.H be 0? No effect on the model.
 - **Q23 Energy-branch own use frozen (2026-11-19, audit #9).** In
   `elc_energy-sankey-detailed`, the own use of coke ovens and blast furnaces (`CO-BF-fec`)
   and of the other energy industries (`other-energy-industries-fec`: extraction, mines, …)
