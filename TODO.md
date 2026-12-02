@@ -199,10 +199,10 @@ One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
 
 - 2026-12-02 T42 Interconnection needs rule after 2030 (ENTSO-E TYNDP 2024 system needs,
   per border 2.5 x need, budget 1.5 x need over all borders; replaces the factor 1.5);
-  to run with the next EU28 runs (fork, next commit).
+  to run with the next EU28 runs (fork `1df18956`).
 - 2026-12-02 Interconnection caps corrected: internal TYNDP projects not counted (19 GW
   before the factor, DE-NL 2040 cap 26.9 → 14.3 GW), Northern Ireland on the Irish side
-  of GB-IE, Greenlink restored, offshore-hub projects merged (fork, next commit).
+  of GB-IE, Greenlink restored, offshore-hub projects merged (fork `55be1556`).
 - 2026-12-01 Data centres as a flat load of their own (`patex.data_centers`, default off):
   Commission / IEA EU27 total, TYNDP 2026 growth and shares, on top of PatEx's base load
   (today's, JRC 2022 / IE CSO, out of the measured load's shape only); ledger and pypsa2html updated (fork, next commit).
