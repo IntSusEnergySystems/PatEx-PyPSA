@@ -112,6 +112,14 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
+- **T42 Interconnection `factor` after 2030** (user, 2026-12-02): 1.5 × planned grid from
+  2035 is subjective; the model's planned grid grows only 4 % after 2030, so the factor
+  carries almost all growth (2040 = 1.57 × 2030, 4.6 %/a) against ENTSO-E's reference grid
+  +2.0 %/a 2030-2040 (2040 = 1.22 × 2030, 2050 = 1.43 ×), +2.5 %/a 2025-2030 (fork
+  `docs/energy.md` "Growth of the planned grid", `scripts/interconnection_ntc_growth.py`).
+  Options: a growth rate per year on the 2030 grid instead of a flat factor; ENTSO-E
+  system-needs study (TYNDP 2024) for the "needed" grid; AC base at NTC level as a
+  sensitivity (zonal model: no internal congestion).
 - **Onshore wind cap** (fork `975bab3a`): national-law variant v13 used as the cap after
   2030 (Julien, 2026-11-27; `data/onshore_wind_potential_national_v13.csv`, = ladder step
   D). Open: rerun the model with it; restriction ladder A-F published (page
@@ -190,6 +198,9 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
 
+- 2026-12-02 Interconnection caps corrected: internal TYNDP projects not counted (19 GW
+  before the factor, DE-NL 2040 cap 26.9 → 14.3 GW), Northern Ireland on the Irish side
+  of GB-IE, Greenlink restored, offshore-hub projects merged (fork, next commit).
 - 2026-12-01 Data centres as a flat load of their own (`patex.data_centers`, default off):
   Commission / IEA EU27 total, TYNDP 2026 growth and shares, on top of PatEx's base load
   (today's, JRC 2022 / IE CSO, out of the measured load's shape only); ledger and pypsa2html updated (fork, next commit).

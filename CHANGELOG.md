@@ -7,6 +7,22 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Interconnection caps corrected** (`interconnection_limits`, user; fork
+  `docs/energy.md` "Cross-border transmission"): (1) TYNDP books internal reinforcements
+  on the borders they relieve (German HVDC corridors on DE-NL / DE-DK / DE-FR / BE-DE,
+  lines inside LU, AT, CH, GR): 21 projects flagged `internal` by hand and not counted,
+  since the base already takes the border lines as fully usable (19 GW before the factor;
+  2040 caps DE-NL 26.9 → 14.3, DE-LU 11.0 → 7.4, DE-DK 18.2 → 15.5 GW). (2) Northern
+  Ireland counts as IE for the border keys (`AREA_COUNTRY`, AC island of IE): GB-IE =
+  Moyle + EWIC + Greenlink 1.5 GW (was 4.2 GW with the North-South lines, Moyle uncapped);
+  TYNDP / NTC zone UKNI → IE. (3) Greenlink (500 MW, 2025), added at zero by upstream's
+  `new_link_capacity: zero`, restored (`in_service_links`). (4) Offshore-hub projects
+  (EE-OBZ-LV, DE-Bornholm-DK) merged into one onshore pair. `update_interconnection_projects.py
+  --reclassify`; NTC 2030 regenerated from the local TYNDP 2026 file (GB-IE 1300 → 1450).
+  Context for the factor: `scripts/interconnection_ntc_growth.py` (TYNDP 2026 reference
+  grid +2.5 %/a 2025-2030, +2.0 %/a 2030-2040; T42). In the S2-enhanced EU28 run the caps
+  bound on 21-28 of 59 borders; the corrected caps bind on DE-NL too. Takes effect at the
+  next compose.
 - 2026-12-02 **Carbon capture options and industry waste fuel bus** (user; fork
   `docs/energy.md` "Carbon capture options", `docs/industry.md`): no gas CHP CC
   (`sector.chp.fuel_cc: [solid biomass]`); BtL CC and biomass-to-methanol CC on (CO2
