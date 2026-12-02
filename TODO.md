@@ -24,6 +24,11 @@ add, or move items to "Done" with the commit.
   incl. biomass; sensitivity run at 0.5 Mt/a (size of the flagship projects). Cap per
   country and fuel = fuel in plants above the threshold / country's use of that fuel.
   Then a run with the new bundle (levers2 re-exported 2026-12-02 with `waste fuel emission`).
+  **Blocked 2026-12-02: EEA servers down (503)**; retry the IED / E-PRTR / LCP dataset
+  (v16, LCP 2016-2024; check first in its metadata PDF that the LCP energy input is split
+  by fuel). Checked meanwhile, not sufficient alone: Hotmaps industrial sites (ETS 2014
+  CO2 per site, biomass counted 0, fuel demand without fuel split, energy-intensive
+  sectors only) and JRC-PPDB-OPEN (ENTSO-E units, electric capacity only, no CHP heat).
 - [ ] **Reports: "2025 statistics" column** (user, 2026-12-02; fork `docs/reporting.md`):
   done for the EU28 S2-enhanced report (key figures, capacities, emissions, final energy).
   Open: (a) where Ember and the base-year fleet differ by more than 5 % (gas −22 %,
