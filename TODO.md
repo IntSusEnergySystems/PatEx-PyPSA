@@ -17,6 +17,17 @@ add, or move items to "Done" with the commit.
   the ground-PV per node (fork branch `feature/ground-pv-atlite-2`), into the fork's
   `data/` + README and a copy on Lemaitre4; links that worked before and fallbacks in
   `private_notes/ground_pv_atlite/STATUS.md`. Through a Haiku subagent.
+- [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03; analysis 2026-12-02 on the
+  S2-enhanced −98 % run, 2040): no fossil supply cap binds (GB/NO production caps barely
+  used, EU gas import cap slack); fossil use is set by the CO2 cap, and the split by
+  origin is degenerate (same fuel cost for LNG, pipeline entries, EU/GB/NO fields, plus
+  the 0.01 EUR/MWh `import_limits.transit_penalty` tie-break that steers away from GB/NO).
+  Domestic caps of GB/NO = today's Eurostat PPRD, flat to 2040 (GB: 2019, zeros after
+  Brexit); no reserves or decline. To do: (1) pipeline gas (NO, GB) cheaper than LNG
+  from an official price spread; (2) GB/NO production caps per horizon from NSTA and the
+  Norwegian Offshore Directorate projections (Haiku subagent for the sources); (3) or at
+  least a caveat on the reports' "imports by origin" charts. Julien to choose how far
+  the scenario may rely on non-EU fossil supply.
 - [ ] **T41 Size cap on combustion capture** (user, 2026-12-02; fork `docs/energy.md`,
   "Carbon capture options"): cap `urban central solid biomass CHP CC`, `waste CHP CC`,
   `renewable waste CHP CC`, `solid biomass / gas for industry CC` and the non-kiln part of
