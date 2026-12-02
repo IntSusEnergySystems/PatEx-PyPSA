@@ -449,7 +449,7 @@ def sankey_page(
 PatEx sector or end use (middle) to the PyPSA-Eur input it becomes (right). Link colour =
 PyPSA-Eur sector of the input: {legend}. Grey right-hand nodes are PatEx energy that is not
 passed on purpose (ambient heat: PyPSA-Eur uses heat-pump COPs; industrial solid waste:
-only its CO2 is passed). Every row of the PatEx demand
+only its CO2 is passed, on its own bus). Every row of the PatEx demand
 variables is drawn exactly once (<code>data/sankey_flows.csv</code>). Flows below {threshold} TWh
 are hidden.</p>
 <div class="controls">Country: <select id="country"></select></div>

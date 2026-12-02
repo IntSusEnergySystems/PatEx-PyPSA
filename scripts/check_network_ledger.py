@@ -109,7 +109,7 @@ CHECKS = {
         ["process emissions"],
         "industry",
         "process emission",
-        "MtCO2/a, incl. solid waste CO2",
+        "MtCO2/a (solid waste CO2 included in bundles before 2026-12-02)",
     ),
     "industry oil": (["oil for industry"], "industry", "oil for industry", "burnt, with CO2"),
     "industry ammonia": (["NH3"], "industry", "ammonia", "NH3 demand, route optimised"),
@@ -248,13 +248,20 @@ if shipping_override:
         "electricity navigation - electricity international navigation", "",
     )
 
+if "waste fuel emission" in bundles["industry"].columns:
+    # industry solid waste CO2 on its own bus (bundles from 2026-12-02)
+    CHECKS["industry waste fuel emissions"] = (
+        ["industry waste fuel emissions"], "industry", "waste fuel emission",
+        "MtCO2/a, kilns and other industry",
+    )
+
 rows = []
 for name, (carriers, bundle, expression, note) in CHECKS.items():
     present = [c for c in carriers if c in loads.index]
     if not present:
         continue
     network = loads.loc[present].sum()
-    if name == "process emissions":  # a negative load on the process emissions bus
+    if name in ("process emissions", "industry waste fuel emissions"):  # negative loads
         network = -network
     patex = signed_sum(bundles[bundle], expression)
     # only loads located at "EU" are aggregated; loads of countries without PatEx data

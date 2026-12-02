@@ -119,7 +119,10 @@ def horizon_tables(
     """``{target: country × category}`` wide tables for one planning horizon.
 
     ``waste_factor`` (country → MtCO2/TWh) turns the industry ``solid waste`` energy,
-    which PyPSA-Eur has no carrier for, into CO2 added to ``process emission``.
+    which PyPSA-Eur has no carrier for, into CO2: ``waste fuel emission`` (all of it)
+    and ``waste fuel emission kilns`` (the part burned in cement and lime kilns, a
+    subset), on their own bus in the fork (capture as for process emissions, reported
+    as fossil). Before 2026-12-02 this CO2 was added to ``process emission``.
     ``heat_efficiency`` (country × ``total {sector} {use} efficiency``, PatEx useful /
     final heat, ``heat.heating_efficiencies``) goes to the parameters, and the district
     heat share is then taken on the useful heat, the base PyPSA-Eur applies it to
@@ -155,10 +158,12 @@ def horizon_tables(
     if "solid waste" in industry:
         if waste_factor is None:
             raise ValueError("industry solid waste needs the PatEx CO2 factors (--dataset)")
-        waste_co2 = industry.pop("solid waste") * waste_factor.reindex(industry.index)
-        if waste_co2.isna().any():
-            raise ValueError(f"no solid-waste CO2 factor for {list(waste_co2.index[waste_co2.isna()])}")
-        industry["process emission"] = industry.get("process emission", 0.0) + waste_co2
+        factor = waste_factor.reindex(industry.index)
+        if factor.isna().any():
+            raise ValueError(f"no solid-waste CO2 factor for {list(factor.index[factor.isna()])}")
+        for energy, co2 in WASTE_COLUMNS.items():
+            waste = industry.pop(energy) if energy in industry else 0.0
+            industry[co2] = waste * factor
 
     parameters = out["parameters"]
     if heat_efficiency is not None or "district heat" in parameters:
@@ -197,6 +202,13 @@ INDUSTRY_TOTALS = {
     "process": "ind_emissions-by-material-by-type[MtCO2e]",
 }
 PROCESS_COLUMNS = ["process emission", "process emission from feedstock"]
+#: industry solid waste energy [TWh] → its CO2 column [MtCO2] (``horizon_tables``)
+WASTE_COLUMNS = {
+    "solid waste": "waste fuel emission",
+    "solid waste kilns": "waste fuel emission kilns",
+}
+#: industry categories that are a subset of another one: not in the energy balance
+SUBSET_COLUMNS = ["solid waste kilns"]
 
 
 def check_industry_balance(
@@ -208,8 +220,10 @@ def check_industry_balance(
     ind = long[long["target"].isin(["industry", "routes"])]
     is_process = ind["category"].str.split("|").str[-1].isin(PROCESS_COLUMNS)
     is_prod = ind["category"].str.endswith(" production")
+    is_subset = ind["category"].isin(SUBSET_COLUMNS)
     sums = {
-        "energy": ind[~is_process & ~is_prod].groupby(["country", "year"])["value"].sum(),
+        "energy": ind[~is_process & ~is_prod & ~is_subset]
+        .groupby(["country", "year"])["value"].sum(),
         "process": ind[is_process].groupby(["country", "year"])["value"].sum(),
     }
     for kind, variable in INDUSTRY_TOTALS.items():
@@ -426,7 +440,7 @@ def export_coupling_dir(
         "agriculture_shares_sha256": sha256(mappings_dir / AGRICULTURE_SHARES_FILE),
         "countries": sorted(long["country"].unique()),
         "horizons": horizons,
-        "units": "TWh/a; process emissions MtCO2e/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; non-modelled co2 * MtCO2/a; heating efficiencies [-] (useful / final)",
+        "units": "TWh/a; process emissions MtCO2e/a; waste fuel emission (kilns) MtCO2/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; non-modelled co2 * MtCO2/a; heating efficiencies [-] (useful / final)",
         "co2_factors": dataset or ("given" if co2_factors is not None else None),
         "heating_efficiencies": (
             {"dataset": dataset, "levers_default": levers_default,

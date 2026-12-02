@@ -98,7 +98,10 @@ the sector doc and deleting it here.
 
 - **Q16 Scenario settings (T11, T28–T34).** CO2 target (EU or national, or PatEx's own
   emission trajectory per country), nuclear (rules set by the user on 2026-11-07, T34: one
-  10-year extension, 50 years default; new build allowed anywhere?), CCS (fossil CCS allowed?),
+  10-year extension, 50 years default; new build allowed anywhere?), CCS (set by the user on
+  2026-12-02, fork `docs/energy.md` "Carbon capture options": no gas CHP CC, SMR CC allowed
+  although CAN Europe rejects fossil-based hydrogen; open for CAN: combustion BECCS capped
+  by plant size (default, T41) or excluded),
   import limits (electricity and per fuel), cross-border capacities (TYNDP?). The relative
   cap's 1990 baseline is the CO2-only inventory; the model counts physical carbon (no CRF
   calibration, see the fork's `docs/energy.md`), so the scope differs on refining of

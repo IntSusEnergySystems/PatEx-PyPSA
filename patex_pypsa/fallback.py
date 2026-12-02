@@ -31,7 +31,7 @@ it like a PatEx country. Rules (user, 2026-11-12):
 - **Industry** places the country relative to the EU in one source (Eurostat energy
   balances, UNFCCC inventory), same year on both sides, and applies that to PatEx's
   EU values: ``x_c(h) = x_EU,PatEx(h) × src_c / src_EU``. This keeps PatEx's carrier
-  definitions (coke in coal, waste CO2 in process emissions…).
+  definitions (coke in coal, waste fuel CO2 scaled like the process emissions…).
 
 Pure pandas: the fork's ``build_patex_demands`` feeds the base data.
 """
@@ -93,6 +93,9 @@ INDUSTRY_GROUPS: dict[str, list[str]] = {
 INDUSTRY_SCALED = {
     "process emission": "process emission",
     "process emission from feedstock": "naphtha",
+    # industry waste fuel CO2 (kilns: cement, lime, ceramics), as the process CO2
+    "waste fuel emission": "process emission",
+    "waste fuel emission kilns": "process emission",
 }
 #: industry columns PatEx sets to 0 (their energy is in other carriers)
 INDUSTRY_ZERO = ["coke", "ammonia", "methanol"]

@@ -10,6 +10,20 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **T41 Size cap on combustion capture** (user, 2026-12-02; fork `docs/energy.md`,
+  "Carbon capture options"): cap `urban central solid biomass CHP CC`, `waste CHP CC`,
+  `renewable waste CHP CC`, `solid biomass / gas for industry CC` and the non-kiln part of
+  `industry waste fuel CC` (bundle `waste fuel emission kilns`) per country at the share
+  of the activity in installations above a size threshold. Sourcing 2026-12-02: IEAGHG
+  TR 2024-03 ("small scale" = industry sites up to 0.1 Mt CO2/a, power up to 100 MWe; no
+  hard cut-off); site data downloaded: Hotmaps industrial sites, JRC-PPDB-OPEN (fork
+  `data/ccs_point_sources/`, not unpacked yet); still needed: EU ETS verified emissions per
+  installation and fuel: **EEA Large Combustion Plants data (energy input by fuel per plant
+  >= 50 MWth)**, not the EU ETS file (ETS verified emissions count biomass CO2 as 0 and have
+  no fuel split). **Threshold 0.1 Mt CO2/a per installation (user, 2026-12-02)**, fuel CO2
+  incl. biomass; sensitivity run at 0.5 Mt/a (size of the flagship projects). Cap per
+  country and fuel = fuel in plants above the threshold / country's use of that fuel.
+  Then a run with the new bundle (levers2 re-exported 2026-12-02 with `waste fuel emission`).
 - [ ] **Reports: "2025 statistics" column** (user, 2026-12-02; fork `docs/reporting.md`):
   done for the EU28 S2-enhanced report (key figures, capacities, emissions, final energy).
   Open: (a) where Ember and the base-year fleet differ by more than 5 % (gas −22 %,

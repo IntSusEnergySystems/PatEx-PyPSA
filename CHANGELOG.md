@@ -7,6 +7,19 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Carbon capture options and industry waste fuel bus** (user; fork
+  `docs/energy.md` "Carbon capture options", `docs/industry.md`): no gas CHP CC
+  (`sector.chp.fuel_cc: [solid biomass]`); BtL CC and biomass-to-methanol CC on (CO2
+  separated by gasification anyway); SMR CC kept. Industry solid waste CO2 leaves
+  `process emission` for its own bundle columns (`waste fuel emission`, `... kilns` =
+  cement + lime) and bus `industry waste fuel emissions` with `industry waste fuel CC`
+  (cost of `process emissions CC`); fallback countries scaled like the process emissions;
+  older bundles unchanged in behaviour. levers2 bundle re-exported (process + waste =
+  previous process total, other columns identical; backup
+  `pypsa_inputs_before_2026-12-02_wastebus`). PatEx process emissions checked: CO2e
+  (GWP-100) with a small N2O / CH4 share, kept as CO2 (user: negligible). pypsa2html: rows
+  for the new carriers, capture row "of which fossil fuels" renamed "methane (any origin)
+  and non-renewable waste" (gas capture is not split by origin). Size cap: T41.
 - 2026-12-02 **Gas plants without closure year retire at 37 years** (`existing_lifetime`,
   default off, on in `config.patex.yaml` and `config.existing2025.yaml`; user): upstream
   dates them at commissioning + 25 years (technical lifetime of a new CCGT), which kept
