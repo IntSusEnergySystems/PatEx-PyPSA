@@ -24,6 +24,9 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   2025 capacities with gaps above 5 % flagged. Key-figures panels also show nuclear and
   gas power plants on their electric output.
   pypsa2html `build --node NODE` rewrites only the pages of the given nodes.
+  Key-figures battery panel in GWh (energy capacity), not discharge power (user). Column
+  added to the −98 % S2 and S2-enhanced reports (latest runs, no tracking PV); the −90 %
+  report is kept as is.
 - 2026-12-02 **Ground PV per node (branch, not merged): temporary HNV scaling** (fork
   `feature/ground-pv-atlite-2`, `201b41a9` + `92863f08`): the atlite ground-PV rules
   re-applied on develop; without the EEA HNV raster (EEA servers down; it had been
