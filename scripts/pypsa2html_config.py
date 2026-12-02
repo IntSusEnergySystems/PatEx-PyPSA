@@ -50,6 +50,7 @@ PLOTS = {
     "key_figures_elec_mix": True,
     "key_figures_capacity_overview": True,
     "key_figures_storage_overview": True,
+    "key_figures_res_share": True,
     "ghg_cum_by_sector": False,
 }
 
