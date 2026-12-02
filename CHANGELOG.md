@@ -18,10 +18,12 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 - 2026-12-02 **Reports: "2025 statistics" column** (fork `docs/reporting.md`; pypsa2html
   `can-climact` D27; `scripts/build_statistics_2025.py`, `pypsa2html_config.py
   --reference`): capacities from the base-year network (gas at 37 years), batteries from
-  SolarPower Europe (end 2025, DE IT GB BG), generation Ember 2025, final energy Eurostat
+  SolarPower Europe (EU Battery Storage Market Review 2025: DE IT BG NL ES, EU total; GB
+  16 GWh), generation Ember 2025, final energy Eurostat
   / DUKES / BFE 2024, CO2 Eurostat env_air_gge / UK inventory 2024; check against Ember
   2025 capacities with gaps above 5 % flagged. Key-figures panels also show nuclear and
   gas power plants on their electric output.
+  pypsa2html `build --node NODE` rewrites only the pages of the given nodes.
 - 2026-12-02 **Ground PV per node (branch, not merged): temporary HNV scaling** (fork
   `feature/ground-pv-atlite-2`, `201b41a9` + `92863f08`): the atlite ground-PV rules
   re-applied on develop; without the EEA HNV raster (EEA servers down; it had been

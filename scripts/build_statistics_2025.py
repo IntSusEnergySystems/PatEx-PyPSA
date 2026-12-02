@@ -10,7 +10,8 @@ group, all countries):
   PyPSA-Eur base-year network ``existing-2025`` (powerplantmatching, IRENA 2025,
   rooftop shares), read with pypsa2html's own tables so the rows match the scenario
   columns; gas units re-dated with the closure age of ``existing_lifetime`` (37 years)
-  from ``powerplants.csv``; batteries from SolarPower Europe (end 2025, DE IT GB BG);
+  from ``powerplants.csv``; batteries from SolarPower Europe (end 2025: DE IT BG NL ES, the EU
+  total, GB);
 * electricity generation (``balance.electricity``): Ember 2025;
 * final energy (``indicator.fec_matrix``, rows ``<carrier>><sector>``): Eurostat
   ``nrg_bal_c`` 2024, GB DUKES 2026 table 1.1 (2024), CH BFE Gesamtenergiestatistik T17
@@ -58,8 +59,9 @@ SRC_CAP = (
     "plants without a reported closure year retired at 37 years (Tong et al. 2019)"
 )
 SRC_BATTERY = (
-    "batteries: SolarPower Europe, European Battery Market Outlook 2026-2030 (June 2026), "
-    "fleet at the end of 2025 (Germany, Italy, United Kingdom, Bulgaria only)"
+    "batteries: SolarPower Europe, EU Battery Storage Market Review 2025 (February 2026), "
+    "fleet at the end of 2025 (EU total; Germany, Italy, Bulgaria, Netherlands, Spain, "
+    "United Kingdom only)"
 )
 SRC_EMBER = "electricity generation 2025: Ember, Yearly electricity data (2026), CC-BY 4.0"
 SRC_FEC = {
@@ -89,10 +91,12 @@ OVERVIEW_POWER_ROWS = [
 ]
 OVERVIEW_STORAGE_ROWS = ["Pumped hydro storage", "Hydro reservoirs"]
 
-#: SolarPower Europe, European Battery Market Outlook 2026-2030: Fig. 8 (Europe 2025:
-#: 101 GWh) x Fig. 12 (shares of the cumulative fleet 2025); MWh
-SPE_EUROPE_2025_GWH = 101.0
-SPE_SHARES_2025 = {"DE": 0.25, "IT": 0.18, "GB": 0.17, "BG": 0.03}
+#: SolarPower Europe, EU Battery Storage Market Review 2025 (February 2026), fleet at the
+#: end of 2025 (all segments): Fig. 6 (EU 77.3 GWh) x Fig. 10 (shares of the EU fleet);
+#: GB from Box 1 ("nearing 16 GWh"). GWh
+SPE_EU_2025_GWH = 77.3
+SPE_SHARES_EU_2025 = {"DE": 0.33, "IT": 0.24, "BG": 0.04, "NL": 0.04, "ES": 0.04}
+SPE_OTHER_2025_GWH = {"GB": 16.0}
 
 GAS_LIFETIME = 37.0
 
@@ -187,13 +191,17 @@ def network_capacities(existing_cfg: Path, real: list[str], gas: pd.DataFrame) -
     return out, ctx
 
 
-def battery_rows(countries: list[str]) -> pd.DataFrame:
-    rows = []
-    for ct in countries:
-        if ct in SPE_SHARES_2025:
-            mwh = SPE_SHARES_2025[ct] * SPE_EUROPE_2025_GWH * 1e3
-            for key in ("capacity.storage", "network_capacity.storage"):
-                rows.append((ct, key, "Grid-scale battery", mwh, "MWh", SRC_BATTERY))
+def battery_rows(countries: list[str], groups: dict[str, list[str]]) -> pd.DataFrame:
+    """Battery fleet (MWh) of the countries SolarPower Europe names, plus the EU total
+    when the report has an ``EU`` group. No other group: most countries are unknown."""
+    gwh = {ct: share * SPE_EU_2025_GWH for ct, share in SPE_SHARES_EU_2025.items()}
+    gwh.update(SPE_OTHER_2025_GWH)
+    values = {ct: gwh[ct] for ct in countries if ct in gwh}
+    if "EU" in groups:
+        values["EU"] = SPE_EU_2025_GWH
+    rows = [(node, key, "Grid-scale battery", v * 1e3, "MWh", SRC_BATTERY)
+            for node, v in values.items()
+            for key in ("capacity.storage", "network_capacity.storage")]
     return pd.DataFrame(rows, columns=["node", "table", "row", "value", "unit", "source"])
 
 
@@ -560,7 +568,7 @@ def main():
     data = a.data_dir
     ember = read_ember(data / "ember_global" / "yearly_full_release_europe.csv")
     country_rows = pd.concat([
-        battery_rows(countries),
+        battery_rows(countries, groups),
         generation_rows(read_ember(data / "ember" / "release_generation_yearly_europe.csv"),
                         countries),
         pd.concat([
@@ -572,7 +580,7 @@ def main():
                  data / "inventory" / "uk_co2_2024_crf_mapped.csv",
                  countries).assign(table="indicator.ghg_sector", unit="MtCO2/year"),
     ])
-    # batteries: countries only, never summed into groups (most countries unknown)
+    # batteries: never summed into groups (most countries unknown); EU total given
     summable = country_rows.loc[country_rows.row != "Grid-scale battery"]
     out = pd.concat([caps, country_rows, aggregate(summable, groups, loc_country, countries)])
     out["year"] = YEAR
