@@ -10,6 +10,13 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **Next session first: retry the EEA downloads** (EEA servers down on 2026-12-02,
+  user): (1) IED / E-PRTR / LCP dataset v16 (LCP energy input per plant, check the
+  metadata PDF for a per-fuel split first) for T41, into fork `data/ccs_point_sources/
+  eea_industrial_reporting/` + README; (2) HNV farmland 2012 raster (100 m, 69.6 MB) for
+  the ground-PV per node (fork branch `feature/ground-pv-atlite-2`), into the fork's
+  `data/` + README and a copy on Lemaitre4; links that worked before and fallbacks in
+  `private_notes/ground_pv_atlite/STATUS.md`. Through a Haiku subagent.
 - [ ] **T41 Size cap on combustion capture** (user, 2026-12-02; fork `docs/energy.md`,
   "Carbon capture options"): cap `urban central solid biomass CHP CC`, `waste CHP CC`,
   `renewable waste CHP CC`, `solid biomass / gas for industry CC` and the non-kiln part of
