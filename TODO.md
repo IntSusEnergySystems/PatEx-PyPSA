@@ -40,10 +40,8 @@ add, or move items to "Done" with the commit.
   done for the EU28 S2-enhanced report (key figures, capacities, emissions, final energy).
   Open: (a) where Ember and the base-year fleet differ by more than 5 % (gas −22 %,
   bioenergy −61 %, coal by country, hydro): Julien to decide network vs Ember for those
-  groups; (b) battery fleet of the other countries and battery power (GW): now in fork
-  `data/existing_batteries/existing_batteries_2025.csv` (`existing_batteries`, 2026-12-02;
-  national statistics + rest of the EU by PV capacity): use it in `build_statistics_2025.py`
-  if Julien agrees (proxy values for 13 countries); (c) add the column to the NWE / levers2 report when rebuilt; (d)
+  groups; (b) batteries: done 2026-12-02 (every country, energy and power, from the fork's
+  `existing_batteries` data; −90 % report rebuilt, the −98 % ones by the other session); (c) add the column to the NWE / levers2 report when rebuilt; (d)
   reruns with `existing_lifetime` (gas 37 years) change the 2030 starting fleet: next
   EU28 runs.
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits

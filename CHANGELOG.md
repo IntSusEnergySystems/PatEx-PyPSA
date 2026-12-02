@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Report 2025 column: batteries from `existing_batteries`** (user;
+  `scripts/build_statistics_2025.py`, fork `docs/reporting.md`): the battery rows (energy
+  `Grid-scale battery`, power `battery power`) now come from the fork's
+  `existing_batteries_2025.csv` for all 28 countries and are summed into the groups (EU
+  77.3 GWh / 39.1 GW, all 95.9 GWh / 49.7 GW); before: SolarPower Europe for 6 countries
+  and the EU total, no power. `--batteries-only` swaps the battery rows of an existing
+  statistics file.
+
 - 2026-12-02 **Existing batteries** (`existing_batteries`, user; fork `docs/energy.md`
   "Existing batteries", `7f144ea1`): upstream had no existing battery, every 2030 battery
   was new. The end-2025 fleet now enters the first horizon as fixed `battery`

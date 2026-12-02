@@ -10,8 +10,10 @@ group, all countries):
   PyPSA-Eur base-year network ``existing-2025`` (powerplantmatching, IRENA 2025,
   rooftop shares), read with pypsa2html's own tables so the rows match the scenario
   columns; gas units re-dated with the closure age of ``existing_lifetime`` (37 years)
-  from ``powerplants.csv``; batteries from SolarPower Europe (end 2025: DE IT BG NL ES, the EU
-  total, GB);
+  from ``powerplants.csv``; batteries (energy and power, every country, summed into the
+  groups) from the fork's ``data/existing_batteries/existing_batteries_2025.csv`` (option
+  ``existing_batteries``: SolarPower Europe, national statistics, rest of the EU by PV
+  capacity);
 * electricity generation (``balance.electricity``): Ember 2025;
 * final energy (``indicator.fec_matrix``, rows ``<carrier>><sector>``): Eurostat
   ``nrg_bal_c`` 2024, GB DUKES 2026 table 1.1 (2024), CH BFE Gesamtenergiestatistik T17
@@ -24,7 +26,10 @@ above ``--gap`` flagged). Mappings and their reasons: fork ``docs/reporting.md``
 
     python scripts/build_statistics_2025.py <report pypsa2html.yaml> <existing-2025
         pypsa2html.yaml> <powerplants.csv> <data/statistics_2025> <out.csv>
-        --check <ember_gap.csv>
+        --check <ember_gap.csv> [--batteries <existing_batteries_2025.csv>]
+
+``--batteries-only`` replaces only the battery rows of an existing ``<out.csv>`` (the
+other inputs are then not read).
 
 Run in the PyPSA-Eur pixi env with ``PYTHONPATH=<pypsa2html>/src``.
 """
@@ -59,10 +64,16 @@ SRC_CAP = (
     "plants without a reported closure year retired at 37 years (Tong et al. 2019)"
 )
 SRC_BATTERY = (
-    "batteries: SolarPower Europe, EU Battery Storage Market Review 2025 (February 2026), "
-    "fleet at the end of 2025 (EU total; Germany, Italy, Bulgaria, Netherlands, Spain, "
-    "United Kingdom only)"
+    "batteries (utility and home, end 2025): SolarPower Europe, EU Battery Storage Market "
+    "Review 2025 (January 2026) for the EU total, DE, IT, BG, NL, ES and GB; national "
+    "statistics for PL, LU, SE, AT (end 2024), FR, FI, IE, CH; the rest of the EU split by "
+    "PV capacity; power from published durations (PyPSA-Eur-CANEU existing_batteries)"
 )
+#: battery rows (energy: storage tables, as pypsa2html's ``Grid-scale battery`` = utility
+#: + home stores; power: ``battery power`` = discharger output, its key figures)
+BATTERY_ROWS = ("Grid-scale battery", "battery power")
+#: fork data set of the existing batteries (set from ``--batteries`` in ``main``)
+BATTERIES_CSV: Path | None = None
 SRC_EMBER = "electricity generation 2025: Ember, Yearly electricity data (2026), CC-BY 4.0"
 SRC_FEC = {
     "eurostat": "final energy 2024: Eurostat, complete energy balances nrg_bal_c (2026)",
@@ -90,13 +101,6 @@ OVERVIEW_POWER_ROWS = [
     "offshore wind", "offwind-float", "nuclear", "CCGT", "OCGT", "gas CHP",
 ]
 OVERVIEW_STORAGE_ROWS = ["Pumped hydro storage", "Hydro reservoirs"]
-
-#: SolarPower Europe, EU Battery Storage Market Review 2025 (February 2026), fleet at the
-#: end of 2025 (all segments): Fig. 6 (EU 77.3 GWh) x Fig. 10 (shares of the EU fleet);
-#: GB from Box 1 ("nearing 16 GWh"). GWh
-SPE_EU_2025_GWH = 77.3
-SPE_SHARES_EU_2025 = {"DE": 0.33, "IT": 0.24, "BG": 0.04, "NL": 0.04, "ES": 0.04}
-SPE_OTHER_2025_GWH = {"GB": 16.0}
 
 GAS_LIFETIME = 37.0
 
@@ -192,17 +196,22 @@ def network_capacities(existing_cfg: Path, real: list[str], gas: pd.DataFrame) -
 
 
 def battery_rows(countries: list[str], groups: dict[str, list[str]]) -> pd.DataFrame:
-    """Battery fleet (MWh) of the countries SolarPower Europe names, plus the EU total
-    when the report has an ``EU`` group. No other group: most countries are unknown."""
-    gwh = {ct: share * SPE_EU_2025_GWH for ct, share in SPE_SHARES_EU_2025.items()}
-    gwh.update(SPE_OTHER_2025_GWH)
-    values = {ct: gwh[ct] for ct in countries if ct in gwh}
-    if "EU" in groups:
-        values["EU"] = SPE_EU_2025_GWH
-    rows = [(node, key, "Grid-scale battery", v * 1e3, "MWh", SRC_BATTERY)
-            for node, v in values.items()
-            for key in ("capacity.storage", "network_capacity.storage")]
-    return pd.DataFrame(rows, columns=["node", "table", "row", "value", "unit", "source"])
+    """Battery fleet (``BATTERIES_CSV``) per country, energy (MWh) and power on the AC
+    side (MW), plus the sums over every group whose countries all have a value. The rows
+    are excluded from the generic group sums in ``main``."""
+    df = pd.read_csv(BATTERIES_CSV, comment="#")
+    df = df.loc[df.country.isin(countries)].groupby("country")[["e_nom_mwh", "p_nom_mw"]].sum()
+    missing = sorted(set(countries) - set(df.index))
+    if missing:
+        logger.warning("batteries: no data for %s", missing)
+    rows = []
+    for ct, r in df.iterrows():
+        for table in ("capacity.storage", "network_capacity.storage"):
+            rows.append((ct, table, BATTERY_ROWS[0], r.e_nom_mwh, "MWh", SRC_BATTERY))
+        rows.append((ct, "network_capacity.power", BATTERY_ROWS[1], r.p_nom_mw, "MW",
+                     SRC_BATTERY))
+    out = pd.DataFrame(rows, columns=["node", "table", "row", "value", "unit", "source"])
+    return pd.concat([out, aggregate(out, groups, country_of(groups), countries)])
 
 
 # ---------------------------------------------------------------------------
@@ -488,6 +497,33 @@ UK_ROWS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# renewable share in gross final energy consumption
+# ---------------------------------------------------------------------------
+SRC_RES = ("renewable share 2025: Eurostat nrg_ind_ren (SHARES, RED as amended by "
+           "(EU) 2023/2413), provisional, extracted 2026-12-02")
+
+
+def res_share_rows(path: Path, countries: list[str], groups: dict[str, list[str]],
+                   year: int = 2025) -> pd.DataFrame:
+    """Overall renewable share [%] of the countries in Eurostat's SHARES results,
+    and the EU-27 value on the ``EU`` group (a share does not sum over countries;
+    GB and CH are not in SHARES)."""
+    raw = pd.read_csv(path, sep="\t", engine="python")
+    keys = raw.iloc[:, 0].str.split(",", expand=True)
+    keys.columns = ["freq", "nrg_bal", "unit", "geo"]
+    column = next(c for c in raw.columns if c.strip() == str(year))
+    values = pd.to_numeric(raw[column].astype(str).str.strip().str.split(" ").str[0],
+                           errors="coerce")
+    d = keys.assign(value=values)
+    d = d.loc[(d.nrg_bal == "REN") & (d.unit == "PC") & d.value.notna()]
+    d["geo"] = d.geo.replace({**TO_MODEL, "EU27_2020": "EU"})
+    wanted = set(countries) | ({"EU"} if "EU" in groups else set())
+    d = d.loc[d.geo.isin(wanted)]
+    return pd.DataFrame({"node": d.geo, "table": "indicator.res_share", "row": "overall",
+                         "value": d.value, "unit": "%", "source": SRC_RES})
+
+
 def co2_rows(inventory: Path, uk: Path, countries: list[str], year: int = 2024) -> pd.DataFrame:
     d = pd.read_csv(inventory, low_memory=False)
     d = d.loc[(d.airpol == "CO2") & (d.unit == "MIO_T") & (d.TIME_PERIOD == year)]
@@ -540,6 +576,11 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--check", type=Path, help="Ember capacity check CSV")
     p.add_argument("--gap", type=float, default=5.0, help="flag gaps above this (%%)")
+    p.add_argument("--batteries", type=Path,
+                   help="existing_batteries_2025.csv (default: <data_dir>/../"
+                   "existing_batteries/existing_batteries_2025.csv)")
+    p.add_argument("--batteries-only", action="store_true",
+                   help="replace only the battery rows of an existing <out>")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("pypsa2html").setLevel(logging.WARNING)
@@ -550,6 +591,17 @@ def main():
     loc_country = country_of(groups)
     countries = sorted(set(loc_country.values()))
     logger.info("report: %d locations, countries %s", len(real), countries)
+    global BATTERIES_CSV
+    BATTERIES_CSV = a.batteries or (
+        a.data_dir.parent / "existing_batteries" / "existing_batteries_2025.csv")
+    if a.batteries_only:
+        old = pd.read_csv(a.out)
+        kept = old.loc[~old.row.isin(BATTERY_ROWS)]
+        new = battery_rows(countries, groups).assign(year=YEAR)[old.columns]
+        pd.concat([kept, new]).to_csv(a.out, index=False)
+        logger.info("%s: %d battery rows replaced by %d", a.out, len(old) - len(kept),
+                    len(new))
+        return
 
     gas = gas_fleet(a.powerplants)
     caps, ctx = network_capacities(a.existing_config, real, gas)
@@ -569,6 +621,7 @@ def main():
     ember = read_ember(data / "ember_global" / "yearly_full_release_europe.csv")
     country_rows = pd.concat([
         battery_rows(countries, groups),
+        res_share_rows(data.parent / "res_share" / "nrg_ind_ren.tsv", countries, groups),
         generation_rows(read_ember(data / "ember" / "release_generation_yearly_europe.csv"),
                         countries),
         pd.concat([
@@ -581,7 +634,9 @@ def main():
                  countries).assign(table="indicator.ghg_sector", unit="MtCO2/year"),
     ])
     # batteries: never summed into groups (most countries unknown); EU total given
-    summable = country_rows.loc[country_rows.row != "Grid-scale battery"]
+    summable = country_rows.loc[(country_rows.row != "Grid-scale battery")
+                                & (country_rows.table != "indicator.res_share")
+                                & (country_rows.row != "battery power")]
     out = pd.concat([caps, country_rows, aggregate(summable, groups, loc_country, countries)])
     out["year"] = YEAR
     out = out[["node", "table", "row", "year", "value", "unit", "source"]]
