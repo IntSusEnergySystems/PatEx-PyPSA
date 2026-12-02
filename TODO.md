@@ -99,6 +99,11 @@ add, or move items to "Done" with the commit.
   scaling to the national CSV while the EEA HNV raster is unavailable (EEA outage, user
   2026-12-02). Next: WDPA gpkg + prep job on Lemaitre4, compare the log line with the
   CSV, merge; raster back when EEA is. State: `private_notes/ground_pv_atlite/STATUS.md`.
+  Open (Julien, 2026-12-02): anchor the farmland shares (national PV targets, existing
+  ground PV per km² of farmland in leading regions; map the soil-class bans of CZ, SK,
+  PL, HU); brownfield and corridor share per CORINE class (mines and dumps up, industrial
+  units overlap roofs); density sensitivity 1.0 vs 1.4 ha/MW; GB share (cap ~3× the
+  Solar Roadmap 2030 target); FI / SE former peat-extraction land as eligible.
 - **Rooftop PV**: policy floor (option A); later per-building JRC GeoPackages instead of the
   population split; deployable share as a sensitivity; GB national data.
 - **Grid costs**: reporting layers (existing grid, intra-country transmission) per country;
