@@ -7,6 +7,21 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Gas plants without closure year retire at 37 years** (`existing_lifetime`,
+  default off, on in `config.patex.yaml` and `config.existing2025.yaml`; user): upstream
+  dates them at commissioning + 25 years (technical lifetime of a new CCGT), which kept
+  151 GW of the 225 GW of gas units in 2025 and 108 GW in 2030 (Ember 2025: 243 GW);
+  99.8 % of the gas units have no reported closure. 37.1 years = observed average age of
+  retired gas units (Tong et al. 2019, Nature 572, Methods): 189 GW in 2025, 185 GW in
+  2030. Coal unaffected (71 % reported closures). Changes the 2030 starting fleet of
+  every run from now on. Fork `docs/energy.md`.
+- 2026-12-02 **Reports: "2025 statistics" column** (fork `docs/reporting.md`; pypsa2html
+  `can-climact` D27; `scripts/build_statistics_2025.py`, `pypsa2html_config.py
+  --reference`): capacities from the base-year network (gas at 37 years), batteries from
+  SolarPower Europe (end 2025, DE IT GB BG), generation Ember 2025, final energy Eurostat
+  / DUKES / BFE 2024, CO2 Eurostat env_air_gge / UK inventory 2024; check against Ember
+  2025 capacities with gaps above 5 % flagged. Key-figures panels also show nuclear and
+  gas power plants on their electric output.
 - 2026-12-02 **Ground PV per node (branch, not merged): temporary HNV scaling** (fork
   `feature/ground-pv-atlite-2`, `201b41a9` + `92863f08`): the atlite ground-PV rules
   re-applied on develop; without the EEA HNV raster (EEA servers down; it had been

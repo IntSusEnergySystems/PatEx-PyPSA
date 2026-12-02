@@ -6,6 +6,7 @@ explicit ``nodes.groups``. They are built from ``n.buses.country`` of a solved n
 (never from name prefixes), so any country set works.
 
     python scripts/pypsa2html_config.py <pypsa-eur dir> <run name> <out.yaml> [--html-dir DIR]
+        [--reference results/<run>/statistics_2025.csv]
 
 Run in an environment with pypsa (the PyPSA-Eur pixi env).
 """
@@ -79,6 +80,12 @@ def main():
     p.add_argument("run")
     p.add_argument("out", type=Path)
     p.add_argument("--html-dir", default="results/{scenario}/html")
+    p.add_argument(
+        "--reference",
+        default=None,
+        help="statistics file of scripts/build_statistics_2025.py, relative to the "
+        "PyPSA-Eur dir: drawn as a '2025 statistics' column before the horizons",
+    )
     a = p.parse_args()
 
     results = Path("results") / a.run
@@ -96,7 +103,15 @@ def main():
         },
         # flows under 0.1 TWh (library default) were dropped per node, which left
         # small countries (LU) visibly unbalanced
-        "model": {"network_pattern": "networks/solved_{horizon}.nc", "flow_threshold": 0.01},
+        "model": {
+            "network_pattern": "networks/solved_{horizon}.nc",
+            "flow_threshold": 0.01,
+            **(
+                {"reference": {"year": 2025, "file": a.reference, "label": "statistics"}}
+                if a.reference
+                else {}
+            ),
+        },
         "nodes": {
             "detect": True,
             "focus": countries[0],
