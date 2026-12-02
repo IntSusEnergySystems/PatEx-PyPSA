@@ -7,6 +7,17 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Interconnection needs rule after 2030** (T42, user; fork `docs/energy.md`
+  "Needs rule after 2030"): the factor 1.5 is replaced by ENTSO-E's TYNDP 2024 system
+  needs (Infrastructure Gaps Report, Apr 2025: +108 GW in 2040, +224 GW in 2050 over the
+  2030 grid; per-border classes from the System Needs Study Explorer map data, class
+  middles, open class = rest of the total; `scripts/update_interconnection_needs.py`,
+  `data/interconnection_needs_tyndp2024.csv`). Linear from 0 in 2030, MW one for one
+  (not relative: the model's AC capacity is 1.88 x the NTC on the 2030 grid). Per border
+  cap = max(planned grid, 2030 cap + 2.5 x need), borders without need take the mean need;
+  budget over all borders = 2030 caps + 1.5 x the needs (+68 / +135 / +279 GW in 2035 /
+  2040 / 2050). Config `needs_file`, `needs_base_year`, `budget_multiplier`,
+  `border_multiplier`; 2030 unchanged. No EU target after 2030 (15 % by 2030).
 - 2026-12-02 **Interconnection caps corrected** (`interconnection_limits`, user; fork
   `docs/energy.md` "Cross-border transmission"): (1) TYNDP books internal reinforcements
   on the borders they relieve (German HVDC corridors on DE-NL / DE-DK / DE-FR / BE-DE,
