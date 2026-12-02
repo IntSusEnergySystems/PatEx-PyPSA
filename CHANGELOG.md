@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Ground PV per node (branch, not merged): temporary HNV scaling** (fork
+  `feature/ground-pv-atlite-2`, `201b41a9` + `92863f08`): the atlite ground-PV rules
+  re-applied on develop; without the EEA HNV raster (EEA servers down; it had been
+  downloaded on 2026-11-12 and 2026-11-18 but kept only in scratch folders), the farmland
+  of each country is scaled to `farmland_gw` of `data/ground_pv_potential.csv`: national
+  totals exact, split within a country approximate (docs/energy.md). WDPA has no LU, LV
+  country extracts (Natura only there).
 - 2026-12-02 **Q21 answered: urea CO2 is not counted twice in PatEx** (docs only): PatEx
   calibrates ammonia process CO2 on inventory 2.B.1, which is net of the CO2 recovered for
   urea (IPCC 2006 Vol. 3 eq. 3.3), and urea application on 3.H; checked against UNFCCC v23.

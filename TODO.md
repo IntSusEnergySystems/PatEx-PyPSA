@@ -94,10 +94,11 @@ add, or move items to "Done" with the commit.
 - **Ground PV potential** (fork `850f028c`): landscape designations (IUCN V: DE
   Landschaftsschutzgebiete, FR PNR, UK national parks) out (now) or eligible
   (`--keep-landscape`); Flanders' note and IE's CAP25 split in official texts; KBA (data
-  on request). Per-node split in atlite: **paused** on fork branch
-  `feature/ground-pv-atlite` (`f2af3161`; reverted on develop `3014dba6`, national cap
-  kept, user 2026-11-27), blocked on the HNV raster (EEA SDI unreachable); state and
-  resume steps in `private_notes/ground_pv_atlite/STATUS.md`.
+  on request). Per-node split in atlite: fork branch `feature/ground-pv-atlite-2`
+  (`92863f08`, on develop `8e7026fe`, worktree `../../gpv_wt`), with a TEMPORARY farmland
+  scaling to the national CSV while the EEA HNV raster is unavailable (EEA outage, user
+  2026-12-02). Next: WDPA gpkg + prep job on Lemaitre4, compare the log line with the
+  CSV, merge; raster back when EEA is. State: `private_notes/ground_pv_atlite/STATUS.md`.
 - **Rooftop PV**: policy floor (option A); later per-building JRC GeoPackages instead of the
   population split; deployable share as a sensitivity; GB national data.
 - **Grid costs**: reporting layers (existing grid, intra-country transmission) per country;
