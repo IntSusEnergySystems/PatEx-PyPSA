@@ -40,8 +40,10 @@ add, or move items to "Done" with the commit.
   done for the EU28 S2-enhanced report (key figures, capacities, emissions, final energy).
   Open: (a) where Ember and the base-year fleet differ by more than 5 % (gas −22 %,
   bioenergy −61 %, coal by country, hydro): Julien to decide network vs Ember for those
-  groups; (b) battery fleet (MWh) of the countries outside SolarPower Europe's top five EU
-  markets and GB, and battery power (GW): no published per-country source found; (c) add the column to the NWE / levers2 report when rebuilt; (d)
+  groups; (b) battery fleet of the other countries and battery power (GW): now in fork
+  `data/existing_batteries/existing_batteries_2025.csv` (`existing_batteries`, 2026-12-02;
+  national statistics + rest of the EU by PV capacity): use it in `build_statistics_2025.py`
+  if Julien agrees (proxy values for 13 countries); (c) add the column to the NWE / levers2 report when rebuilt; (d)
   reruns with `existing_lifetime` (gas 37 years) change the 2030 starting fleet: next
   EU28 runs.
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
@@ -196,6 +198,9 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 ## Done
 
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
+
+- 2026-12-02 Existing batteries (`existing_batteries`): 2025 fleet (95.9 GWh / 49.7 GW,
+  utility + home) as a fixed 2030 vintage, 15 years; not yet run (fork `7f144ea1`).
 
 - 2026-12-02 T42 Interconnection needs rule after 2030 (ENTSO-E TYNDP 2024 system needs,
   per border 2.5 x need, budget 1.5 x need over all borders; replaces the factor 1.5);

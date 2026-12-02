@@ -7,6 +7,19 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-02 **Existing batteries** (`existing_batteries`, user; fork `docs/energy.md`
+  "Existing batteries", `7f144ea1`): upstream had no existing battery, every 2030 battery
+  was new. The end-2025 fleet now enters the first horizon as fixed `battery`
+  (utility-scale, AC) and `home battery` (low voltage) stores and inverters, split over
+  the nodes by population, build year 2025, lifetime 15 years for both (technology-data's
+  10-year inverter would strand the stores in 2035). Energy: SolarPower Europe (EU 77.3
+  GWh, DE IT BG NL ES shares, GB 16 GWh), national statistics (PL, LU, SE, AT end 2024, FR,
+  FI, IE, CH; NO 0), rest of the EU (13 countries) by PV capacity end 2025. Segment split
+  DE / IT / GB from MaStR / Terna Gaudì / Modo, else SPE's 41 % utility-scale. Power:
+  home 2.0 h (MaStR, Gaudì), utility DE 1.87, IT 3.85, GB 1.62 h, system-service fleets
+  (FR, FI) 1.0 h (SCB Sweden), IE 1.1 h, else 2.0 h. Total 36.7 GWh / 20.1 GW utility +
+  59.2 GWh / 29.6 GW home. Checked on the EU28 composed 2030 network (no solve).
+
 - 2026-12-02 **Interconnection needs rule after 2030** (T42, user; fork `docs/energy.md`
   "Needs rule after 2030"): the factor 1.5 is replaced by ENTSO-E's TYNDP 2024 system
   needs (Infrastructure Gaps Report, Apr 2025: +108 GW in 2040, +224 GW in 2050 over the
