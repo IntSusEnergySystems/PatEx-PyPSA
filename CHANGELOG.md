@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **Report format** (user's `comments_report`, pypsa2html `9f03f57`): key
+  figures, an info icon on every carbon-capture line listing the processes it counts (the
+  total line also counts CO2 received by pipeline, which is not a capture: said in its
+  list); installed capacities without the battery energy panel (it is in the storage
+  chart; battery power stays); imports and self-sufficiency, "European electricity" and
+  "European molecules" = all modelled countries together (imports from outside the model
+  only; electricity is 100 % by construction, no line leaves the model), also in the
+  summary table; demands, each bar's total written above it. Published reports are
+  unchanged until the next rebuild.
+
 - 2026-12-03 **Workspace clean-up; onshore wind workflow documentation** (user): deleted
   the fork's `resources/` and `logs/` of the levers2 runs whose results went on 2026-12-01,
   the overnight-test logs, superseded coupling runs (`runs/lever_grid`, `lever_fit`,
