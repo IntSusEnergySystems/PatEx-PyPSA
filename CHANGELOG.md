@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **Decentral heat pumps (T44)** (user's `comments_report`, "too many heat
+  pumps in 2030"; fork `a4eadcf8`, not yet run): in the first EU28 runs the 2030 decentral
+  heat pumps ran as base load (~63 % load factor, at p_nom a quarter of the hours) with
+  the existing boilers of `heating_stock` idle; the CO2 cap did not bind in 2030, the gas
+  caps did, and a brownfield stock only removes capital cost. Now `patex.heat_pump_cap`
+  (annual decentral heat-pump heat per PatEx country ≤ PatEx's, new bundle column
+  `heat pump heat`) and `patex.heat_pump_profile` (output ≤ p_nom × bus heat load / its
+  peak), both on in `config.patex.yaml`. Bundles need a re-export (levers2 done, old one
+  kept as `pypsa_inputs_before_2026-12-03_hpcap`).
+
 - 2026-12-03 **GB / NO supply (T43)** (user's `comments_report`, fork `a4bdccd6`, not
   yet run): upstream kept the six SciGRID entry points from Norway (183.5 GW) as supply
   from outside the model while the NO → DE / BE / FR pipelines had 0 capacity, so

@@ -94,6 +94,21 @@ def test_heat_pump_electricity_capped_at_reported(caplog):
     assert "more heat-pump electricity" in caplog.text
 
 
+def test_heat_pump_heat():
+    # space heating: ambient 4 all heat pump, its electricity 4 of 5 -> 8; hot water:
+    # ambient is solar thermal (no heat pump in the mix) -> 0; services: none
+    final, useful, hp = useful_heat(_tables(), _tech(), 2030, heat_pumps=True)
+    assert hp.at["BE", "total residential space"] == pytest.approx(8.0)
+    assert hp.at["BE", "total residential water"] == 0.0
+    assert hp.loc["BE"].sum() == pytest.approx(8.0)
+    assert list(hp.columns) == list(final.columns)
+    # electricity capped at the reported 3: heat pump = 3 + 4
+    _, _, hp = useful_heat(_tables(res_heating_electricity=3.0), _tech(), 2030, heat_pumps=True)
+    assert hp.at["BE", "total residential space"] == pytest.approx(7.0)
+    # the default return is unchanged
+    assert len(useful_heat(_tables(), _tech(), 2030)) == 2
+
+
 def test_unknown_carrier_and_missing_year_fail():
     with pytest.raises(ValueError, match="without a PatEx technology"):
         useful_heat(_tables(extra={"heat": 1.0}), _tech(), 2030)

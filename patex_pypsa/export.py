@@ -8,7 +8,7 @@ Layout (mirrors TIMES_PyPSA's ``<coupling_dir>``)::
     └── pypsa_inputs/
         ├── patex_energy_totals_{h}.csv    # country × energy_totals columns [TWh/a]
         ├── patex_industry_{h}.csv         # country × industrial demand columns [TWh/a, MtCO2/a]
-        ├── patex_parameters_{h}.csv       # country × district heat share [-], district heating loss [-], number bev, number phev, co2 stored [Mt/a], waste to energy fuel [TWh/a] / co2 [Mt/a] / renewable fuel [TWh/a], total {sector} {use} efficiency [-]
+        ├── patex_parameters_{h}.csv       # country × district heat share [-], district heating loss [-], number bev, number phev, co2 stored [Mt/a], waste to energy fuel [TWh/a] / co2 [Mt/a] / renewable fuel [TWh/a], total {sector} {use} efficiency [-], heat pump heat [TWh/a]
         ├── patex_heat_technologies.csv    # PatEx heating efficiencies and technology mix used (dataset, levers of the run)
         ├── patex_supply_{h}.csv           # country × fuel gross imports, domestic production [TWh/a]
         ├── patex_co2_intensity_{h}.csv    # PyPSA-Eur carrier → CO2 intensity [tCO2/MWh], + oil refining
@@ -400,18 +400,23 @@ def export_coupling_dir(
             co2_weights(energy, co2_factors, tables, h).rename(index=country_map).to_csv(
                 out_dir / f"patex_co2_weights_{h}.csv", float_format="%.6f"
             )
-        heat_eff = None
+        heat_eff = hp_heat = None
         if heat_technologies is not None:
             # PatEx useful / final heat per country (audit #4); the final heat must be
             # the bundle's heat columns
-            final, useful = useful_heat(tables, heat_technologies, h)
+            final, useful, hp = useful_heat(tables, heat_technologies, h, heat_pumps=True)
             final, useful = final.rename(index=country_map), useful.rename(index=country_map)
+            # useful heat of the building heat pumps (cap on PyPSA-Eur's decentral ones)
+            hp_heat = hp.rename(index=country_map).sum(axis=1)
             bundle = horizon_tables(long, h, waste_factor)["energy_totals"][HEAT_COLUMNS]
             gap = (final - bundle.reindex(final.index)).abs().max().max()
             if not gap < 1e-4:
                 raise ValueError(f"PatEx final heat ≠ bundle heat columns in {h} (max {gap} TWh)")
             heat_eff = heating_efficiencies(final, useful)
         wides = horizon_tables(long, h, waste_factor, heat_eff)
+        if hp_heat is not None:
+            par = wides["parameters"]
+            par["heat pump heat"] = hp_heat.reindex(par.index).fillna(0.0)
         if co2_factors is not None:
             # non-renewable waste burned in power and heat plants (audit #2)
             wte = waste_to_energy(tables, co2_factors, h).rename(index=country_map)
@@ -440,7 +445,7 @@ def export_coupling_dir(
         "agriculture_shares_sha256": sha256(mappings_dir / AGRICULTURE_SHARES_FILE),
         "countries": sorted(long["country"].unique()),
         "horizons": horizons,
-        "units": "TWh/a; process emissions MtCO2e/a; waste fuel emission (kilns) MtCO2/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; non-modelled co2 * MtCO2/a; heating efficiencies [-] (useful / final)",
+        "units": "TWh/a; process emissions MtCO2e/a; waste fuel emission (kilns) MtCO2/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; non-modelled co2 * MtCO2/a; heating efficiencies [-] (useful / final); heat pump heat TWh/a (useful)",
         "co2_factors": dataset or ("given" if co2_factors is not None else None),
         "heating_efficiencies": (
             {"dataset": dataset, "levers_default": levers_default,

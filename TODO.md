@@ -17,6 +17,18 @@ add, or move items to "Done" with the commit.
   the ground-PV per node (fork branch `feature/ground-pv-atlite-2`), into the fork's
   `data/` + README and a copy on Lemaitre4; links that worked before and fallbacks in
   `private_notes/ground_pv_atlite/STATUS.md`. Through a Haiku subagent.
+- [ ] **T44 Decentral heat pumps** (user, 2026-12-03, `comments_report` "too many heat
+  pumps in 2030"): implemented on fork `develop` `a4eadcf8`, **not yet run** (fork
+  `docs/buildings.md`): `patex.heat_pump_cap` (per PatEx country, decentral heat-pump heat
+  ≤ bundle `heat pump heat`) and `patex.heat_pump_profile` (output ≤ p_nom × bus heat
+  load / peak). **Every bundle needs a re-export** (`prepare_sector_network` stops without
+  the column): levers2 done 2026-12-03; S2 / S2-enhanced bundles (downscale branch) must
+  carry `heat pump heat` per country and come from the new `patex/S2*.pkl`. At the first
+  run check: log lines `patex.heat_pump_cap:`, `patex.heat_pump_profile:`; duals
+  `heat pump limit <ct>`; decentral heat-pump heat vs the bundle; boiler use; gas duals.
+  Open: (a) the gas caps still steer gas to CCGT / SMR (option D of the diagnosis,
+  `FINDINGS.md` "Heat pumps 2030"); (b) build-rate limit (EHPA sales) if capacity stays
+  high.
 - [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
   from non-EU modelled countries"): implemented on fork `develop` `a4bdccd6`, **not yet
   run** (fork `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub
