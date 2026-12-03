@@ -208,6 +208,8 @@ Each as an option with its data retrieved online (rule + source + date in the fo
 
 One line per item; details in [CHANGELOG.md](CHANGELOG.md) and the commits.
 
+- 2026-12-03 Workspace clean-up (user): superseded runs, resources and logs deleted (~24 GB);
+  onshore wind workflow documented up to v13 (README "Reproduce v13", data READMEs).
 - 2026-12-02 Existing batteries (`existing_batteries`): 2025 fleet (95.9 GWh / 49.7 GW,
   utility + home) as a fixed 2030 vintage, 15 years; not yet run (fork `7f144ea1`).
 

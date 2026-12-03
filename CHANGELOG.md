@@ -7,6 +7,17 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **Workspace clean-up; onshore wind workflow documentation** (user): deleted
+  the fork's `resources/` and `logs/` of the levers2 runs whose results went on 2026-12-01,
+  the overnight-test logs, superseded coupling runs (`runs/lever_grid`, `lever_fit`,
+  `lever_fit2`, old `levers2/pypsa_inputs_before_*` of 11-16..11-19, the v3 S2-enhanced
+  bundle) and the intermediate onshore results (v2-v6, early turbine samples, `nofor_v11`,
+  `eu_v12x`; figures stay in `config.yaml` comments and `docs/energy.md`); branch
+  `feature/ground-pv-atlite` (contained in `-atlite-2`). `workflow_onwind_eu/README.md`:
+  version table v2-v13, commands to reproduce v13, the ladder and the cap file; a
+  `README.txt` in every `data/` folder. `docs/energy.md`: the onshore cap is v13 (the
+  text still said v12).
+
 - 2026-12-03 **Report 2025 column: RES-E share** (user; `scripts/build_statistics_2025.py`,
   pypsa2html `key_figures_res_share`): the 2025 statistics now carry Eurostat's
   renewable share of electricity (`nrg_ind_ren`, `REN_ELC`, provisional) as row
