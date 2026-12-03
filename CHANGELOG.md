@@ -14,7 +14,11 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   only, RES-E left blank). Axis scales above 100 % (NO). Chart text lists the method
   differences from Eurostat (normalisation, sustainability, RFNBO rules, heat-pump SPF,
   domestic navigation, gross vs net generation, aviation cap basis).
-  `--res-share-only` swaps the renewable-share rows of an existing statistics file.
+  The model's RES-E is now reported uncapped like Eurostat's (above 100 % in a net
+  exporter; pypsa2html `873a3c6`); the capped value stays the renewable fraction of
+  electricity as a carrier. `--res-share-only` swaps the renewable-share rows of an
+  existing statistics file. Key-figures pages of both −98 % reports rebuilt and
+  published 2026-12-03 (also brings in the feedstock fix `b909130`).
 
 - 2026-12-02 **Report 2025 column: batteries from `existing_batteries`** (user;
   `scripts/build_statistics_2025.py`, fork `docs/reporting.md`): the battery rows (energy
