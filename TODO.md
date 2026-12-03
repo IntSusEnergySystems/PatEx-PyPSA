@@ -45,12 +45,12 @@ add, or move items to "Done" with the commit.
   session (`uncapped_imports`). At the first run check: log lines `norway_gas_hub:`,
   `production projections <h>`, `outside production discount`; flows on the `gas
   pipeline NO offshore -> ...` links; `domestic limit gas NO / GB` duals; the imports
-  report. Open: (a) share of GB / NO oil available to the modelled countries (data
-  `data/fossil_production/eurostat_*`, figures in private FINDINGS 2026-12-03): Julien
-  to choose the rule; NO -> GB and UK exports by destination still missing (SSB 08801,
-  DUKES 3.8 / 4.5); (b) reports: split gas / liquid flows between regions into fossil
-  and green by the exporter's yearly mix (Julien's suggestion, not done); (c) GB coal
-  stays at Eurostat 2019.
+  report, incl. the new "of which green" columns (pypsa2html `5768ebf`). GB / NO oil
+  flowing into the EU <= 2023-2024 share of their production (NO 0.735, GB 0.771,
+  `export_shares`, fork `3e12aeb3`; check `GlobalConstraint-export share oil <ct>` and
+  its dual). Open: (a) Norway -> UK crude is inside that share (no UK imports by partner
+  after 2020 in Eurostat; SSB 08801 / DUKES 3.8 if it matters); (b) GB coal stays at
+  Eurostat 2019.
 - [ ] **T41 Size cap on combustion capture** (user, 2026-12-02; fork `docs/energy.md`,
   "Carbon capture options"): cap `urban central solid biomass CHP CC`, `waste CHP CC`,
   `renewable waste CHP CC`, `solid biomass / gas for industry CC` and the non-kiln part of

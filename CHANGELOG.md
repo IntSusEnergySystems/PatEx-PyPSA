@@ -28,6 +28,14 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   peak), both on in `config.patex.yaml`. Bundles need a re-export (levers2 done, old one
   kept as `pypsa_inputs_before_2026-12-03_hpcap`).
 
+- 2026-12-03 **GB / NO oil share to the EU; green part of flows in the reports (T43)**
+  (fork `3e12aeb3`, pypsa2html `5768ebf`): `import_limits.export_shares`, the net fossil
+  oil flow of GB / NO into the EU <= the 2023-2024 share of their production that went
+  to the EU (Eurostat; the rise from ~50 % to ~75 % came with the Russian crude
+  embargo), held constant (user); imports page: green part of gas / oil flows between
+  regions from the exporter's yearly supply mix (transit regions pass on their inflow
+  mix).
+
 - 2026-12-03 **GB / NO supply (T43), continued** (fork `d49de2c0`, `23c3acf7`, pypsa2html
   `e8e118a`): Norway 2040-2050 from the Offshore Directorate's Resource report 2026 Base
   scenario (chart digitised, within 2 % of the official 2030 / 2035 forecast) instead of
