@@ -17,6 +17,13 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   peak), both on in `config.patex.yaml`. Bundles need a re-export (levers2 done, old one
   kept as `pypsa_inputs_before_2026-12-03_hpcap`).
 
+- 2026-12-03 **GB / NO supply (T43), continued** (fork `d49de2c0`, `23c3acf7`, pypsa2html
+  `e8e118a`): Norway 2040-2050 from the Offshore Directorate's Resource report 2026 Base
+  scenario (chart digitised, within 2 % of the official 2030 / 2035 forecast) instead of
+  the extrapolated decline; `import_limits.trade_outside_caps: [H2, methanol, NH3]`:
+  trade of green molecules between the EU and GB / NO / CH no longer counts in the
+  import caps (user), the reports still show it and their cap use follows the rule.
+
 - 2026-12-03 **GB / NO supply (T43)** (user's `comments_report`, fork `a4bdccd6`, not
   yet run): upstream kept the six SciGRID entry points from Norway (183.5 GW) as supply
   from outside the model while the NO → DE / BE / FR pipelines had 0 capacity, so

@@ -30,19 +30,23 @@ add, or move items to "Done" with the commit.
   `FINDINGS.md` "Heat pumps 2030"); (b) build-rate limit (EHPA sales) if capacity stays
   high.
 - [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
-  from non-EU modelled countries"): implemented on fork `develop` `a4bdccd6`, **not yet
-  run** (fork `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub
-  feeding its export pipelines (the Gassco entries were free supply from outside),
-  GB / NO production caps per horizon from NSTA (Oct 2026) / Norwegian Offshore
-  Directorate (to 2035, then −5 %/a extrapolated), 0.1 EUR/MWh tie-break for GB / NO
-  production; GB / NO flows keep counting in the EU's PatEx caps (user). At the first
-  run check: log lines `norway_gas_hub:`, `production projections <h>`, `outside
-  production discount`; NO exports on the `gas pipeline NO offshore -> ...` links; the
-  `domestic limit gas NO / GB` duals; the import report (origin of EU gas). Open:
-  (a) NO 2040-2050: replace the extrapolation by the Directorate's Resource report 2026
-  scenarios (sodir.no refuses automated downloads: Julien to download the PDF / figure
-  data into fork `data/fossil_production/`); (b) GB coal stays at Eurostat 2019 (no
-  projection); (c) the report's "imports by origin" chart: check after the run.
+  from non-EU modelled countries"): implemented on fork `develop`, **not yet run** (fork
+  `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub feeding its
+  export pipelines (`a4bdccd6`; the Gassco entries were free supply from outside); GB /
+  NO production caps per horizon from NSTA (Oct 2026) and the Norwegian Offshore
+  Directorate (forecast to 2035, Resource report 2026 Base scenario to 2050, `d49de2c0`);
+  0.1 EUR/MWh tie-break for GB / NO production; H2, methanol and NH3 traded between the
+  EU and GB / NO / CH outside the import caps (`23c3acf7`, user; pypsa2html `e8e118a`:
+  cap use follows it, flows still reported). Fossil import caps removed by the T44
+  session (`uncapped_imports`). At the first run check: log lines `norway_gas_hub:`,
+  `production projections <h>`, `outside production discount`; flows on the `gas
+  pipeline NO offshore -> ...` links; `domestic limit gas NO / GB` duals; the imports
+  report. Open: (a) share of GB / NO oil available to the modelled countries (data
+  `data/fossil_production/eurostat_*`, figures in private FINDINGS 2026-12-03): Julien
+  to choose the rule; NO -> GB and UK exports by destination still missing (SSB 08801,
+  DUKES 3.8 / 4.5); (b) reports: split gas / liquid flows between regions into fossil
+  and green by the exporter's yearly mix (Julien's suggestion, not done); (c) GB coal
+  stays at Eurostat 2019.
 - [ ] **T41 Size cap on combustion capture** (user, 2026-12-02; fork `docs/energy.md`,
   "Carbon capture options"): cap `urban central solid biomass CHP CC`, `waste CHP CC`,
   `renewable waste CHP CC`, `solid biomass / gas for industry CC` and the non-kiln part of
