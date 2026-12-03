@@ -29,10 +29,11 @@ add, or move items to "Done" with the commit.
   Gas caps (option D of the diagnosis): fossil import caps removed (fork `e41915cb`,
   `import_limits.uncapped_imports`, `patex_domestic: eurostat`, user 2026-12-03); at the
   first run check the CO2 dual in 2030, the `domestic limit gas <ct>` duals, EU / GB /
-  NO field use (tie-break order), gas use by sector and the heat-pump share. Open: (a)
-  per-country gas trajectories (NL, RO, DK, IT) instead of the EU27 one if the location
-  of EU production matters; (b) build-rate limit (EHPA sales) if heat-pump capacity
-  stays high.
+  NO field use (tie-break order), gas use by sector and the heat-pump share. National
+  2030 gas forecasts for NL, RO, IT, DK, HU, IE (fork `37ebf571`). Open: (a) DE / PL
+  forecasts (BVEG has none; Gaz-System KDPR / KPEiK not downloadable), RO Neptun Deep
+  plateau (chart 6.7 vs text 8.16 bcm/a); (b) build-rate limit (EHPA sales) if
+  heat-pump capacity stays high.
 - [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
   from non-EU modelled countries"): implemented on fork `develop`, **not yet run** (fork
   `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub feeding its

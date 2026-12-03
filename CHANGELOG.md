@@ -14,7 +14,9 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   `patex_domestic: eurostat`: PatEx countries' domestic production = Eurostat × the
   ENTSO-E / ENTSOG TYNDP 2024 EU27 domestic natural gas trajectory (National Trends+
   2030 / 2040, 2050 = 2040), gas per country, oil / coal flat over the region; PatEx's
-  domestic production no longer used. `domestic_production_discount` 0.2 EUR/MWh (EU
+  domestic production no longer used; 2030 gas from national forecasts where they exist
+  (NL, RO, IT, DK, HU, IE; hybrid, user; fork `37ebf571`), EU caps 360 / 250 / 169 / 130
+  TWh in 2030-2050. `domestic_production_discount` 0.2 EUR/MWh (EU
   fields, then GB / NO at 0.1, then outside supply). Data: fork
   `data/fossil_production/eu_gas_projections/` (TYNDP data figures workbook).
 
