@@ -18,9 +18,10 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   the EU's PatEx import caps (user).
 
 - 2026-12-03 **Report format** (user's `comments_report`, pypsa2html `9f03f57`): key
-  figures, an info icon on every carbon-capture line listing the processes it counts (the
-  total line also counts CO2 received by pipeline, which is not a capture: said in its
-  list); installed capacities without the battery energy panel (it is in the storage
+  figures, an info icon on every carbon-capture line listing the processes it counts;
+  CO2 received by pipeline taken out of "CO2 captured" (not a capture) and two lines
+  added, CO2 imported / exported by pipeline, so that the section balances (captured +
+  imported = sent to storage + used + exported; pypsa2html `bef47e0`); installed capacities without the battery energy panel (it is in the storage
   chart; battery power stays); imports and self-sufficiency, "European electricity" and
   "European molecules" = all modelled countries together (imports from outside the model
   only; electricity is 100 % by construction, no line leaves the model), also in the
