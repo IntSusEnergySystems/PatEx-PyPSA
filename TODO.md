@@ -156,11 +156,16 @@ add, or move items to "Done" with the commit.
 
 - **Report data structure, follow-ups** (user's `comments_report`, 2026-12-03; done:
   net CO2 view, electricity uses, Sankey heat node, see CHANGELOG):
-  (1) 2025 biogenic CO2 per sector for the gross CO2 chart: Eurostat `env_air_gge` has
-  only the total (CRF1D3, in fork `data/statistics_2025/inventory/`); the per-sector
-  split is in the CRT tables 1.A(a) (UNFCCC / EEA, not reachable 2026-12-03) or can be
-  estimated from Eurostat `nrg_bal_c` biofuel use per sector (transformation input
-  needed) × IPCC 2006 Vol. 2 Table 1.4 factors, scaled to CRF1D3: method to choose;
+  (1) **When the EEA / UNFCCC sites are back** (user, 2026-12-03: official tables, no
+  estimate): 2025 biogenic CO2 per sector for the gross CO2 chart, from the official
+  inventory tables (CRT Table 1.A(a), biomass CO2 per sub-category, 2024; EEA "National
+  emissions reported to the UNFCCC and to the EU GHG Monitoring Mechanism" or the UNFCCC
+  2026 CRT submissions / GHG Locator; first check the variable list for a per-sector
+  biomass memo item). Eurostat `env_air_gge` has only the total (CRF1D3, fork
+  `data/statistics_2025/inventory/`). Then: biogenic CO2 per sector + credit row in
+  `scripts/build_statistics_2025.py` (`indicator.ghg_sector`, model sector mapping),
+  totals checked against CRF1D3; the net chart keeps the inventory rows. Download through
+  a Haiku subagent into fork `data/statistics_2025/inventory/` + README;
   (2) transmission cost chart: existing grid valued at the horizon's annuity (capacity
   brownfield, cost not); options: new capacity only + existing as a memo figure, or a
   calibrated existing-grid layer as in pypsa-wal (D23); (3) rebuild and republish the
