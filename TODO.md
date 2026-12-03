@@ -17,17 +17,20 @@ add, or move items to "Done" with the commit.
   the ground-PV per node (fork branch `feature/ground-pv-atlite-2`), into the fork's
   `data/` + README and a copy on Lemaitre4; links that worked before and fallbacks in
   `private_notes/ground_pv_atlite/STATUS.md`. Through a Haiku subagent.
-- [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03; analysis 2026-12-02 on the
-  S2-enhanced −98 % run, 2040): no fossil supply cap binds (GB/NO production caps barely
-  used, EU gas import cap slack); fossil use is set by the CO2 cap, and the split by
-  origin is degenerate (same fuel cost for LNG, pipeline entries, EU/GB/NO fields, plus
-  the 0.01 EUR/MWh `import_limits.transit_penalty` tie-break that steers away from GB/NO).
-  Domestic caps of GB/NO = today's Eurostat PPRD, flat to 2040 (GB: 2019, zeros after
-  Brexit); no reserves or decline. To do: (1) pipeline gas (NO, GB) cheaper than LNG
-  from an official price spread; (2) GB/NO production caps per horizon from NSTA and the
-  Norwegian Offshore Directorate projections (Haiku subagent for the sources); (3) or at
-  least a caveat on the reports' "imports by origin" charts. Julien to choose how far
-  the scenario may rely on non-EU fossil supply.
+- [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
+  from non-EU modelled countries"): implemented on fork `develop` `a4bdccd6`, **not yet
+  run** (fork `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub
+  feeding its export pipelines (the Gassco entries were free supply from outside),
+  GB / NO production caps per horizon from NSTA (Oct 2026) / Norwegian Offshore
+  Directorate (to 2035, then −5 %/a extrapolated), 0.1 EUR/MWh tie-break for GB / NO
+  production; GB / NO flows keep counting in the EU's PatEx caps (user). At the first
+  run check: log lines `norway_gas_hub:`, `production projections <h>`, `outside
+  production discount`; NO exports on the `gas pipeline NO offshore -> ...` links; the
+  `domestic limit gas NO / GB` duals; the import report (origin of EU gas). Open:
+  (a) NO 2040-2050: replace the extrapolation by the Directorate's Resource report 2026
+  scenarios (sodir.no refuses automated downloads: Julien to download the PDF / figure
+  data into fork `data/fossil_production/`); (b) GB coal stays at Eurostat 2019 (no
+  projection); (c) the report's "imports by origin" chart: check after the run.
 - [ ] **T41 Size cap on combustion capture** (user, 2026-12-02; fork `docs/energy.md`,
   "Carbon capture options"): cap `urban central solid biomass CHP CC`, `waste CHP CC`,
   `renewable waste CHP CC`, `solid biomass / gas for industry CC` and the non-kiln part of

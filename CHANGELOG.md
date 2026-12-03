@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **GB / NO supply (T43)** (user's `comments_report`, fork `a4bdccd6`, not
+  yet run): upstream kept the six SciGRID entry points from Norway (183.5 GW) as supply
+  from outside the model while the NO → DE / BE / FR pipelines had 0 capacity, so
+  Norway's production cap limited almost nothing; now `import_limits.norway_gas_hub`
+  (Norway's fields on one offshore bus feeding its export pipelines),
+  `production_projections` (GB / NO caps = Eurostat × NSTA October 2026 / Norwegian
+  Offshore Directorate trajectory, NO extrapolated after 2035) and
+  `outside_production_discount` (0.1 EUR/MWh tie-break). GB / NO flows still count in
+  the EU's PatEx import caps (user).
+
 - 2026-12-03 **Report format** (user's `comments_report`, pypsa2html `9f03f57`): key
   figures, an info icon on every carbon-capture line listing the processes it counts (the
   total line also counts CO2 received by pipeline, which is not a capture: said in its
