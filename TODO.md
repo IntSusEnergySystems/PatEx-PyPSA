@@ -166,10 +166,13 @@ add, or move items to "Done" with the commit.
   `scripts/build_statistics_2025.py` (`indicator.ghg_sector`, model sector mapping),
   totals checked against CRF1D3; the net chart keeps the inventory rows. Download through
   a Haiku subagent into fork `data/statistics_2025/inventory/` + README;
-  (2) transmission cost chart: existing grid valued at the horizon's annuity (capacity
-  brownfield, cost not); options: new capacity only + existing as a memo figure, or a
-  calibrated existing-grid layer as in pypsa-wal (D23); (3) rebuild and republish the
-  reports (coordinate with the other report sessions).
+  (2) transmission costs, existing grid at its tariff cost (done 2026-12-03, see
+  CHANGELOG): Sweden's near-zero 2025 tariff (congestion income?) and the base-case
+  lower bound (Belgium 0.84 bn€ against Elia's 1.55 bn€): check against TSO allowed
+  revenues where regulators publish them (fork `docs/reporting.md`, "Open"); Julien to
+  decide whether system services stay in the counted line; (3) rebuild and republish the
+  reports, running `scripts/build_network_costs.py` after the statistics (coordinate with
+  the other report sessions).
 
 - **Onshore wind cap** (fork `975bab3a`): national-law variant v13 used as the cap after
   2030 (Julien, 2026-11-27; `data/onshore_wind_potential_national_v13.csv`, = ladder step

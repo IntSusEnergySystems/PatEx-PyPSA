@@ -7,6 +7,19 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **Transmission network costs: existing grid at its tariff cost** (user's
+  `comments_report`, option (b); pypsa2html `cb94407`, D29; fork `docs/reporting.md`):
+  new `scripts/build_network_costs.py` writes `results/<run>/csvs/network_costs_calibrated.csv`
+  per node: (infrastructure + system services) of ENTSO-E's unit transmission tariff 2025
+  (Synthesis 2025, Chart 7.6, fork `data/transmission_tariffs/`) × national final
+  electricity consumption 2024 × the node's share of the country's baseline load. The
+  costs page draws it in place of the replacement-value annuity of the existing lines
+  (kept as a memo line), with the model's new lines on top; `pypsa2html_config.py` sets
+  `features.network_costs`. EU28 run T38 (co2-98): 47.0 bn€/a existing grid against
+  11.6 bn€/a model valuation of the existing inter-node branches; new lines 2.2 / 5.3 /
+  7.2 bn€/a in 2030 / 2035 / 2040. Lower bound (EHV base case); Sweden's tariff
+  near zero.
+
 - 2026-12-03 **Report data structure** (user's `comments_report`, "Data / data
   structure"; pypsa2html `4d26b54`, `4f96abd`, design decision D28): new section *CO2
   emissions by sector (net)*, biogenic credits on the burning sectors as in the

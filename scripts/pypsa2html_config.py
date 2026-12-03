@@ -150,6 +150,16 @@ def main():
             "sankey_merge_trade": True,
             "sankey_min_share": 0.0005,
         },
+        # existing electricity transmission grid at its tariff cost (ENTSO-E unit
+        # transmission tariffs 2025 x national consumption), written by
+        # scripts/build_network_costs.py; replaces the replacement-value annuity of the
+        # existing lines in the tariff view of the costs page
+        "features": {
+            "network_costs": {
+                "file": "csvs/network_costs_calibrated.csv",
+                "tariff_area": "national",
+            }
+        },
         "plots": PLOTS,
         "kpis": [{"id": k, "enabled": False} for k in KPIS_OFF],
     }
