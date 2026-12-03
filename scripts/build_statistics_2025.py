@@ -506,9 +506,10 @@ SRC_RES = ("renewable share 2025: Eurostat nrg_ind_ren (SHARES, RED as amended b
 
 def res_share_rows(path: Path, countries: list[str], groups: dict[str, list[str]],
                    year: int = 2025) -> pd.DataFrame:
-    """Overall renewable share [%] of the countries in Eurostat's SHARES results,
-    and the EU-27 value on the ``EU`` group (a share does not sum over countries;
-    GB and CH are not in SHARES)."""
+    """Renewable shares [%] of the countries in Eurostat's SHARES results: overall
+    (``REN``, row ``overall``) and electricity (``REN_ELC``, row ``electricity``), and
+    the EU-27 values on the ``EU`` group (a share does not sum over countries; GB and
+    CH are not in SHARES)."""
     raw = pd.read_csv(path, sep="\t", engine="python")
     keys = raw.iloc[:, 0].str.split(",", expand=True)
     keys.columns = ["freq", "nrg_bal", "unit", "geo"]
@@ -516,11 +517,13 @@ def res_share_rows(path: Path, countries: list[str], groups: dict[str, list[str]
     values = pd.to_numeric(raw[column].astype(str).str.strip().str.split(" ").str[0],
                            errors="coerce")
     d = keys.assign(value=values)
-    d = d.loc[(d.nrg_bal == "REN") & (d.unit == "PC") & d.value.notna()]
+    rows = {"REN": "overall", "REN_ELC": "electricity"}
+    d = d.loc[d.nrg_bal.isin(list(rows)) & (d.unit == "PC") & d.value.notna()]
     d["geo"] = d.geo.replace({**TO_MODEL, "EU27_2020": "EU"})
     wanted = set(countries) | ({"EU"} if "EU" in groups else set())
     d = d.loc[d.geo.isin(wanted)]
-    return pd.DataFrame({"node": d.geo, "table": "indicator.res_share", "row": "overall",
+    return pd.DataFrame({"node": d.geo, "table": "indicator.res_share",
+                         "row": d.nrg_bal.map(rows),
                          "value": d.value, "unit": "%", "source": SRC_RES})
 
 
@@ -581,6 +584,8 @@ def main():
                    "existing_batteries/existing_batteries_2025.csv)")
     p.add_argument("--batteries-only", action="store_true",
                    help="replace only the battery rows of an existing <out>")
+    p.add_argument("--res-share-only", action="store_true",
+                   help="replace only the renewable-share rows of an existing <out>")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("pypsa2html").setLevel(logging.WARNING)
@@ -601,6 +606,16 @@ def main():
         pd.concat([kept, new]).to_csv(a.out, index=False)
         logger.info("%s: %d battery rows replaced by %d", a.out, len(old) - len(kept),
                     len(new))
+        return
+
+    if a.res_share_only:
+        old = pd.read_csv(a.out)
+        kept = old.loc[old.table != "indicator.res_share"]
+        new = res_share_rows(a.data_dir.parent / "res_share" / "nrg_ind_ren.tsv",
+                             countries, groups).assign(year=YEAR)[old.columns]
+        pd.concat([kept, new]).to_csv(a.out, index=False)
+        logger.info("%s: %d renewable-share rows replaced by %d", a.out,
+                    len(old) - len(kept), len(new))
         return
 
     gas = gas_fleet(a.powerplants)

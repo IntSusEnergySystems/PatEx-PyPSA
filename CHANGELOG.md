@@ -7,6 +7,15 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **Report 2025 column: RES-E share** (user; `scripts/build_statistics_2025.py`,
+  pypsa2html `key_figures_res_share`): the 2025 statistics now carry Eurostat's
+  renewable share of electricity (`nrg_ind_ren`, `REN_ELC`, provisional) as row
+  `electricity` beside `overall` (`REN`); the chart draws both 2025 bars (before: overall
+  only, RES-E left blank). Axis scales above 100 % (NO). Chart text lists the method
+  differences from Eurostat (normalisation, sustainability, RFNBO rules, heat-pump SPF,
+  domestic navigation, gross vs net generation, aviation cap basis).
+  `--res-share-only` swaps the renewable-share rows of an existing statistics file.
+
 - 2026-12-02 **Report 2025 column: batteries from `existing_batteries`** (user;
   `scripts/build_statistics_2025.py`, fork `docs/reporting.md`): the battery rows (energy
   `Grid-scale battery`, power `battery power`) now come from the fork's
