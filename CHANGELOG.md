@@ -11,8 +11,8 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   the fork's `resources/` and `logs/` of the levers2 runs whose results went on 2026-12-01,
   the overnight-test logs, superseded coupling runs (`runs/lever_grid`, `lever_fit`,
   `lever_fit2`, old `levers2/pypsa_inputs_before_*` of 11-16..11-19, the v3 S2-enhanced
-  bundle) and the intermediate onshore results (v2-v6, early turbine samples, `nofor_v11`,
-  `eu_v12x`; figures stay in `config.yaml` comments and `docs/energy.md`); branch
+  bundle, `before_nh3`) and the intermediate onshore results (v2-v6, v8-v11, turbine samples
+  before v12, `nofor_v11`, `eu_v12x`; figures stay in `config.yaml` comments and `docs/energy.md`); branch
   `feature/ground-pv-atlite` (contained in `-atlite-2`). `workflow_onwind_eu/README.md`:
   version table v2-v13, commands to reproduce v13, the ladder and the cap file; a
   `README.txt` in every `data/` folder. `docs/energy.md`: the onshore cap is v13 (the
