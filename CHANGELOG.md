@@ -7,6 +7,21 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **Report data structure** (user's `comments_report`, "Data / data
+  structure"; pypsa2html `4d26b54`, `4f96abd`, design decision D28): new section *CO2
+  emissions by sector (net)*, biogenic credits on the burning sectors as in the
+  inventory (rule of `scripts/co2_by_sector.py`, T35), 2025 = inventory; *Electricity
+  uses* on the demands page (every electricity withdrawal: loads, electrolysis, heat,
+  synthetic fuels, capture, compression, storage and grid losses; generation and net
+  imports as markers); the energy Sankey draws decentral heat through one node
+  "Decentral heat" read on the network (inputs' heat delivered, the buses' loads per
+  sector) instead of the pro-rata split. Mapping fixes that change the CO2-by-sector
+  chart: coal for industry / cooking were "heat and power", the fork's coal boilers
+  (`heating_stock`) "other energy industry" and absent from the energy Sankey, biomass
+  CHP CO2 "other energy industry", electrobiofuels uptake drawn as "biogas", and the
+  generator `bio carbon in products` was not read (T38 EU28 2030: total 96 Mt short of
+  the atmosphere). Real-network tests on the T38 run. Reports not yet rebuilt.
+
 - 2026-12-03 **Fossil fuels without import caps** (user, after the T44 diagnosis; fork
   `e41915cb`, not yet run): `import_limits.uncapped_imports: [gas, oil, coal]` in every
   horizon and region, green-molecule caps kept, so that the CO2 cap decides the fossil

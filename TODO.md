@@ -154,6 +154,18 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
+- **Report data structure, follow-ups** (user's `comments_report`, 2026-12-03; done:
+  net CO2 view, electricity uses, Sankey heat node, see CHANGELOG):
+  (1) 2025 biogenic CO2 per sector for the gross CO2 chart: Eurostat `env_air_gge` has
+  only the total (CRF1D3, in fork `data/statistics_2025/inventory/`); the per-sector
+  split is in the CRT tables 1.A(a) (UNFCCC / EEA, not reachable 2026-12-03) or can be
+  estimated from Eurostat `nrg_bal_c` biofuel use per sector (transformation input
+  needed) × IPCC 2006 Vol. 2 Table 1.4 factors, scaled to CRF1D3: method to choose;
+  (2) transmission cost chart: existing grid valued at the horizon's annuity (capacity
+  brownfield, cost not); options: new capacity only + existing as a memo figure, or a
+  calibrated existing-grid layer as in pypsa-wal (D23); (3) rebuild and republish the
+  reports (coordinate with the other report sessions).
+
 - **Onshore wind cap** (fork `975bab3a`): national-law variant v13 used as the cap after
   2030 (Julien, 2026-11-27; `data/onshore_wind_potential_national_v13.csv`, = ladder step
   D). Open: rerun the model with it; restriction ladder A-F published (page
