@@ -169,8 +169,8 @@ add, or move items to "Done" with the commit.
   (2) transmission costs, existing grid at its tariff cost (done 2026-12-03, see
   CHANGELOG): Sweden's near-zero 2025 tariff (congestion income?) and the base-case
   lower bound (Belgium 0.84 bn€ against Elia's 1.55 bn€): check against TSO allowed
-  revenues where regulators publish them (fork `docs/reporting.md`, "Open"); Julien to
-  decide whether system services stay in the counted line; (3) rebuild and republish the
+  revenues where regulators publish them (fork `docs/reporting.md`, "Open"); system
+  services stay in the counted line (Julien, 2026-12-03); (3) rebuild and republish the
   reports, running `scripts/build_network_costs.py` after the statistics (coordinate with
   the other report sessions).
 
