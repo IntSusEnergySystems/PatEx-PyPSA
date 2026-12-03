@@ -7,6 +7,17 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-03 **Fossil fuels without import caps** (user, after the T44 diagnosis; fork
+  `e41915cb`, not yet run): `import_limits.uncapped_imports: [gas, oil, coal]` in every
+  horizon and region, green-molecule caps kept, so that the CO2 cap decides the fossil
+  volume (in 2030 the gas / oil / coal caps bound, the CO2 cap did not).
+  `patex_domestic: eurostat`: PatEx countries' domestic production = Eurostat × the
+  ENTSO-E / ENTSOG TYNDP 2024 EU27 domestic natural gas trajectory (National Trends+
+  2030 / 2040, 2050 = 2040), gas per country, oil / coal flat over the region; PatEx's
+  domestic production no longer used. `domestic_production_discount` 0.2 EUR/MWh (EU
+  fields, then GB / NO at 0.1, then outside supply). Data: fork
+  `data/fossil_production/eu_gas_projections/` (TYNDP data figures workbook).
+
 - 2026-12-03 **Decentral heat pumps (T44)** (user's `comments_report`, "too many heat
   pumps in 2030"; fork `a4eadcf8`, not yet run): in the first EU28 runs the 2030 decentral
   heat pumps ran as base load (~63 % load factor, at p_nom a quarter of the hours) with

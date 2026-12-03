@@ -26,9 +26,13 @@ add, or move items to "Done" with the commit.
   carry `heat pump heat` per country and come from the new `patex/S2*.pkl`. At the first
   run check: log lines `patex.heat_pump_cap:`, `patex.heat_pump_profile:`; duals
   `heat pump limit <ct>`; decentral heat-pump heat vs the bundle; boiler use; gas duals.
-  Open: (a) the gas caps still steer gas to CCGT / SMR (option D of the diagnosis,
-  `FINDINGS.md` "Heat pumps 2030"); (b) build-rate limit (EHPA sales) if capacity stays
-  high.
+  Gas caps (option D of the diagnosis): fossil import caps removed (fork `e41915cb`,
+  `import_limits.uncapped_imports`, `patex_domestic: eurostat`, user 2026-12-03); at the
+  first run check the CO2 dual in 2030, the `domestic limit gas <ct>` duals, EU / GB /
+  NO field use (tie-break order), gas use by sector and the heat-pump share. Open: (a)
+  per-country gas trajectories (NL, RO, DK, IT) instead of the EU27 one if the location
+  of EU production matters; (b) build-rate limit (EHPA sales) if heat-pump capacity
+  stays high.
 - [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
   from non-EU modelled countries"): implemented on fork `develop`, **not yet run** (fork
   `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub feeding its
