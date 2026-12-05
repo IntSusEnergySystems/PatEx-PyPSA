@@ -7,6 +7,10 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-05 **EU28 3h solves sized at 32 Gurobi threads** (fork `449b4088`,
+  `config/patex/lm4-eu28-3h-solve-32c.yaml`): Gurobi's barrier memory grows with its thread
+  count (threads 63 on nic5 ran out of memory in 2040 on 250 GB; threads 32 fit ~131 GB on
+  nic6). S2 / S2-enhanced 3h 2030-2040 (pkl1203) runs moved to Lemaitre4, 32 cores / 192 GB.
 - 2026-12-03 **Transmission network costs: existing grid at its tariff cost** (user's
   `comments_report`, option (b); pypsa2html `cb94407`, D29; fork `docs/reporting.md`):
   new `scripts/build_network_costs.py` writes `results/<run>/csvs/network_costs_calibrated.csv`
