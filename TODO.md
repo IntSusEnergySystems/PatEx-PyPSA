@@ -34,6 +34,13 @@ add, or move items to "Done" with the commit.
   forecasts (BVEG has none; Gaz-System KDPR / KPEiK not downloadable), RO Neptun Deep
   plateau (chart 6.7 vs text 8.16 bcm/a); (b) build-rate limit (EHPA sales) if
   heat-pump capacity stays high.
+  First run (2026-12-06, S2 / S2-enh pkl1203, Lemaitre4): cap works (binding in every
+  country by 2040) but resistive heaters took the heat PatEx leaves on boilers (private
+  FINDINGS). **Option A implemented** (fork, `patex.heat_electricity_cap`, on in
+  `config.patex.yaml`): decentral heat-pump + resistive electricity ≤ PatEx's space /
+  water heating electricity per country. Not yet run: rerun S2 / S2-enh and check log
+  line `patex.heat_electricity_cap:`, duals `heat electricity limit <ct>`, buildings CO2
+  and where the CO2 cut moves, CO2 price, gas use.
 - [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
   from non-EU modelled countries"): implemented on fork `develop`, **not yet run** (fork
   `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub feeding its

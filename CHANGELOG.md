@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-06 **Heating electricity cap** (user, option A; fork `scripts/_heat_pumps.py`,
+  `patex.heat_electricity_cap`, on in `config.patex.yaml`, `docs/buildings.md`): per PatEx
+  country, annual electricity of the decentral heat pumps (1/COP of each snapshot) and
+  resistive heaters ≤ the bundle's `electricity {residential,services} {space,water}`
+  (global constraint `heat electricity limit <ct>`). With the heat-pump cap alone,
+  resistive heaters took the heat PatEx leaves on boilers. Tests in
+  `test/test_heat_pumps.py`.
 - 2026-12-06 **Interactive gas balance map with the Norway gas hub** (fork `b753b25f`,
   `docs/energy.md` "Norwegian export pipelines"): `NO offshore gas` shares its zone's
   location, so the price map had duplicate region labels and failed ("cannot reindex on
