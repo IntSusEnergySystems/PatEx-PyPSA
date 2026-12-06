@@ -7,6 +7,11 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-06 **Interactive gas balance map with the Norway gas hub** (fork `b753b25f`,
+  `docs/energy.md` "Norwegian export pipelines"): `NO offshore gas` shares its zone's
+  location, so the price map had duplicate region labels and failed ("cannot reindex on
+  an axis with duplicate labels"); with `patex.enable` each region keeps its own bus
+  `<location> <carrier>`. Other map carriers unchanged (checked on the S2 2040 network).
 - 2026-12-05 **EU28 3h solves sized at 32 Gurobi threads** (fork `449b4088`,
   `config/patex/lm4-eu28-3h-solve-32c.yaml`): Gurobi's barrier memory grows with its thread
   count (threads 63 on nic5 ran out of memory in 2040 on 250 GB; threads 32 fit ~131 GB on
