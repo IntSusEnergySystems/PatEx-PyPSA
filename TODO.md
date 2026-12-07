@@ -181,6 +181,14 @@ add, or move items to "Done" with the commit.
   self-sufficiency in the report. Options: (a) keep the tie-break on pool flows for
   uncapped fuels too (model, needs a rerun); (b) report-side: book world-market imports
   of pool fuels (oil, coal, methanol, NH3) to the consuming region.
+  Detail (2026-12-07, hec run 2030/35/40): the four world-market oil generators `EU`,
+  `CH EU`, `GB EU`, `NO EU oil primary` all sit on the one `EU oil primary` bus at the same
+  marginal cost (43.64 / 42.95 / 42.26 EUR/MWh), extendable, uncapped: physically one
+  supply, labelled four ways. The solver used the `EU` one in 2030 (4815 TWh) and the
+  `CH` one in 2035 (3519) and 2040 (1302). NO's pool flow into the EU bus is steady
+  (239 / 201 / 173 TWh, own production under the export share), GB draws from the bus
+  (-387 / -316 / -136). So the 2035 "shift" of EU oil from the world market to modelled
+  regions is only this labelling.
 
 
 - **Report data structure, follow-ups** (user's `comments_report`, 2026-12-03; done:
