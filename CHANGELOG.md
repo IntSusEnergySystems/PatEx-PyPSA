@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-07 **Imports page: molecule imports split per fuel vector** (user; pypsa2html
+  `SupplyBalance.import_vectors`, `charts/supply_limits._vector_rows`): under
+  "Molecules", the rows "of which from modelled regions outside <region>" and "of which
+  from non-modelled countries (world market)" get one line per fuel vector (above 0.05
+  TWh/a, largest first); the region tables are now cached (the supply page took ~33 s
+  per node). Supply pages of the three pkl1203 runs rebuilt alone. The split shows the
+  world-market oil entering through CH (TODO, open choices).
+
 - 2026-12-07 **Report: PV / wind lines in GW/year, "gross" mix label** (user): the
   constant-growth curve is replaced by a straight line 2025 -> 2040 at the average
   deployment rate needed to reach the modelled 2040 capacity (GW/year, labelled above its

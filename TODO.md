@@ -172,6 +172,16 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
+- **World-market oil enters through CH** (found 2026-12-07 with the imports split per
+  vector, S2-enhanced pkl1203-hec 2035): CH imports 3519 TWh of oil from outside the model
+  and passes 3470 TWh on to the EU-wide oil bus. The pool tie-break (`solve_network.py`
+  `pool_terms`, `penalty * (x + y)`) is only built for fuels with an import cap; oil is
+  uncapped since 2026-12-03 (`uncapped_imports`), so the solver is indifferent where oil
+  enters the single oil bus. No cost effect; distorts CH / EU imports and
+  self-sufficiency in the report. Options: (a) keep the tie-break on pool flows for
+  uncapped fuels too (model, needs a rerun); (b) report-side: book world-market imports
+  of pool fuels (oil, coal, methanol, NH3) to the consuming region.
+
 
 - **Report data structure, follow-ups** (user's `comments_report`, 2026-12-03; done:
   net CO2 view, electricity uses, Sankey heat node, see CHANGELOG):
