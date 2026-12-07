@@ -10,6 +10,10 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **2025 mix note says "gross"** (Julien, 2026-12-07: keep Ember, more transparent):
+  add "gross generation" to `SRC_EMBER` in `build_statistics_2025.py`, swap the source
+  text in the kept `statistics_2025.csv`, rebuild with the next key-figures pages.
+
 - [ ] **Next session first: retry the EEA downloads** (EEA servers down on 2026-12-02,
   user): (1) IED / E-PRTR / LCP dataset v16 (LCP energy input per plant, check the
   metadata PDF for a per-fuel split first) for T41, into fork `data/ccs_point_sources/
@@ -168,12 +172,6 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **Electricity mix 2025 column: gross or net?** (2026-12-07) Ember is gross generation
-  (EU-27 +4.9 %, BE +8 %, DE +11 % against Eurostat `nrg_cb_pem` net), the model net.
-  Options: (a) keep Ember and say "gross" in the note; (b) Eurostat `nrg_cb_pem` 2025 net
-  (official, matches Elia; coarser split: no hard coal / lignite, bioenergy partly under
-  combustible fuels); (c) Ember's split scaled per country and fuel to Eurostat's net
-  totals. Fork `docs/reporting.md`, "Ember reads as gross generation".
 
 - **Report data structure, follow-ups** (user's `comments_report`, 2026-12-03; done:
   net CO2 view, electricity uses, Sankey heat node, see CHANGELOG):
