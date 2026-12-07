@@ -20,6 +20,8 @@ group, all countries):
   (2024);
 * CO2 by sector (``indicator.ghg_sector``): Eurostat ``env_air_gge`` 2024, GB the UK
   inventory 2024.
+* PV and wind deployment pace (``trend.capacity``, MW/year): least-squares slope of
+  Ember's installed capacity 2021-2025, for the key-figures extrapolation of 2025.
 
 Also writes the capacity check against Ember 2025 (country x technology group, gaps
 above ``--gap`` flagged). Mappings and their reasons: fork ``docs/reporting.md``.
@@ -259,6 +261,46 @@ def generation_rows(ember: pd.DataFrame, countries: list[str]) -> pd.DataFrame:
             rows.append((ct, "supply:AC" if net > 0 else "withdrawal:AC", abs(net) * 1e6))
     out = pd.DataFrame(rows, columns=["node", "row", "value"])
     out["table"], out["unit"], out["source"] = "balance.electricity", "MWh/year", SRC_EMBER
+    return out
+
+
+#: deployment pace of the key-figures capacity chart: Ember capacity source -> panel
+#: title of pypsa2html's capacity overview (``trend.capacity`` rows), and the years of
+#: the least-squares fit. 2021-2025: over the countries with at least 0.5 GW, a linear
+#: fit on these five years leaves the 2025 point on the line (median residual 0.005
+#: years of slope, median R2 0.97), whereas fits starting 2015-2019 put 2025 0.3-1.8
+#: years of slope above it (deployment accelerated): they underestimate today's pace.
+TREND_SOURCES = {"Solar": "Solar PV", "Wind": "Wind"}
+TREND_YEARS = (2021, 2025)
+SRC_TREND = (
+    f"recent deployment pace: Ember, Yearly electricity data (2026), installed capacity, "
+    f"least-squares slope over {TREND_YEARS[0]}-{TREND_YEARS[1]}, drawn from the "
+    f"{YEAR} bar"
+)
+
+
+def trend_rows(ember: pd.DataFrame, countries: list[str]) -> pd.DataFrame:
+    """Recent PV and wind deployment pace per country [MW/year] (``trend.capacity``):
+    least-squares slope of Ember's installed capacity over ``TREND_YEARS``. Slopes add
+    up, so the groups get the sum of their countries (``aggregate``)."""
+    import numpy as np
+
+    years = list(range(TREND_YEARS[0], TREND_YEARS[1] + 1))
+    e = ember.loc[ember.ct.isin(countries) & ember.Year.isin(years)
+                  & ember["Electricity source"].isin(list(TREND_SOURCES))]
+    cap = e.pivot_table(index=["ct", "Electricity source"], columns="Year",
+                        values="Capacity (GW)", aggfunc="sum")
+    rows = []
+    for (ct, source), series in cap.iterrows():
+        y = series.reindex(years).astype(float)
+        if y.isna().any():
+            logger.warning("Ember capacity %s %s incomplete over %s: no trend", ct, source,
+                           TREND_YEARS)
+            continue
+        slope = np.polyfit(years, y.to_numpy(), 1)[0] * 1e3
+        rows.append((ct, TREND_SOURCES[source], slope))
+    out = pd.DataFrame(rows, columns=["node", "row", "value"])
+    out["table"], out["unit"], out["source"] = "trend.capacity", "MW/year", SRC_TREND
     return out
 
 
@@ -586,6 +628,9 @@ def main():
                    help="replace only the battery rows of an existing <out>")
     p.add_argument("--res-share-only", action="store_true",
                    help="replace only the renewable-share rows of an existing <out>")
+    p.add_argument("--trend-only", action="store_true",
+                   help="replace only the deployment-pace rows (trend.capacity) of an "
+                   "existing <out>")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("pypsa2html").setLevel(logging.WARNING)
@@ -618,6 +663,17 @@ def main():
                     len(old) - len(kept), len(new))
         return
 
+    if a.trend_only:
+        old = pd.read_csv(a.out)
+        kept = old.loc[old.table != "trend.capacity"]
+        rows = trend_rows(read_ember(a.data_dir / "ember_global" / "yearly_full_release_europe.csv"),
+                          countries)
+        new = pd.concat([rows, aggregate(rows, groups, loc_country, countries)])
+        new = new.assign(year=YEAR)[old.columns]
+        pd.concat([kept, new]).to_csv(a.out, index=False)
+        logger.info("%s: %d trend rows replaced by %d", a.out, len(old) - len(kept), len(new))
+        return
+
     gas = gas_fleet(a.powerplants)
     caps, ctx = network_capacities(a.existing_config, real, gas)
     # capacities: real locations, then countries and groups as sums of locations
@@ -636,6 +692,7 @@ def main():
     ember = read_ember(data / "ember_global" / "yearly_full_release_europe.csv")
     country_rows = pd.concat([
         battery_rows(countries, groups),
+        trend_rows(ember, countries),
         res_share_rows(data.parent / "res_share" / "nrg_ind_ren.tsv", countries, groups),
         generation_rows(read_ember(data / "ember" / "release_generation_yearly_europe.csv"),
                         countries),

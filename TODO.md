@@ -168,6 +168,13 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
+- **Electricity mix 2025 column: gross or net?** (2026-12-07) Ember is gross generation
+  (EU-27 +4.9 %, BE +8 %, DE +11 % against Eurostat `nrg_cb_pem` net), the model net.
+  Options: (a) keep Ember and say "gross" in the note; (b) Eurostat `nrg_cb_pem` 2025 net
+  (official, matches Elia; coarser split: no hard coal / lignite, bioenergy partly under
+  combustible fuels); (c) Ember's split scaled per country and fuel to Eurostat's net
+  totals. Fork `docs/reporting.md`, "Ember reads as gross generation".
+
 - **Report data structure, follow-ups** (user's `comments_report`, 2026-12-03; done:
   net CO2 view, electricity uses, Sankey heat node, see CHANGELOG):
   (1) **When the EEA / UNFCCC sites are back** (user, 2026-12-03: official tables, no

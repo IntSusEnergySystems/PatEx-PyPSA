@@ -7,6 +7,18 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-07 **Report: PV / wind extrapolation lines and the 2025 mix check** (user,
+  report comments; pypsa2html `keyfigures.trend_lines`, `scripts/build_statistics_2025.py`
+  `trend_rows` / `--trend-only`, fork `docs/reporting.md`): the key-figures Solar PV and
+  Wind panels get two lines from the 2025 bar to 2040, the constant mean growth rate that
+  reaches the modelled 2040 capacity and the recent deployment pace held linear (Ember
+  installed capacity, least-squares slope 2021-2025, new table `trend.capacity`, MW/year,
+  summed into the groups). Rows added with `--trend-only` to the four kept runs'
+  `statistics_2025.csv` (old files `statistics_2025.before-trend.csv`); reports not yet
+  rebuilt. Mix check: the 2025 mix (Ember) is gross generation, about 5 % above Eurostat's
+  net generation for the EU-27, +8 % in Belgium (Elia's 2025 review agrees with the net
+  figures), net imports identical; data in the fork's `data/statistics_2025/eurostat_monthly/`.
+
 - 2026-12-07 **Heat-pump cap from the market trend** (user, method B; fork `491d05c4`,
   `patex.heat_pump_cap_source: trend`, `scripts/build_heat_pump_trend.py`,
   `docs/buildings.md`): the decentral heat-pump cap can follow a logistic diffusion of
