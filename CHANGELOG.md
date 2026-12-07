@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-07 **Heat-pump cap from the market trend** (user, method B; fork `491d05c4`,
+  `patex.heat_pump_cap_source: trend`, `scripts/build_heat_pump_trend.py`,
+  `docs/buildings.md`): the decentral heat-pump cap can follow a logistic diffusion of
+  the heat-pump share of decentral heat (2024 share from Eurostat `nrg_bal_c` ambient
+  heat, one EU rate from the EHPA 19-country stock 2012-2024, ceiling = all decentral
+  heat) instead of PatEx's heat-pump heat. Data in the fork's `data/heat_pumps/`
+  (untracked; EHPA figures copyrighted). Tests in `test/test_build_heat_pump_trend.py`.
+
 - 2026-12-06 **Heating electricity cap** (user, option A; fork `scripts/_heat_pumps.py`,
   `patex.heat_electricity_cap`, on in `config.patex.yaml`, `docs/buildings.md`): per PatEx
   country, annual electricity of the decentral heat pumps (1/COP of each snapshot) and
