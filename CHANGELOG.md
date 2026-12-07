@@ -14,8 +14,9 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   reaches the modelled 2040 capacity and the recent deployment pace held linear (Ember
   installed capacity, least-squares slope 2021-2025, new table `trend.capacity`, MW/year,
   summed into the groups). Rows added with `--trend-only` to the four kept runs'
-  `statistics_2025.csv` (old files `statistics_2025.before-trend.csv`); reports not yet
-  rebuilt. Mix check: the 2025 mix (Ember) is gross generation, about 5 % above Eurostat's
+  `statistics_2025.csv` (old files `statistics_2025.before-trend.csv`) and to the three
+  `…-pkl1203` runs on Lemaitre4; their key-figures pages rebuilt alone (`--only
+  key_figures`, jobs 8259298-300) and published; the three older online reports unchanged. Mix check: the 2025 mix (Ember) is gross generation, about 5 % above Eurostat's
   net generation for the EU-27, +8 % in Belgium (Elia's 2025 review agrees with the net
   figures), net imports identical; data in the fork's `data/statistics_2025/eurostat_monthly/`.
 
