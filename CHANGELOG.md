@@ -13,7 +13,9 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   transit tie-break on the pool flows now also applies to oil and coal, uncapped since
   2026-12-03. Without it the regions' identical world-market import copies on the
   EU-wide bus were interchangeable (all of Europe's oil through CH in 2035 / 2040 of the
-  pkl1203 runs). Takes effect at the next solves.
+  pkl1203 runs). Behind `import_limits.uncapped_pool_tie_break` (default off, on in
+  `config.patex.yaml`) so a run already started keeps its behaviour. Run
+  `…-pkl1203-hpt-tb` (= -hpt + this fix) launched on Lemaitre4 the same day.
 
 - 2026-12-07 **Imports page: molecule imports split per fuel vector** (user; pypsa2html
   `SupplyBalance.import_vectors`, `charts/supply_limits._vector_rows`): under
