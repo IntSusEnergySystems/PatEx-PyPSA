@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-07 **Report: PV / wind lines in GW/year, "gross" mix label** (user): the
+  constant-growth curve is replaced by the modelled path joining the bar tops, each
+  interval labelled with its deployment rate (GW/year), next to the recent pace (rate at
+  its end); the 2025 mix stays Ember, its note now says gross generation (`SRC_EMBER`,
+  source text swapped in the six kept `statistics_2025.csv`). Key-figures pages only
+  rebuilt (rule in the workspace CLAUDE.md: build only the changed pages).
+
 - 2026-12-07 **Report: PV / wind extrapolation lines and the 2025 mix check** (user,
   report comments; pypsa2html `keyfigures.trend_lines`, `scripts/build_statistics_2025.py`
   `trend_rows` / `--trend-only`, fork `docs/reporting.md`): the key-figures Solar PV and

@@ -10,9 +10,6 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
-- [ ] **2025 mix note says "gross"** (Julien, 2026-12-07: keep Ember, more transparent):
-  add "gross generation" to `SRC_EMBER` in `build_statistics_2025.py`, swap the source
-  text in the kept `statistics_2025.csv`, rebuild with the next key-figures pages.
 
 - [ ] **Next session first: retry the EEA downloads** (EEA servers down on 2026-12-02,
   user): (1) IED / E-PRTR / LCP dataset v16 (LCP energy input per plant, check the

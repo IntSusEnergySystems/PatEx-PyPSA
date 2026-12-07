@@ -76,7 +76,10 @@ SRC_BATTERY = (
 BATTERY_ROWS = ("Grid-scale battery", "battery power")
 #: fork data set of the existing batteries (set from ``--batteries`` in ``main``)
 BATTERIES_CSV: Path | None = None
-SRC_EMBER = "electricity generation 2025: Ember, Yearly electricity data (2026), CC-BY 4.0"
+SRC_EMBER = (
+    "electricity generation 2025, gross (including the plants' own use; about 5 % above "
+    "net generation for the EU-27): Ember, Yearly electricity data (2026), CC-BY 4.0"
+)
 SRC_FEC = {
     "eurostat": "final energy 2024: Eurostat, complete energy balances nrg_bal_c (2026)",
     "dukes": "final energy GB 2024: DESNZ, DUKES 2026 table 1.1 (gross converted to net "
