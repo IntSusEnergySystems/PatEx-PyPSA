@@ -38,9 +38,11 @@ add, or move items to "Done" with the commit.
   country by 2040) but resistive heaters took the heat PatEx leaves on boilers (private
   FINDINGS). **Option A implemented** (fork, `patex.heat_electricity_cap`, on in
   `config.patex.yaml`): decentral heat-pump + resistive electricity ≤ PatEx's space /
-  water heating electricity per country. Not yet run: rerun S2 / S2-enh and check log
-  line `patex.heat_electricity_cap:`, duals `heat electricity limit <ct>`, buildings CO2
-  and where the CO2 cut moves, CO2 price, gas use.
+  water heating electricity per country. Run on S2-enh (2026-12-07, `…-pkl1203-hec`):
+  validated (ledger, CO2 = cap), cap binding in most countries by 2035; resistive heat
+  falls, gas boilers and the CO2 price rise, buildings CO2 moves towards PatEx, part of
+  the cut shifts to industry capture (private FINDINGS "Option A run"). Open for Julien:
+  keep it (rerun S2 with it) and build the -hec report.
 - [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
   from non-EU modelled countries"): implemented on fork `develop`, **not yet run** (fork
   `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub feeding its

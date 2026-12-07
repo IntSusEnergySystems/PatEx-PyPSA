@@ -14,6 +14,10 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   (global constraint `heat electricity limit <ct>`). With the heat-pump cap alone,
   resistive heaters took the heat PatEx leaves on boilers. Tests in
   `test/test_heat_pumps.py`.
+  First run (S2-enhanced 3h 2030-2040, `…-pkl1203-hec`, Lemaitre4, 2026-12-07): every
+  horizon optimal, ledger unchanged, CO2 = cap; heating electricity at PatEx's in the
+  countries where it binds, resistive heat replaced mostly by gas boilers, higher CO2
+  price and system cost in 2040 (figures in private FINDINGS).
 - 2026-12-06 **Interactive gas balance map with the Norway gas hub** (fork `b753b25f`,
   `docs/energy.md` "Norwegian export pipelines"): `NO offshore gas` shares its zone's
   location, so the price map had duplicate region labels and failed ("cannot reindex on
