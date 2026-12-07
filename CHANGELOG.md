@@ -37,6 +37,21 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   heat, one EU rate from the EHPA 19-country stock 2012-2024, ceiling = all decentral
   heat) instead of PatEx's heat-pump heat. Data in the fork's `data/heat_pumps/`
   (untracked; EHPA figures copyrighted). Tests in `test/test_build_heat_pump_trend.py`.
+  Floor on the 2024 share of listed countries (`patex.heat_pump_trend_floor_countries`,
+  `_quantile`, fork `1d07dfd4`; LV, HR, LU, HU at the lower quartile of the others,
+  user: Eurostat ambient heat judged under-reported). Fixes before the first run (fork
+  `6a535ce4`, `dd09b30f`): the cap was empty, because in the first myopic horizon the
+  heat buses are still split by sector ("residential rural heat", ...) and have no
+  `country` yet when `prepare_sector_network` adds it; heat loads now matched on the
+  carrier suffix and mapped through their location. Two launches cancelled for it.
+- 2026-12-07 **Resistive heaters at today's electricity** (user, option A for method B;
+  fork `2c95c042`, `patex.resistive_heat_cap`, `docs/buildings.md`): per PatEx country,
+  annual electricity of the decentral resistive heaters (existing and new) ≤ the 2023
+  building space and water heating electricity minus the heat pumps' (Eurostat ambient
+  heat / (SPF − 1)), held flat; global constraint `resistive heat limit <ct>`, built by
+  rule `build_heat_pump_trend`. Without it resistive heaters fill in once the trend cap
+  binds, as with the PatEx cap; the heating electricity cap (tied to PatEx's mix) is off
+  with method B.
 
 - 2026-12-06 **Heating electricity cap** (user, option A; fork `scripts/_heat_pumps.py`,
   `patex.heat_electricity_cap`, on in `config.patex.yaml`, `docs/buildings.md`): per PatEx

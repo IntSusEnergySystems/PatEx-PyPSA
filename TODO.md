@@ -46,9 +46,12 @@ add, or move items to "Done" with the commit.
   keep it (rerun S2 with it) and build the -hec report.
   Method B (user, 2026-12-07): heat-pump cap from the market trend (fork `491d05c4`,
   `patex.heat_pump_cap_source: trend`, rule `build_heat_pump_trend`; EHPA stock +
-  Eurostat ambient heat, logistic, one EU rate). Overlay `…-pkl1203-hpt` (heating
-  electricity cap off) ready, not yet run; cap vs PatEx per country in private
-  FINDINGS. Data `data/heat_pumps/` must go to Lemaitre4 before the run.
+  Eurostat ambient heat, logistic, one EU rate; floor LV HR LU HU) + resistive heaters
+  at today's electricity (`patex.resistive_heat_cap`, fork `2c95c042`). Run `…-pkl1203-hpt`
+  (heating electricity cap off) on Lemaitre4, solve 8259340; then validate and compare
+  with the no-cap and -hec runs, build the report. Known gaps (fork `docs/buildings.md`):
+  existing heat-pump stock from JRC-IDEES 2023, not reconciled with the trend start (PT,
+  BG, GR stock above the 2030 cap: minor, user 2026-12-07); DK resistive cap 0.
 - [ ] **T43 Fossil supply of GB / NO** (user, 2026-12-03, `comments_report` "molecules
   from non-EU modelled countries"): implemented on fork `develop`, **not yet run** (fork
   `docs/energy.md`, "GB / NO supply"): Norway's fields on an offshore hub feeding its
