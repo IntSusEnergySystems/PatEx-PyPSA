@@ -10,6 +10,11 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **Check at the next run: oil / coal pool tie-break** (fork `solve_network`, user
+  2026-12-07, option a): log line `import_limits: transit tie-break on the oil pool
+  flows`; in the imports page CH / GB world-market oil = their own consumption, EU oil
+  from modelled regions = NO's (and GB's) production only (the 2035 CH routing gone).
+
 
 - [ ] **Next session first: retry the EEA downloads** (EEA servers down on 2026-12-02,
   user): (1) IED / E-PRTR / LCP dataset v16 (LCP energy input per plant, check the
@@ -172,23 +177,6 @@ add, or move items to "Done" with the commit.
 
 ## Open choices for Julien
 
-- **World-market oil enters through CH** (found 2026-12-07 with the imports split per
-  vector, S2-enhanced pkl1203-hec 2035): CH imports 3519 TWh of oil from outside the model
-  and passes 3470 TWh on to the EU-wide oil bus. The pool tie-break (`solve_network.py`
-  `pool_terms`, `penalty * (x + y)`) is only built for fuels with an import cap; oil is
-  uncapped since 2026-12-03 (`uncapped_imports`), so the solver is indifferent where oil
-  enters the single oil bus. No cost effect; distorts CH / EU imports and
-  self-sufficiency in the report. Options: (a) keep the tie-break on pool flows for
-  uncapped fuels too (model, needs a rerun); (b) report-side: book world-market imports
-  of pool fuels (oil, coal, methanol, NH3) to the consuming region.
-  Detail (2026-12-07, hec run 2030/35/40): the four world-market oil generators `EU`,
-  `CH EU`, `GB EU`, `NO EU oil primary` all sit on the one `EU oil primary` bus at the same
-  marginal cost (43.64 / 42.95 / 42.26 EUR/MWh), extendable, uncapped: physically one
-  supply, labelled four ways. The solver used the `EU` one in 2030 (4815 TWh) and the
-  `CH` one in 2035 (3519) and 2040 (1302). NO's pool flow into the EU bus is steady
-  (239 / 201 / 173 TWh, own production under the export share), GB draws from the bus
-  (-387 / -316 / -136). So the 2035 "shift" of EU oil from the world market to modelled
-  regions is only this labelling.
 
 
 - **Report data structure, follow-ups** (user's `comments_report`, 2026-12-03; done:

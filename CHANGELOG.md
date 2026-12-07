@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-07 **Tie-break on uncapped pool fuels** (user, option a; fork
+  `solve_network.add_supply_limits_per_fuel`, test `test_tie_break_on_uncapped_pool_fuel`,
+  `docs/energy.md` "Fossil fuels without import caps", MODEL_CHANGES): the 0.01 EUR/MWh
+  transit tie-break on the pool flows now also applies to oil and coal, uncapped since
+  2026-12-03. Without it the regions' identical world-market import copies on the
+  EU-wide bus were interchangeable (all of Europe's oil through CH in 2035 / 2040 of the
+  pkl1203 runs). Takes effect at the next solves.
+
 - 2026-12-07 **Imports page: molecule imports split per fuel vector** (user; pypsa2html
   `SupplyBalance.import_vectors`, `charts/supply_limits._vector_rows`): under
   "Molecules", the rows "of which from modelled regions outside <region>" and "of which
