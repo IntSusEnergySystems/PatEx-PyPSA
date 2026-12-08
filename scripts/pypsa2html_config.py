@@ -90,7 +90,8 @@ def main():
     a = p.parse_args()
 
     results = Path("results") / a.run
-    networks = sorted((a.pypsa_eur / results / "networks").glob("solved_*.nc"))
+    networks = sorted(f for f in (a.pypsa_eur / results / "networks").glob("solved_*.nc")
+                      if f.stem.count("_") == 1 and f.stem.split("_")[1].isdigit())
     if not networks:
         raise SystemExit(f"no solved networks under {a.pypsa_eur / results}")
     groups = country_groups(networks[0])

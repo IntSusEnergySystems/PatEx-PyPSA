@@ -126,6 +126,8 @@ def main():
     networks = {
         int(f.stem.split("_")[-1]): pypsa.Network(f)
         for f in sorted((results / "networks").glob("solved_*.nc"))
+        # solved_<horizon>.nc only (not e.g. solved_<h>_before_pool_correction.nc)
+        if f.stem.split("_")[-1].isdigit() and f.stem.count("_") == 1
     }
     if not networks:
         raise SystemExit(f"no solved networks under {results}")
