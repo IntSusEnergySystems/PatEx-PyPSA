@@ -15,7 +15,9 @@ add, or move items to "Done" with the commit.
   flows`; in the imports page CH / GB world-market oil = their own consumption, EU oil
   from modelled regions = NO's (and GB's) production only (the 2035 CH routing gone).
   Run `…-pkl1203-hpt-tb` launched on Lemaitre4 2026-12-07 (prep 8260596, solve 8260597).
-  -hpt (8259340, without the fix): post-process correction of the oil origin (user).
+  Both solved 2026-12-08 (optimal, 3 horizons; tie-break log line in -hpt-tb only).
+  -hpt corrected afterwards (`scripts/correct_pool_origin.py`, 2026-12-08): imports
+  table = -hpt-tb's. Left: imports page of -hpt-tb, reports of both runs.
 
 
 - [ ] **Next session first: retry the EEA downloads** (EEA servers down on 2026-12-02,

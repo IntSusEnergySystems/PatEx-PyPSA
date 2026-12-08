@@ -7,6 +7,18 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-08 **Post-process correction of the pool origin** (user; `scripts/
+  correct_pool_origin.py`, fork `docs/energy.md` "Tie-break kept on uncapped pool
+  fuels"): for runs solved without `import_limits.uncapped_pool_tie_break`, moves the
+  world-market import copies' dispatch of oil / coal to the tie-break allocation (each
+  outside country's copy = its own net draw from the pool, the EU's original the rest;
+  proportional where the world import is short, coal). No balance change; objective
+  only by PyPSA-Eur's cost noise (~1e-4 EUR/MWh, which is also why the solver had
+  picked CH). Validated on `…-pkl1203-hpt-tb` (reproduces the solver's allocation),
+  applied to `…-pkl1203-hpt` locally and on Lemaitre4 (originals kept as
+  `solved_<h>_before_pool_correction.nc`). Runs -hpt and -hpt-tb solved on Lemaitre4
+  (solve 6 h 29 / 6 h 26, optimal in the three horizons).
+
 - 2026-12-07 **Tie-break on uncapped pool fuels** (user, option a; fork
   `solve_network.add_supply_limits_per_fuel`, test `test_tie_break_on_uncapped_pool_fuel`,
   `docs/energy.md` "Fossil fuels without import caps", MODEL_CHANGES): the 0.01 EUR/MWh
