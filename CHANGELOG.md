@@ -7,6 +7,11 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-08 **Reports of -hpt and -hpt-tb published** (Lemaitre4, 16 min each, 0 failed;
+  caneurope `pypsa_results/<run>/`). `build_network_costs.py` and `pypsa2html_config.py`
+  now read only `solved_<horizon>.nc` (the `_before_pool_correction` backups broke the
+  horizon parse; -hpt's costs page rebuilt alone with `--only costs`).
+
 - 2026-12-08 **Post-process correction of the pool origin** (user; `scripts/
   correct_pool_origin.py`, fork `docs/energy.md` "Tie-break kept on uncapped pool
   fuels"): for runs solved without `import_limits.uncapped_pool_tie_break`, moves the
