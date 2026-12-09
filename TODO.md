@@ -112,10 +112,10 @@ add, or move items to "Done" with the commit.
   imports page only for the EU region (`page_nodes`, `features.supply_regions`), domestic
   molecules split per vector, primary-energy block removed, 2025 statistics column
   (Eurostat; fork `docs/reporting.md` "EU imports and self-sufficiency"). Code and
-  tests done (pypsa2html `0ff174f`). Left: per published run, `build_statistics_2025.py
-  --supply-only`, `pypsa2html_config.py` again, full rebuild on Lemaitre4 (the nav of
-  every page changes), publish, and delete the bidding-zone pages online (list to Julien
-  for approval first).
+  tests done (pypsa2html `0ff174f`). Published 2026-12-09 for the latest report only
+  (`…-pkl1203-hpt-tb`, user: "only build for the latest report"; its 322 bidding-zone
+  files deleted online). Left: the 29 old country / ALL `supply` pages of that run are
+  still online, unlinked (deletion not approved yet); other runs keep the old layout.
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
   #11–#21 validated 2026-11-23 (jobs 106466 / 106467; ground-PV caps bind in every
   country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h), now
