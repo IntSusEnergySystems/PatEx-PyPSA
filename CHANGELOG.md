@@ -12,7 +12,7 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   PyPSA-Eur's ENSPRESO ENS_Med residue potentials, no PatEx cap, no stemwood or crops);
   `patex.bio_phaseout_base_year: 2023` (today's bioenergy from Eurostat 2023, GB 2019 ×
   DUKES ratio); `patex.biogas_costs: dea_v0015` (manure feedstock + Danish Energy Agency
-  catalogue v0015 digester / upgrading: biomethane ~55 instead of ~113 EUR/MWh in 2030);
+  catalogue v0015 digester / upgrading: biomethane ~51 instead of ~113 EUR/MWh in 2030);
   EU crude oil caps from `data/oil_production_projections.csv` (DK Energistyrelsen 2025
   expected course with the KF26 shape after 2030, NL NLOG reserves, 2P-reserve decline
   for IT, DE, PL, HU, HR, pooled R/P for the rest; `import_limits.
