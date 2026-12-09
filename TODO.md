@@ -114,8 +114,9 @@ add, or move items to "Done" with the commit.
   (Eurostat; fork `docs/reporting.md` "EU imports and self-sufficiency"). Code and
   tests done (pypsa2html `0ff174f`). Published 2026-12-09 for the latest report only
   (`…-pkl1203-hpt-tb`, user: "only build for the latest report"; its 322 bidding-zone
-  files deleted online). Left: the 29 old country / ALL `supply` pages of that run are
-  still online, unlinked (deletion not approved yet); other runs keep the old layout.
+  files and its 29 old country / ALL `supply` pages deleted online). Other runs keep the
+  old layout. The server sends no Cache-Control: browsers showed the old pages (user,
+  2026-12-09); hard reload needed after a republish.
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
   #11–#21 validated 2026-11-23 (jobs 106466 / 106467; ground-PV caps bind in every
   country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h), now
