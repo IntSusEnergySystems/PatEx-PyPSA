@@ -16,13 +16,14 @@ add, or move items to "Done" with the commit.
   the new name): bioenergy = PyPSA-Eur potentials (`patex.bioenergy: pypsa_potentials`),
   phase-out from Eurostat 2023 (`bio_phaseout_base_year`), DEA biogas costs
   (`biogas_costs: dea_v0015`), EU oil depletion (`data/oil_production_projections.csv`).
-  Not launched: Lemaitre4 gateway timed out 2026-12-09 (banner exchange). Before: bundle
-  of the fork to the cluster, copy `data/` is tracked (the three new CSVs are in git).
+  Launched 2026-12-09 (fork `ede9e056` on Lemaitre4, `jobs/launch_ens_oil.sh`): prep
+  8264862, solve 8264863.
   Checks: logs `Bioenergy (patex.bioenergy: pypsa_potentials)`, `Bioenergy base year
   2023` (build_biomass_potentials), `Biogas costs (DEA v0015` (process_cost_data),
   `production projections <h>` with DK / NL / IT... oil factors; biogas used before
   2040?; solid biomass use vs the old cap; EU oil domestic vs cap; ledger. Then rebuild
-  only the changed report pages (supply, key figures) and compare with -hpt-tb.
+  only the changed report pages (supply, key figures) and compare with -hpt-tb; the
+  supply page now has the per-fuel-group self-sufficiency lines (pypsa2html `f7457e8`).
 
 - [ ] **Check at the next run: oil / coal pool tie-break** (fork `solve_network`, user
   2026-12-07, option a): log line `import_limits: transit tie-break on the oil pool

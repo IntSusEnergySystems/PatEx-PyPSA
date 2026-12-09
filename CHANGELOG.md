@@ -20,6 +20,13 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-09 **Self-sufficiency per fuel group** (user; pypsa2html `f7457e8`, fork
+  `docs/reporting.md` `02a43a3a`): the chart "Self-sufficiency per supply region" adds
+  fossil gas, fossil oil, fossil fuels (gas + oil), hydrogen (electrolytic), electrofuels
+  and green molecules; gas and oil traded between regions split fossil / green /
+  electrofuel by the exporter's mix; 2025 statistics points for gas, oil, fossil fuels
+  and green molecules.
+
 - 2026-12-09 **Report layout** (user): no page for bidding zones, not even built
   (pypsa2html `output.real_node_pages`; the two district-heating sections that read one
   zone's price dropped); imports page for the EU region only (`output.page_nodes`,
