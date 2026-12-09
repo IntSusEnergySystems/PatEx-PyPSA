@@ -10,6 +10,20 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **Run `…-pkl1203-hpt-tb-ens-oil` on Lemaitre4** (user, 2026-12-09; fork `57e79c83`,
+  overlay `s2-enhanced-downscale-nr-eu28-3h-2040-dc-pkl1203-hpt-tb-ens-oil.yaml` after the
+  -hpt-tb stack, before `lm4-eu28-3h-solve-32c.yaml`; local dry run 184 jobs, all under
+  the new name): bioenergy = PyPSA-Eur potentials (`patex.bioenergy: pypsa_potentials`),
+  phase-out from Eurostat 2023 (`bio_phaseout_base_year`), DEA biogas costs
+  (`biogas_costs: dea_v0015`), EU oil depletion (`data/oil_production_projections.csv`).
+  Not launched: Lemaitre4 gateway timed out 2026-12-09 (banner exchange). Before: bundle
+  of the fork to the cluster, copy `data/` is tracked (the three new CSVs are in git).
+  Checks: logs `Bioenergy (patex.bioenergy: pypsa_potentials)`, `Bioenergy base year
+  2023` (build_biomass_potentials), `Biogas costs (DEA v0015` (process_cost_data),
+  `production projections <h>` with DK / NL / IT... oil factors; biogas used before
+  2040?; solid biomass use vs the old cap; EU oil domestic vs cap; ledger. Then rebuild
+  only the changed report pages (supply, key figures) and compare with -hpt-tb.
+
 - [ ] **Check at the next run: oil / coal pool tie-break** (fork `solve_network`, user
   2026-12-07, option a): log line `import_limits: transit tie-break on the oil pool
   flows`; in the imports page CH / GB world-market oil = their own consumption, EU oil

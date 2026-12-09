@@ -7,6 +7,19 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-09 **Bioenergy, biogas cost and oil depletion options** (user; fork
+  `57e79c83`, `docs/energy.md`): `patex.bioenergy: pypsa_potentials` (no bio imports,
+  PyPSA-Eur's ENSPRESO ENS_Med residue potentials, no PatEx cap, no stemwood or crops);
+  `patex.bio_phaseout_base_year: 2023` (today's bioenergy from Eurostat 2023, GB 2019 ×
+  DUKES ratio); `patex.biogas_costs: dea_v0015` (manure feedstock + Danish Energy Agency
+  catalogue v0015 digester / upgrading: biomethane ~55 instead of ~113 EUR/MWh in 2030);
+  EU crude oil caps from `data/oil_production_projections.csv` (DK Energistyrelsen 2025
+  expected course with the KF26 shape after 2030, NL NLOG reserves, 2P-reserve decline
+  for IT, DE, PL, HU, HR, pooled R/P for the rest; `import_limits.
+  production_projections` now takes a list). Overlay `…-pkl1203-hpt-tb-ens-oil`; not
+  yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
+  `data/biogas_costs/`, `data/biomass_references/` (READMEs).
+
 - 2026-12-09 **Report layout** (user): no page for bidding zones, not even built
   (pypsa2html `output.real_node_pages`; the two district-heating sections that read one
   zone's price dropped); imports page for the EU region only (`output.page_nodes`,
