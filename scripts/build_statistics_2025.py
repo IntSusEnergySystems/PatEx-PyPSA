@@ -592,6 +592,184 @@ def co2_rows(inventory: Path, uk: Path, countries: list[str], year: int = 2024) 
 
 
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# supply region of the import caps (pypsa2html "supply" page, table supply.region)
+# ---------------------------------------------------------------------------
+SUPPLY_TABLE = "supply.region"
+#: Eurostat geo / partner code of a model country code
+EUROSTAT_GEO = {"GR": "EL", "GB": "UK"}
+#: Eurostat natural gas: net = 0.9 x gross calorific value (Eurostat energy balance
+#: methodology; the model and nrg_bal_c count NCV)
+GAS_NCV_PER_GCV = 0.9
+#: molecule vector -> (nrg_bal_c siec codes, partner table, partner siec codes); the
+#: partner tables (tonnes) give only the shares of each partner in a country's imports
+#: and exports, applied to the balance's GWh. Biogas has no partner statistic and is
+#: hardly traded: domestic production only.
+SUPPLY_VECTORS = {
+    "oil": (["O4000XBIO"], "oil", ["O4000XBIO"]),
+    "coal": (["C0000X0350-0370"], "sff", ["C0000X0350-0370"]),
+    "solid biomass": (["R5110-5150_W6000RI"], "bio", ["R5111"]),
+    "bioliquids": (["R5210P", "R5220P", "R5230P", "R5290"], "bio",
+                   ["R5210P", "R5220P", "R5230P", "R5290"]),
+    "biogas": (["R5300"], None, []),
+}
+SRC_SUPPLY = {
+    "balance": "molecules 2024 (oil, coal, solid biomass, bioliquids, biogas): Eurostat "
+               "nrg_bal_c (primary production, imports, exports; served 2026-12-09)",
+    "partners": "split by partner (modelled GB / NO / CH, other countries): Eurostat "
+                "nrg_ti_* / nrg_te_* 2024 shares (oil, sff, bio, eh)",
+    "gas": "natural gas 2025: Eurostat monthly nrg_cb_gasm (indigenous production), "
+           "nrg_ti_gasm / nrg_te_gasm (imports / exports by partner), TJ GCV x 0.9",
+    "electricity": "electricity 2025: Eurostat monthly nrg_cb_pem (net generation) and "
+                   "nrg_cb_em (imports, exports), split by partner with nrg_ti_eh / "
+                   "nrg_te_eh 2024",
+}
+
+
+def read_eurostat(path: Path, periods: list[str]) -> pd.DataFrame:
+    """Eurostat TSV -> key columns + one ``value`` summed over ``periods`` (':' and
+    flags read as missing; a key with every period missing is dropped)."""
+    raw = pd.read_csv(path, sep="\t", dtype=str)
+    first = raw.columns[0]
+    keys = raw[first].str.split(",", expand=True)
+    keys.columns = first.split("\\")[0].split(",")
+    cols = [c for c in raw.columns[1:] if c.strip() in periods]
+    if len(cols) != len(periods):
+        raise ValueError(f"{path.name}: periods {sorted(set(periods) - {c.strip() for c in cols})} missing")
+    vals = raw[cols].apply(lambda c: pd.to_numeric(
+        c.str.strip().str.split(" ").str[0], errors="coerce"))
+    out = keys.assign(value=vals.sum(axis=1, min_count=1), n=vals.notna().sum(axis=1))
+    return out.loc[out.value.notna()]
+
+
+def _partner_split(table: pd.DataFrame, geos: list[str], modelled: set[str],
+                   inside: set[str]) -> pd.DataFrame:
+    """Per geo: total, from modelled regions, from other countries outside the region
+    (= total - inside - modelled; the partner list also holds residual codes)."""
+    t = table.loc[table.geo.isin(geos)]
+    total = t.loc[t.partner == "TOTAL"].groupby("geo").value.sum()
+    mod = t.loc[t.partner.isin(modelled)].groupby("geo").value.sum()
+    ins = t.loc[t.partner.isin(inside)].groupby("geo").value.sum()
+    out = pd.DataFrame({"total": total}).reindex(geos).fillna(0.0)
+    out["modelled"] = mod.reindex(out.index).fillna(0.0)
+    out["world"] = (out.total - out.modelled - ins.reindex(out.index).fillna(0.0)).clip(lower=0)
+    return out
+
+
+def _shares(split: pd.DataFrame) -> pd.DataFrame:
+    tot = split.total.where(split.total > 0)
+    return pd.DataFrame({"modelled": split.modelled / tot,
+                         "world": split.world / tot}).fillna(0.0)
+
+
+def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
+                node: str = "EU") -> pd.DataFrame:
+    """Statistics of one supply region of the import caps (``region``: its model
+    country codes; ``modelled``: the run's other countries), rows of
+    :data:`SUPPLY_TABLE` in TWh/year: ``<kind> domestic``, ``<kind> imports``,
+    ``<kind> imports from modelled regions``, ``<kind> imports from outside the
+    model``, ``<kind> exports``, ``<kind> exports to non-modelled countries`` (kind
+    electricity or molecules) and the molecule rows per vector
+    (``molecules <measure>|<vector>``). Imports and exports are those with countries
+    outside the region; "exports" are those to the modelled countries, as in the
+    model."""
+    trade = data_dir / "eurostat_trade"
+    geos = [EUROSTAT_GEO.get(c, c) for c in region]
+    inside = set(geos)
+    mod = {EUROSTAT_GEO.get(c, c) for c in modelled}
+    rows: dict[str, float] = {}
+
+    def put(kind, measure, vector, value):
+        key = f"{kind} {measure}" + (f"|{vector}" if vector else "")
+        rows[key] = rows.get(key, 0.0) + float(value)
+
+    def book(kind, vector, domestic, imp_split, exp_split):
+        put(kind, "domestic", vector, domestic)
+        put(kind, "imports from modelled regions", vector, imp_split["modelled"])
+        put(kind, "imports from outside the model", vector, imp_split["world"])
+        put(kind, "imports", vector, imp_split["modelled"] + imp_split["world"])
+        put(kind, "exports", vector, exp_split["modelled"])
+        put(kind, "exports to non-modelled countries", vector, exp_split["world"])
+
+    # molecules of the 2024 balance, split with the 2024 partner shares
+    bal = read_eurostat(trade / "nrg_bal_c_pprd_imp_exp.tsv", ["2024"])
+    bal = bal.loc[(bal.unit == "GWH") & bal.geo.isin(geos)]
+    partners = {}
+    for vector, (siecs, table, psiecs) in SUPPLY_VECTORS.items():
+        b = bal.loc[bal.siec.isin(siecs)].groupby(["nrg_bal", "geo"]).value.sum()
+        get = lambda flow: b.get(flow, pd.Series(dtype=float)).reindex(geos).fillna(0.0)  # noqa: E731
+        domestic = get("PPRD").sum() / 1e3
+        imp = {"modelled": 0.0, "world": 0.0}
+        exp = {"modelled": 0.0, "world": 0.0}
+        if table:
+            for flow, direction, acc in (("IMP", "ti", imp), ("EXP", "te", exp)):
+                key = (direction, table)
+                if key not in partners:
+                    partners[key] = read_eurostat(trade / f"nrg_{direction}_{table}.tsv", ["2024"])
+                pt = partners[key]
+                pt = pt.loc[pt.siec.isin(psiecs)].groupby(["geo", "partner"], as_index=False).value.sum()
+                sh = _shares(_partner_split(pt, geos, mod, inside))
+                for part in ("modelled", "world"):
+                    acc[part] = float((get(flow) * sh[part]).sum()) / 1e3
+        book("molecules", vector, domestic, imp, exp)
+
+    # natural gas 2025 (monthly, TJ GCV, by partner)
+    months = [f"2025-{m:02d}" for m in range(1, 13)]
+    cb = read_eurostat(trade / "nrg_cb_gasm.tsv", months)
+    cb = cb.loc[(cb.unit == "TJ_GCV") & (cb.siec == "G3000") & cb.geo.isin(geos)]
+    twh = GAS_NCV_PER_GCV / 3600
+    split = {}
+    for direction in ("ti", "te"):
+        t = read_eurostat(trade / f"nrg_{direction}_gasm.tsv", months)
+        t = t.loc[(t.unit == "TJ_GCV") & (t.siec == "G3000")]
+        incomplete = sorted(t.loc[t.geo.isin(geos) & (t.partner == "TOTAL") & (t.n < 12)].geo)
+        if incomplete:
+            logger.warning("gas %s 2025: months missing for %s", direction, incomplete)
+        sp = _partner_split(t, geos, mod, inside)
+        split[direction] = {"modelled": sp.modelled.sum() * twh, "world": sp.world.sum() * twh}
+    book("molecules", "gas", cb.loc[cb.nrg_bal == "IPRD"].value.sum() * twh,
+         split["ti"], split["te"])
+
+    # electricity 2025 (monthly, GWh), split with the 2024 partner shares
+    pem = read_eurostat(data_dir / "eurostat_monthly" / "nrg_cb_pem.tsv", months)
+    pem = pem.loc[(pem.siec == "TOTAL") & (pem.unit == "GWH") & pem.geo.isin(geos)]
+    em = read_eurostat(data_dir / "eurostat_monthly" / "nrg_cb_em.tsv", months)
+    em = em.loc[(em.siec == "E7000") & (em.unit == "GWH") & em.geo.isin(geos)]
+    missing = sorted(set(geos) - set(pem.geo))
+    if missing:
+        logger.warning("electricity 2025: no net generation for %s", missing)
+    el = {}
+    for flow, direction in (("IMP", "ti"), ("EXP", "te")):
+        values = em.loc[em.nrg_bal == flow].groupby("geo").value.sum().reindex(geos).fillna(0.0)
+        pt = read_eurostat(trade / f"nrg_{direction}_eh.tsv", ["2024"])
+        pt = pt.loc[(pt.siec == "E7000") & (pt.unit == "GWH")]
+        sh = _shares(_partner_split(pt, geos, mod, inside))
+        el[direction] = {k: float((values * sh[k]).sum()) / 1e3 for k in ("modelled", "world")}
+    book("electricity", None, pem.value.sum() / 1e3, el["ti"], el["te"])
+
+    for kind in ("molecules",):
+        for measure in ("domestic", "imports", "imports from modelled regions",
+                        "imports from outside the model", "exports",
+                        "exports to non-modelled countries"):
+            rows[f"{kind} {measure}"] = sum(
+                v for k, v in rows.items() if k.startswith(f"{kind} {measure}|"))
+    source = " | ".join(SRC_SUPPLY.values())
+    return pd.DataFrame([
+        {"node": node, "table": SUPPLY_TABLE, "row": k, "value": v, "unit": "TWh/year",
+         "source": source}
+        for k, v in rows.items()
+    ])
+
+
+def supply_table(groups, loc_country, countries, data_dir: Path) -> pd.DataFrame:
+    """:func:`supply_rows` of the EU region (the report's EU group, else every
+    country), the run's other countries being the modelled regions."""
+    eu = sorted({loc_country[m] for m in groups.get("EU", []) if m in loc_country})
+    region = eu or countries
+    node = "EU" if eu else "ALL"
+    return supply_rows(data_dir, region, [c for c in countries if c not in region], node)
+
+
 def aggregate(country_rows: pd.DataFrame, groups: dict[str, list[str]],
               loc_country: dict[str, str], countries: list[str]) -> pd.DataFrame:
     """Sum country rows into every multi-country group whose members all have the table."""
@@ -634,6 +812,9 @@ def main():
     p.add_argument("--trend-only", action="store_true",
                    help="replace only the deployment-pace rows (trend.capacity) of an "
                    "existing <out>")
+    p.add_argument("--supply-only", action="store_true",
+                   help="replace only the supply-region rows (supply.region) of an "
+                   "existing <out>")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("pypsa2html").setLevel(logging.WARNING)
@@ -664,6 +845,15 @@ def main():
         pd.concat([kept, new]).to_csv(a.out, index=False)
         logger.info("%s: %d renewable-share rows replaced by %d", a.out,
                     len(old) - len(kept), len(new))
+        return
+
+    if a.supply_only:
+        old = pd.read_csv(a.out)
+        kept = old.loc[old.table != SUPPLY_TABLE]
+        new = supply_table(groups, loc_country, countries, a.data_dir)
+        new = new.assign(year=YEAR)[old.columns]
+        pd.concat([kept, new]).to_csv(a.out, index=False)
+        logger.info("%s: %d supply rows replaced by %d", a.out, len(old) - len(kept), len(new))
         return
 
     if a.trend_only:
@@ -712,7 +902,8 @@ def main():
     summable = country_rows.loc[(country_rows.row != "Grid-scale battery")
                                 & (country_rows.table != "indicator.res_share")
                                 & (country_rows.row != "battery power")]
-    out = pd.concat([caps, country_rows, aggregate(summable, groups, loc_country, countries)])
+    out = pd.concat([caps, country_rows, aggregate(summable, groups, loc_country, countries),
+                     supply_table(groups, loc_country, countries, data)])
     out["year"] = YEAR
     out = out[["node", "table", "row", "year", "value", "unit", "source"]]
     a.out.parent.mkdir(parents=True, exist_ok=True)

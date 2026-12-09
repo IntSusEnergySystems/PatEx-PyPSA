@@ -7,6 +7,14 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-09 **Report layout** (user): no page for bidding zones, not even built
+  (pypsa2html `output.real_node_pages`; the two district-heating sections that read one
+  zone's price dropped); imports page for the EU region only (`output.page_nodes`,
+  `features.supply_regions`), domestic molecules split per vector, primary-energy block
+  removed, a "2025 statistics" column from Eurostat (`build_statistics_2025.py`
+  `supply_rows`, `--supply-only`; gas and electricity 2025 monthly, oil, coal and bio the
+  2024 balance; fork `docs/reporting.md`). Data `data/statistics_2025/eurostat_trade/`.
+
 - 2026-12-08 **Reports of -hpt and -hpt-tb published** (Lemaitre4, 16 min each, 0 failed;
   caneurope `pypsa_results/<run>/`). `build_network_costs.py` and `pypsa2html_config.py`
   now read only `solved_<horizon>.nc` (the `_before_pool_correction` backups broke the

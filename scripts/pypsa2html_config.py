@@ -37,8 +37,6 @@ EU27 = {
 }
 
 
-#: pages built only for countries, the EU group and all countries
-AGGREGATE_PAGES = ["key_figures", "emissions", "sankeys"]
 
 #: key-figures page: the table, the electricity mix (pie, one horizon at a time) and
 #: the capacity bar charts (PV, wind, batteries, electrolysis; storage by type);
@@ -52,6 +50,10 @@ PLOTS = {
     "key_figures_storage_overview": True,
     "key_figures_res_share": True,
     "ghg_cum_by_sector": False,
+    # these two read one bidding zone's electricity price: without bidding-zone
+    # pages they have nothing to show (Julien, 2026-12-09)
+    "dh_by_price": False,
+    "dh_electric_heat": False,
 }
 
 #: key figures left out of the table: the list asked for is system cost, net GHG,
@@ -96,6 +98,10 @@ def main():
         raise SystemExit(f"no solved networks under {a.pypsa_eur / results}")
     groups = country_groups(networks[0])
     countries = sorted(groups)
+    eu = [c for c in countries if c in EU27]
+    # the report node of the EU supply region: the EU group, or all countries when
+    # the run has no country outside the EU
+    supply_node = "EU" if eu and len(eu) < len(countries) else "ALL"
 
     config = {
         "root": str(a.pypsa_eur.resolve()),
@@ -126,7 +132,7 @@ def main():
             + (
                 [{"code": "EU", "label": "EU countries",
                   "members": sorted(m for c in eu for m in groups[c])}]
-                if (eu := [c for c in countries if c in EU27]) and len(eu) < len(countries)
+                if supply_node == "EU"
                 else []
             ),
         },
@@ -139,12 +145,14 @@ def main():
             }
         ],
         "landing": {"scenario": a.run, "node": countries[0], "page": "key_figures"},
-        # key figures, emissions and Sankeys per country, EU and all countries only,
-        # never per bidding zone (Julien's html_report notes, 2026-12-01)
+        # pages per country, EU and all countries only, never per bidding zone, not
+        # even built (Julien, 2026-12-09; key figures, emissions and Sankeys since
+        # 2026-12-01); the imports page only for the EU region (Julien, 2026-12-09)
         "output": {
             "dir": a.html_dir,
             "plotly": "cdn",
-            "aggregate_pages": AGGREGATE_PAGES,
+            "real_node_pages": False,
+            "page_nodes": {"supply": [supply_node]},
             # Sankeys (Julien, 2026-12-01): sources are local production and imports
             # only (the EU pools drawn as imports / exports); links under 0.05 % of the
             # region's final energy (carbon: gross carbon) hidden
@@ -156,6 +164,8 @@ def main():
         # scripts/build_network_costs.py; replaces the replacement-value annuity of the
         # existing lines in the tariff view of the costs page
         "features": {
+            # the imports page shows the PatEx "EU" region of the import caps only
+            "supply_regions": ["EU"],
             "network_costs": {
                 "file": "csvs/network_costs_calibrated.csv",
                 "tariff_area": "national",

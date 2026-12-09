@@ -105,7 +105,17 @@ add, or move items to "Done" with the commit.
   groups; (b) batteries: done 2026-12-02 (every country, energy and power, from the fork's
   `existing_batteries` data; −90 % report rebuilt, the −98 % ones by the other session); (c) add the column to the NWE / levers2 report when rebuilt; (d)
   reruns with `existing_lifetime` (gas 37 years) change the 2030 starting fleet: next
-  EU28 runs.
+  EU28 runs; (e) EU imports page (2026-12-09): code done (`supply.region`, below);
+  rebuild the published reports with it.
+- [ ] **Report layout of 2026-12-09** (user): no bidding-zone pages (not even built:
+  pypsa2html `output.real_node_pages: false`, district-heating price sections off), the
+  imports page only for the EU region (`page_nodes`, `features.supply_regions`), domestic
+  molecules split per vector, primary-energy block removed, 2025 statistics column
+  (Eurostat; fork `docs/reporting.md` "EU imports and self-sufficiency"). Code and
+  tests done (pypsa2html `0ff174f`). Left: per published run, `build_statistics_2025.py
+  --supply-only`, `pypsa2html_config.py` again, full rebuild on Lemaitre4 (the nav of
+  every page changes), publish, and delete the bidding-zone pages online (list to Julien
+  for approval first).
 - [ ] **Rerun after audit #8 + nuclear placement fix**: EU28 3h −80 % 2040-only with audits
   #11–#21 validated 2026-11-23 (jobs 106466 / 106467; ground-PV caps bind in every
   country: to review with Julien). Still to run: EU28 −80 % 2030 → 2040 (24h, 3h), now
