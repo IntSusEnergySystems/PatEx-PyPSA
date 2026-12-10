@@ -164,8 +164,9 @@ def main():
         # scripts/build_network_costs.py; replaces the replacement-value annuity of the
         # existing lines in the tariff view of the costs page
         "features": {
-            # the imports page shows the PatEx "EU" region of the import caps only
-            "supply_regions": ["EU"],
+            # the imports page shows the PatEx "EU" region of the import caps and the
+            # whole modelled area (user, 2026-12-10)
+            "supply_regions": ["EU", "Europe"],
             "network_costs": {
                 "file": "csvs/network_costs_calibrated.csv",
                 "tariff_area": "national",

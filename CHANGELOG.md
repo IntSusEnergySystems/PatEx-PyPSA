@@ -20,6 +20,14 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **Self-sufficiency of the whole modelled area** (user;
+  `scripts/build_statistics_2025.py`, `scripts/pypsa2html_config.py`, fork
+  `docs/reporting.md`): the supply page shows the region `Europe` (every modelled country)
+  next to the EU region, with its 2025 statistics: Eurostat for the reporting countries,
+  GB from DESNZ DUKES 2026 tables 1.1 and 6.1 (6.1 downloaded to the fork's
+  `data/statistics_2025/dukes/`), CH from the BFE balance, their trade split by partner
+  with mirror statistics. -ens-oil supply page rebuilt and published.
+
 - 2026-12-10 **Run -hpt-tb-ens-oil and its report** (user): solved on Lemaitre4, report
   published at https://caneurope.squoilin.eu/pypsa_results/patex-s2enhdsnr-eu28-bz-2040-3h-2023-shift-bio-dc-pkl1203-hpt-tb-ens-oil/index.html. Report: direct electrification rate by sector on the
   key-figures page; self-sufficiency chart draws the statistics year as the first point
