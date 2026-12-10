@@ -20,6 +20,13 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **Supply statistics: oil and coal as net flow per partner** (user;
+  `scripts/build_statistics_2025.py` `NET_PER_PARTNER`, fork `docs/reporting.md`
+  `71204e42`): the model has one oil and one coal market and sees only net flows per
+  outside country, so the statistics column books each modelled partner's net flow (EU
+  oil 2024: imports from modelled regions 1324 gross -> 1040 net, exports 340 -> 56).
+  -ens-oil supply page rebuilt.
+
 - 2026-12-10 **GB / NO oil export share on the production cap** (user; fork `52226f94`,
   `docs/energy.md`; `scripts/build_export_shares_net.py`, `scripts/correct_export_share.py`):
   `import_limits.export_share_basis: cap` limits GB / NO net fossil oil into the EU pool by

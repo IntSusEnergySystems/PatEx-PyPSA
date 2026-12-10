@@ -617,11 +617,17 @@ SUPPLY_VECTORS = {
                    ["R5210P", "R5220P", "R5230P", "R5290"]),
     "biogas": (["R5300"], None, []),
 }
+#: vectors on one EU-wide market in the model (pypsa2html: net annual pool flow per
+#: outside country): their trade with the modelled partners is booked as each
+#: partner's net flow (positive part: imports from modelled regions, negative part:
+#: exports to them), not as gross crossings (crude in, products back out)
+NET_PER_PARTNER = {"oil", "coal"}
 SRC_SUPPLY = {
     "balance": "molecules 2024 (oil, coal, solid biomass, bioliquids, biogas): Eurostat "
                "nrg_bal_c (primary production, imports, exports; served 2026-12-09)",
     "partners": "split by partner (modelled GB / NO / CH, other countries): Eurostat "
-                "nrg_ti_* / nrg_te_* 2024 shares (oil, sff, bio, eh)",
+                "nrg_ti_* / nrg_te_* 2024 shares (oil, sff, bio, eh); oil and coal with "
+                "the modelled partners as net flow per partner (one market in the model)",
     "gas": "natural gas 2025: Eurostat monthly nrg_cb_gasm (indigenous production), "
            "nrg_ti_gasm / nrg_te_gasm (imports / exports by partner), TJ GCV x 0.9",
     "electricity": "electricity 2025: Eurostat monthly nrg_cb_pem (net generation) and "
@@ -823,6 +829,7 @@ def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
         domestic = get("PPRD").sum() / 1e3
         imp = {"modelled": 0.0, "world": 0.0}
         exp = {"modelled": 0.0, "world": 0.0}
+        per_partner: dict[str, dict[str, float]] = {}
         if table:
             for flow, direction, acc in (("IMP", "ti", imp), ("EXP", "te", exp)):
                 key = (direction, table)
@@ -833,6 +840,18 @@ def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
                 sh = _shares(_partner_split(pt, geos, mod, inside))
                 for part in ("modelled", "world"):
                     acc[part] = float((get(flow) * sh[part]).sum()) / 1e3
+                if vector in NET_PER_PARTNER:
+                    per_partner[flow] = {
+                        m: float((get(flow) * (w_ / t_.where(t_ > 0))).dropna().sum()) / 1e3
+                        for m in sorted(mod)
+                        for w_, t_ in [_partner_values(pt.loc[pt.geo.isin(geos)], m)]}
+        if vector in NET_PER_PARTNER and per_partner:
+            # one market in the model: only each partner's net flow is seen
+            net = {m: per_partner["IMP"][m] - per_partner["EXP"][m] for m in sorted(mod)}
+            imp["modelled"] = sum(max(v, 0.0) for v in net.values())
+            exp["modelled"] = sum(max(-v, 0.0) for v in net.values())
+            for m, v in net.items():
+                logger.info("%s %s: net flow from %s %.1f TWh", node, vector, m, v)
         book("molecules", vector, domestic, imp, exp)
         for g, (balance, _) in national.items():
             dom, imp_total, exp_total = balance.get(vector, (0.0, 0.0, 0.0))
