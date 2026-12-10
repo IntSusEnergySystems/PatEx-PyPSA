@@ -27,6 +27,19 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **Oil from modelled regions: surplus, security view** (user; fork
+  `addef062`, pypsa2html `825254a`, `build_statistics_2025._market_rule` /
+  `export_share_to`, `build_export_shares_destination.py`, `correct_export_share.py`):
+  replaces the by-origin entry below, which made the statistics count who sells a barrel
+  and the model who frees it. `export_share_basis: surplus`: net fossil flow <= f ×
+  (cap - own fossil use) (written on production so that a net importer is not forced
+  to draw from the pool) and <= f × cap; f = share of the country's oil exports going to
+  the EU27, 2023-2024 (NO 0.727 own declarations, GB 0.829 mirror;
+  `data/fossil_export_shares_destination.csv`). Statistics: surplus (net exports, 2024)
+  × the share of its exports going to the region (EU 2024: NO 734 TWh, GB / CH net
+  importers 0). Report: physical net pool flows again (origin attribution reverted).
+  -ens-oil networks re-corrected from the originals (NO net 629 / 483 / 365 TWh).
+
 - 2026-12-10 **Oil from modelled regions by origin** (user; fork `364fee27` shares,
   pypsa2html `7d0bc87`, `build_statistics_2025._market_rule`, `build_export_shares_origin.py`,
   `correct_export_share.py`): export shares = EU27 imports of the country's crude + NGL by

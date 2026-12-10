@@ -21,9 +21,10 @@ add, or move items to "Done" with the commit.
   process_cost_data writes an empty log). Report built (job 8266124, 9 min 42, 9.7 GB;
   273 pages, 0 failed) and published 2026-12-10: https://caneurope.squoilin.eu/pypsa_results/patex-s2enhdsnr-eu28-bz-2040-3h-2023-shift-bio-dc-pkl1203-hpt-tb-ens-oil/index.html.
   Networks corrected for the export share on the production cap
-  (`correct_export_share.py`, 2026-12-10, shares by origin; Norway's net oil to the EU
-  239 / 200 / 165 -> 663 / 513 / 391 TWh); the `csvs/` of make_summary keep the uncorrected values.
-  Next solves: send fork `364fee27` to Lemaitre4 first (`export_share_basis: cap`).
+  (`correct_export_share.py`, 2026-12-10, surplus basis and shares by destination;
+  Norway's net oil to the EU 239 / 200 / 165 -> 629 / 483 / 365 TWh); the `csvs/` of
+  make_summary keep the uncorrected values.
+  Next solves: send fork `addef062` to Lemaitre4 first (`export_share_basis: surplus`).
   Left: the -hpt-tb report lacks the new electrification chart and the line-style
   change of the self-sufficiency chart, and the `Europe` region of the supply page
   (needs `Europe` in its `supply_regions` and its `statistics_2025.csv` redone with

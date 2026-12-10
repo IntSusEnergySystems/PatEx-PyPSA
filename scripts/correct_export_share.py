@@ -1,22 +1,26 @@
 """
 Post-process correction of a run solved with ``import_limits.export_share_basis:
-production`` (the default before 2026-12-10): applies the limit of ``export_share_basis:
-cap`` to the solved networks without solving again.
+production`` (the default before 2026-12-10): applies the limits of ``export_share_basis:
+surplus`` to the solved networks without solving again.
 
 With the production basis, a non-PatEx country's net fossil oil flow into the EU-wide
 pool was limited to share x its production in the solution. The rest of its crude
 (sold to the world market) had no outlet in the model, so the country produced only its
 own oil use / (1 - share) and its exports followed its own use (-ens-oil 2030: Norway
-produced 325 of its 951 TWh cap and sent 239 TWh to the EU). With the cap basis the
-limit is share x its production cap of the horizon (a constant).
+produced 325 of its 951 TWh cap and sent 239 TWh to the EU). With the surplus basis
+the limit is share x (its production cap of the horizon - its own fossil oil use D), and
+share x cap; the share is the part of its oil exports going to the EU.
 
-The solved network is moved to the solution the cap basis gives at these prices: the
+The solved network is moved to the solution the surplus basis gives at these prices: the
 country's oil production is discounted (``outside_production_discount``) below the
 world-market import, so more of its production replaces world imports until the new
 limit or its production cap binds. Per horizon and country with an ``export_share``
 constraint:
 
-    delta = min(share_new x cap - net fossil flow, cap - production)   [MWh]
+    delta = min(f cap + (1 - f) D - production, cap - production, f cap - net)   [MWh]
+
+(f = the new share; the first term is the solver's form of net <= f (cap - D), not
+binding for a net importer)
 
 added to the country's ``oil production`` generators and taken off the EU's
 world-market oil import generator (same EU-wide oil bus: every energy balance is kept),
@@ -30,7 +34,9 @@ and PyPSA-Eur's cost noise: about -0.1 EUR/MWh).
     python scripts/correct_export_share.py <pypsa-eur dir> <run> [--shares <csv>]
         [--horizons 2030 2035 2040] [--dry-run]
 
-``--shares``: default the fork's ``data/fossil_export_shares_origin.csv``. The solved
+``--shares``: default the fork's ``data/fossil_export_shares_destination.csv``. To
+redo a correction, copy ``solved_<h>_before_export_share_correction.nc`` back to
+``solved_<h>.nc`` first. The solved
 network ``solved_<h>.nc`` is kept as ``solved_<h>_before_export_share_correction.nc``
 and replaced by the corrected one (``n.meta["export_share_correction"]``; a second call
 skips it). The ``export_share`` constraints get the new share as ``constant``; their
@@ -109,8 +115,13 @@ def correct(n: pypsa.Network, shares: pd.Series) -> pd.DataFrame:
             raise ValueError(f"{ct}: oil production not on the bus of {eu}")
         net = net_fossil_flow(n, ct, buses, gen_ct, link_ct, green_gens, green_links)
         produced = float((p[prod].sum(axis=1) * w).sum())
-        limit = float(shares[ct]) * cap
-        delta = max(0.0, min(limit - net, cap - produced))
+        f = float(shares[ct])
+        fossil = n.generators.index[n.generators.bus.isin(buses) & gen_ct.eq(ct).values]
+        fossil = fossil.difference(green_gens)
+        own = float((p[fossil].sum(axis=1) * w).sum()) - net  # D: own fossil oil use
+        limit = f * (cap - own)
+        delta = max(0.0, min(f * cap + (1 - f) * own - produced, cap - produced,
+                             f * cap - net))
         eu_energy = float((p[eu] * w).sum())
         if delta > eu_energy:
             raise ValueError(f"{ct}: {twh(delta):.1f} TWh to move, EU world import "
@@ -143,7 +154,8 @@ def correct(n: pypsa.Network, shares: pd.Series) -> pd.DataFrame:
             "production before [TWh/a]": twh(produced),
             "production after [TWh/a]": twh(produced + delta),
             "net flow before [TWh/a]": twh(net), "net flow after [TWh/a]": twh(net + delta),
-            "limit [TWh/a]": twh(limit), "objective change [EUR]": dcost,
+            "own use [TWh/a]": twh(own), "limit [TWh/a]": twh(limit),
+            "objective change [EUR]": dcost,
         })
     if rows:
         assert (n.generators_t.p[eu] >= -1e-6).all()
@@ -155,13 +167,13 @@ def main():
     ap.add_argument("pypsa_eur", type=Path)
     ap.add_argument("run")
     ap.add_argument("--shares", type=Path, default=None,
-                    help="default: <pypsa_eur>/data/fossil_export_shares_origin.csv")
+                    help="default: <pypsa_eur>/data/fossil_export_shares_destination.csv")
     ap.add_argument("--horizons", nargs="+", default=None)
     ap.add_argument("--dry-run", action="store_true", help="report only, write nothing")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     sys.path.insert(0, str(a.pypsa_eur.resolve()))
-    fn_shares = a.shares or a.pypsa_eur / "data" / "fossil_export_shares_origin.csv"
+    fn_shares = a.shares or a.pypsa_eur / "data" / "fossil_export_shares_destination.csv"
     df = pd.read_csv(fn_shares, comment="#")
     shares = df[df.fuel == "oil"].set_index("country").share
 
@@ -176,18 +188,21 @@ def main():
             logger.info(f"{fn}: already corrected ({meta[FLAG]}), skipped")
             continue
         basis = (meta.get("import_limits", {}) or {}).get("export_share_basis", "production")
-        if basis == "cap":
-            logger.info(f"{fn}: solved with export_share_basis: cap, nothing to correct")
+        if basis == "surplus":
+            logger.info(f"{fn}: solved with export_share_basis: surplus, nothing to correct")
             continue
         report = correct(n, shares)
         with pd.option_context("display.width", 250, "display.precision", 3):
             logger.info(f"{fn}:\n{report.to_string(index=False)}")
         if a.dry_run or report.empty:
             continue
-        n.meta[FLAG] = (f"oil export shares on the production cap ({fn_shares.name}), "
+        n.meta[FLAG] = (f"oil export shares on the surplus ({fn_shares.name}), "
                         "applied by PATEX_PyPSA scripts/correct_export_share.py")
         backup = nets / f"solved_{h}_before_export_share_correction.nc"
-        fn.rename(backup)
+        if backup.exists():  # a redo: the original is already kept
+            fn.unlink()
+        else:
+            fn.rename(backup)
         n.export_to_netcdf(fn)
         logger.info(f"{fn}: corrected (original kept as {backup.name})")
 

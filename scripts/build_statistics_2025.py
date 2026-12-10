@@ -617,56 +617,81 @@ SUPPLY_VECTORS = {
                    ["R5210P", "R5220P", "R5230P", "R5290"]),
     "biogas": (["R5300"], None, []),
 }
-#: vectors on one EU-wide market in the model (pypsa2html: pool flows of the outside
-#: countries, attributed by origin): booked by origin (:func:`_market_rule`), not as
+#: vectors on one EU-wide market in the model (pypsa2html: net annual pool flows of the
+#: outside countries): booked as the model trades them (:func:`_market_rule`), not as
 #: Eurostat's gross crossings by partner
 NET_PER_PARTNER = {"oil", "coal"}
-#: vector -> (partner table, siecs recorded by country of origin): crude oil and NGL
-#: (joint IEA / Eurostat oil questionnaire: refined products by consignment), coal
-ORIGIN = {"oil": ("oil", ["O4100_TOT", "O4200"]), "coal": ("sff", ["C0000X0350-0370"])}
 
 
-def _imports_by_origin(trade: Path, bal_all: pd.DataFrame, geos: list[str], partner: str,
-                       vector: str) -> float:
-    """Imports of the region (``geos``) of ``vector`` produced in ``partner`` [TWh,
-    2024]: each country's balance imports (GWh NCV) x the partner's share in its partner
-    table (tonnes), per siec."""
-    table, siecs = ORIGIN[vector]
-    pt = read_eurostat(trade / f"nrg_ti_{table}.tsv", ["2024"])
-    total = 0.0
-    for siec in siecs:
-        p_ = pt.loc[(pt.siec == siec) & pt.geo.isin(geos)]
-        p_ = p_.groupby(["geo", "partner"], as_index=False).value.sum()
-        with_p, tot = _partner_values(p_, partner)
-        b = bal_all.loc[bal_all.geo.isin(geos) & (bal_all.siec == siec)
-                        & (bal_all.nrg_bal == "IMP")]
-        energy = b.groupby("geo").value.sum() / 1e3
-        total += float((energy * (with_p / tot.where(tot > 0))).dropna().sum())
-    return total
+def _balance_of(data_dir: Path, bal_all: pd.DataFrame, geo: str, vector: str,
+                year: int) -> tuple[float, float, float]:
+    """(production, imports, exports) [TWh] of ``vector`` in ``geo`` in ``year``: its
+    national balance (:data:`NATIONAL`) or Eurostat's (``bal_all``: that year)."""
+    if geo in NATIONAL:
+        return NATIONAL[geo](data_dir, year).get(vector, (0.0, 0.0, 0.0))
+    siecs = SUPPLY_VECTORS[vector][0]
+    b = bal_all.loc[(bal_all.geo == geo) & bal_all.siec.isin(siecs)]
+    b = b.groupby("nrg_bal").value.sum() / 1e3
+    return tuple(float(b.get(f, 0.0)) for f in ("PPRD", "IMP", "EXP"))
 
 
-def _market_rule(rows: dict[str, float], vector: str, trade: Path, bal_all: pd.DataFrame,
-                 geos: list[str], modelled: set[str], node: str) -> None:
-    """Book a vector of the model's one EU-wide market (oil, coal) by origin, as the
-    report attributes the model's flows (user, 2026-12-10): inflow from modelled regions
-    = the region's imports of crude oil and NGL (coal) produced in the modelled
-    countries outside it, by country of origin; the rest of its net need (imports -
+def export_share_to(data_dir: Path, geos: list[str], partner: str, vector: str,
+                    years: list[str]) -> float:
+    """Share of ``partner``'s exports of ``vector`` that goes to the region ``geos``,
+    over ``years``: its own declarations (Eurostat ``nrg_te_*``, tonnes) when it reports
+    them (NO), else the mirror (GB, CH): what the region's countries declare importing
+    from it (their balance imports x its tonne share in their ``nrg_ti_*``) / its total
+    exports (national balance)."""
+    trade = data_dir / "eurostat_trade"
+    _, table, psiecs = SUPPLY_VECTORS[vector]
+    te = read_eurostat(trade / f"nrg_te_{table}.tsv", years)
+    own = te.loc[(te.geo == partner) & te.siec.isin(psiecs) & (te.unit == "THS_T")]
+    if not own.empty:
+        by = own.groupby("partner").value.sum()
+        return float(by.reindex(geos).fillna(0.0).sum() / by["TOTAL"])
+    sent = total = 0.0
+    for year in years:
+        bal = read_eurostat(trade / "nrg_bal_c_pprd_imp_exp.tsv", [year])
+        bal = bal.loc[(bal.unit == "GWH") & bal.geo.isin(geos) & (bal.nrg_bal == "IMP")
+                      & bal.siec.isin(SUPPLY_VECTORS[vector][0])]
+        energy = bal.groupby("geo").value.sum() / 1e3
+        ti = read_eurostat(trade / f"nrg_ti_{table}.tsv", [year])
+        ti = ti.loc[ti.siec.isin(psiecs) & ti.geo.isin(geos) & (ti.unit == "THS_T")]
+        ti = ti.groupby(["geo", "partner"], as_index=False).value.sum()
+        with_p, tot = _partner_values(ti, partner)
+        sent += float((energy * (with_p / tot.where(tot > 0))).dropna().sum())
+        total += _balance_of(data_dir, bal, partner, vector, int(year))[2]
+    return min(sent / total, 1.0) if total > 0 else 0.0
+
+
+def _market_rule(rows: dict[str, float], vector: str, data_dir: Path,
+                 bal_all: pd.DataFrame, geos: list[str], modelled: set[str],
+                 node: str) -> None:
+    """Book a vector of the model's one EU-wide market (oil, coal) as the model trades
+    it (user, 2026-12-10, security view): each modelled country outside the region
+    covers its own use first and only its surplus reaches the region. Inflow from
+    modelled regions = sum over them of surplus (net exports with every partner, 2024;
+    0 for a net importer) x the share of its exports going to the region
+    (:func:`export_share_to`, 2024); the rest of the region's net need (imports -
     exports, every partner) comes from outside the model; nothing is exported to the
-    modelled countries or to the world (only net annual quantities on the model's single
-    bus: refined products going back are crude of the world market). Domestic supply and
-    the region's net imports, hence self-sufficiency, are unchanged."""
+    modelled countries or to the world (net annual quantities on a single bus).
+    Domestic supply and net imports, hence self-sufficiency, are unchanged."""
     key = lambda m: f"molecules {m}|{vector}"  # noqa: E731
     need = (rows.get(key("imports"), 0.0) - rows.get(key("exports"), 0.0)
             - rows.get(key("exports to non-modelled countries"), 0.0))
     inflow = 0.0
     for m in sorted(modelled):
-        flow = _imports_by_origin(trade, bal_all, geos, m, vector)
-        logger.info("%s %s: imports produced in %s %.1f TWh", node, vector, m, flow)
-        inflow += flow
+        _, imp, exp = _balance_of(data_dir, bal_all, m, vector, 2024)
+        surplus = max(0.0, exp - imp)
+        share = export_share_to(data_dir, geos, m, vector, ["2024"]) if surplus else 0.0
+        if surplus:
+            logger.info("%s %s: %s surplus %.1f TWh x share to the region %.3f = %.1f",
+                        node, vector, m, surplus, share, surplus * share)
+        inflow += surplus * share
     world = need - inflow
     if world < 0:
-        logger.warning("%s %s: imports by origin above the region's net need (%.1f TWh): "
-                       "world imports set to 0", node, vector, world)
+        logger.warning("%s %s: surplus of the modelled countries above the region's net "
+                       "need (%.1f TWh): world imports set to 0", node, vector, world)
         world = 0.0
     rows[key("imports from modelled regions")] = inflow
     rows[key("imports from outside the model")] = world
@@ -679,10 +704,10 @@ SRC_SUPPLY = {
     "balance": "molecules 2024 (oil, coal, solid biomass, bioliquids, biogas): Eurostat "
                "nrg_bal_c (primary production, imports, exports; served 2026-12-09)",
     "partners": "split by partner (modelled GB / NO / CH, other countries): Eurostat "
-                "nrg_ti_* / nrg_te_* 2024 shares (bio, eh); oil and coal by origin, as "
-                "the model's single market (market rule): imports of crude oil + NGL "
-                "(coal) produced in the modelled countries, the rest of the net need "
-                "from outside the model",
+                "nrg_ti_* / nrg_te_* 2024 shares (bio, eh); oil and coal as the "
+                "model's single market trades them (market rule): surplus of each "
+                "modelled country (net exports, its balance) x the share of its exports "
+                "going to the region, the rest of the net need from outside the model",
     "gas": "natural gas 2025: Eurostat monthly nrg_cb_gasm (indigenous production), "
            "nrg_ti_gasm / nrg_te_gasm (imports / exports by partner), TJ GCV x 0.9",
     "electricity": "electricity 2025: Eurostat monthly nrg_cb_pem (net generation) and "
@@ -973,7 +998,7 @@ def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
         book("electricity", None, dom, *splits)
 
     for vector in sorted(NET_PER_PARTNER):
-        _market_rule(rows, vector, trade, bal_all, geos, mod, node)
+        _market_rule(rows, vector, data_dir, bal_all, geos, mod, node)
 
     for kind in ("molecules",):
         for measure in ("domestic", "imports", "imports from modelled regions",
