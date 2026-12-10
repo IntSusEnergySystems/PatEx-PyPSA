@@ -27,6 +27,16 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **World-market import prices per horizon; uncapped H2 / NH3 scenario** (user;
+  fork `d8924bda`, `docs/energy.md` "World-market import prices"): option
+  `import_limits.import_prices` (`data/import_prices.csv`, on in `config.patex.yaml`)
+  replaces upstream's flat import prices (H2 74, NH3 97, methanol 121 EUR/MWh, unsourced)
+  by Hampp et al. 2023 (PLOS ONE), 10 % WACC, delivered, EUR2015 × 1.2876 (euro-area
+  HICP) = EUR2025: H2 by pipeline from Morocco 115 / 91 / 77, NH3 by ship 122 / 102 / 90,
+  methanol 169 / 141 / 121 EUR/MWh (2030 / 2040 / 2050, linear between). Sources kept in
+  fork `data/import_prices/` (IRENA, HYPAT, EHB, OIES, Dii, Hampp; README). Overlay
+  `…-ens-oil-sur-imp`: H2 and NH3 imports without PatEx's caps (`uncapped_imports`).
+
 - 2026-12-10 **Oil from modelled regions: surplus, security view** (user; fork
   `addef062`, pypsa2html `825254a`, `build_statistics_2025._market_rule` /
   `export_share_to`, `build_export_shares_destination.py`, `correct_export_share.py`):
