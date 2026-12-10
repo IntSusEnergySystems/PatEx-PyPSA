@@ -20,6 +20,13 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **Supply statistics: oil and coal with the model's market rule** (user;
+  `build_statistics_2025._market_rule`, pypsa2html `6ceb620` bullet, fork `docs/reporting.md`):
+  replaces the net-per-partner booking below. Each modelled partner's surplus (net
+  exports), capped by the export share × production, flows in; the rest of the region's
+  net need from the world; no flows back or to the world. EU oil 2024: 790 from modelled
+  regions (NO), 4871 from the world. -ens-oil supply page rebuilt.
+
 - 2026-12-10 **Supply statistics: oil and coal as net flow per partner** (user;
   `scripts/build_statistics_2025.py` `NET_PER_PARTNER`, fork `docs/reporting.md`
   `71204e42`): the model has one oil and one coal market and sees only net flows per

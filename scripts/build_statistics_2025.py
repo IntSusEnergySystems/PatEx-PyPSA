@@ -618,16 +618,79 @@ SUPPLY_VECTORS = {
     "biogas": (["R5300"], None, []),
 }
 #: vectors on one EU-wide market in the model (pypsa2html: net annual pool flow per
-#: outside country): their trade with the modelled partners is booked as each
-#: partner's net flow (positive part: imports from modelled regions, negative part:
-#: exports to them), not as gross crossings (crude in, products back out)
+#: outside country): their trade is booked with the model's market rule
+#: (:func:`_market_rule`), not as Eurostat's gross crossings by partner
 NET_PER_PARTNER = {"oil", "coal"}
+#: net export shares of the modelled non-PatEx countries (``export_shares`` of the run)
+EXPORT_SHARES = "fossil_export_shares_net.csv"
+
+
+def _partner_balance(data_dir: Path, bal_all: pd.DataFrame, partner: str,
+                     vector: str) -> tuple[float, float, float]:
+    """(production, imports, exports) [TWh] of a modelled partner (Eurostat code) for a
+    molecule vector in 2024: Eurostat balance, or its national one (GB, CH)."""
+    if partner in NATIONAL:
+        return NATIONAL[partner](data_dir, 2024).get(vector, (0.0, 0.0, 0.0))
+    siecs = SUPPLY_VECTORS[vector][0]
+    b = bal_all.loc[(bal_all.geo == partner) & bal_all.siec.isin(siecs)]
+    get = lambda flow: float(b.loc[b.nrg_bal == flow].value.sum()) / 1e3  # noqa: E731
+    return get("PPRD"), get("IMP"), get("EXP")
+
+
+def _export_shares(data_dir: Path) -> dict[tuple[str, str], float]:
+    """(Eurostat partner code, fuel) -> net export share (fork data CSV), if present."""
+    fn = data_dir.parent / EXPORT_SHARES
+    if not fn.exists():
+        logger.warning("%s not found: no export-share limit in the market rule", fn)
+        return {}
+    df = pd.read_csv(fn, comment="#")
+    return {(EUROSTAT_GEO.get(r.country, r.country), r.fuel): float(r.share)
+            for r in df.itertuples()}
+
+
+def _market_rule(rows: dict[str, float], vector: str, data_dir: Path,
+                 bal_all: pd.DataFrame, modelled: set[str], node: str) -> None:
+    """Book a vector of the model's one EU-wide market (oil, coal) as the model does
+    (user, 2026-12-10). Each modelled partner covers its own use with its production
+    first and imports its shortfall from the world; only a surplus (net exports with
+    every partner) flows into the region, at most share x its production
+    (``export_shares``, oil); the region imports the rest of its net need from the
+    world; nothing flows back and nothing is exported to the world (only net annual
+    quantities, as on the model's single bus). Domestic supply and the region's net
+    imports, hence self-sufficiency, are unchanged."""
+    key = lambda m: f"molecules {m}|{vector}"  # noqa: E731
+    need = (rows.get(key("imports"), 0.0) - rows.get(key("exports"), 0.0)
+            - rows.get(key("exports to non-modelled countries"), 0.0))
+    shares = _export_shares(data_dir) if vector == "oil" else {}
+    inflow = 0.0
+    for m in sorted(modelled):
+        prod, imp, exp = _partner_balance(data_dir, bal_all, m, vector)
+        surplus = max(exp - imp, 0.0)
+        share = shares.get((m, vector))
+        flow = min(surplus, share * prod) if share is not None else surplus
+        logger.info("%s %s: %s production %.1f, net exports %.1f%s -> flow %.1f TWh", node,
+                    vector, m, prod, exp - imp,
+                    f", share x production {share * prod:.1f}" if share is not None else "",
+                    flow)
+        inflow += flow
+    world = need - inflow
+    if world < 0:
+        logger.warning("%s %s: partners' surplus above the region's net need (%.1f TWh): "
+                       "world imports set to 0", node, vector, world)
+        world = 0.0
+    rows[key("imports from modelled regions")] = inflow
+    rows[key("imports from outside the model")] = world
+    rows[key("imports")] = inflow + world
+    rows[key("exports")] = 0.0
+    rows[key("exports to non-modelled countries")] = 0.0
 SRC_SUPPLY = {
     "balance": "molecules 2024 (oil, coal, solid biomass, bioliquids, biogas): Eurostat "
                "nrg_bal_c (primary production, imports, exports; served 2026-12-09)",
     "partners": "split by partner (modelled GB / NO / CH, other countries): Eurostat "
-                "nrg_ti_* / nrg_te_* 2024 shares (oil, sff, bio, eh); oil and coal with "
-                "the modelled partners as net flow per partner (one market in the model)",
+                "nrg_ti_* / nrg_te_* 2024 shares (bio, eh); oil and coal with the model's "
+                "market rule (partners' surplus = production - own use, at most the net "
+                "export share x production, export_shares 2023-2024; the rest of the net "
+                "need from the world)",
     "gas": "natural gas 2025: Eurostat monthly nrg_cb_gasm (indigenous production), "
            "nrg_ti_gasm / nrg_te_gasm (imports / exports by partner), TJ GCV x 0.9",
     "electricity": "electricity 2025: Eurostat monthly nrg_cb_pem (net generation) and "
@@ -829,7 +892,6 @@ def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
         domestic = get("PPRD").sum() / 1e3
         imp = {"modelled": 0.0, "world": 0.0}
         exp = {"modelled": 0.0, "world": 0.0}
-        per_partner: dict[str, dict[str, float]] = {}
         if table:
             for flow, direction, acc in (("IMP", "ti", imp), ("EXP", "te", exp)):
                 key = (direction, table)
@@ -840,18 +902,6 @@ def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
                 sh = _shares(_partner_split(pt, geos, mod, inside))
                 for part in ("modelled", "world"):
                     acc[part] = float((get(flow) * sh[part]).sum()) / 1e3
-                if vector in NET_PER_PARTNER:
-                    per_partner[flow] = {
-                        m: float((get(flow) * (w_ / t_.where(t_ > 0))).dropna().sum()) / 1e3
-                        for m in sorted(mod)
-                        for w_, t_ in [_partner_values(pt.loc[pt.geo.isin(geos)], m)]}
-        if vector in NET_PER_PARTNER and per_partner:
-            # one market in the model: only each partner's net flow is seen
-            net = {m: per_partner["IMP"][m] - per_partner["EXP"][m] for m in sorted(mod)}
-            imp["modelled"] = sum(max(v, 0.0) for v in net.values())
-            exp["modelled"] = sum(max(-v, 0.0) for v in net.values())
-            for m, v in net.items():
-                logger.info("%s %s: net flow from %s %.1f TWh", node, vector, m, v)
         book("molecules", vector, domestic, imp, exp)
         for g, (balance, _) in national.items():
             dom, imp_total, exp_total = balance.get(vector, (0.0, 0.0, 0.0))
@@ -929,6 +979,9 @@ def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
             share = out / (ins + out) if ins + out > 0 else 0.0
             splits.append({"modelled": total * share, "world": 0.0})
         book("electricity", None, dom, *splits)
+
+    for vector in sorted(NET_PER_PARTNER):
+        _market_rule(rows, vector, data_dir, bal_all, mod, node)
 
     for kind in ("molecules",):
         for measure in ("domestic", "imports", "imports from modelled regions",
