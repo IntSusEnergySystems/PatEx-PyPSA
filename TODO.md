@@ -27,8 +27,9 @@ add, or move items to "Done" with the commit.
   Rerun with the surplus basis launched 2026-12-10 as `-ens-oil-sur` (fork `86835510`,
   prep 8268261, solve 8268262): validate, copy back, report.
   `-ens-oil-sur-imp` (fork `d8924bda`: import prices per horizon, H2 / NH3 imports
-  uncapped): launched automatically once 8268262 runs; validate (import prices in the
-  prepare logs, H2 / NH3 import volumes), copy back, report.
+  uncapped, biogas costs in EUR2025; fork `c7d9bfcd`): prep 8268348, solve 8268349;
+  validate (import prices in the prepare logs, biogas costs in process_cost_data, H2 / NH3
+  import volumes), copy back, report.
   Left: the -hpt-tb report lacks the new electrification chart and the line-style
   change of the self-sufficiency chart, and the `Europe` region of the supply page
   (needs `Europe` in its `supply_regions` and its `statistics_2025.csv` redone with

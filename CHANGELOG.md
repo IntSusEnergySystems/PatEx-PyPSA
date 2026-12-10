@@ -27,6 +27,12 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **Biogas costs in EUR2025** (user; fork `a26bc97d`, `docs/energy.md`
+  "Biogas costs"): the DEA v0015 plant and upgrading costs had been entered in EUR2020 (as
+  published) while technology-data v0.15.0 gives every monetary value in EUR2025 (373 of
+  375 rows); converted × 1.2257 (euro-area HICP). Biomethane 2030 ~56 instead of ~51
+  EUR/MWh. From -ens-oil-sur-imp on (prep 8268348, solve 8268349).
+
 - 2026-12-10 **World-market import prices per horizon; uncapped H2 / NH3 scenario** (user;
   fork `d8924bda`, `docs/energy.md` "World-market import prices"): option
   `import_limits.import_prices` (`data/import_prices.csv`, on in `config.patex.yaml`)
