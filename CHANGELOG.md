@@ -20,6 +20,11 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **Run -hpt-tb-ens-oil and its report** (user): solved on Lemaitre4, report
+  published at https://caneurope.squoilin.eu/pypsa_results/patex-s2enhdsnr-eu28-bz-2040-3h-2023-shift-bio-dc-pkl1203-hpt-tb-ens-oil/index.html. Report: direct electrification rate by sector on the
+  key-figures page; self-sufficiency chart draws the statistics year as the first point
+  of each line under the grey "statistics" band (pypsa2html `7be5e54`).
+
 - 2026-12-09 **Self-sufficiency per fuel group** (user; pypsa2html `f7457e8`, fork
   `docs/reporting.md` `02a43a3a`): the chart "Self-sufficiency per supply region" adds
   fossil gas, fossil oil, fossil fuels (gas + oil), hydrogen (electrolytic), electrofuels

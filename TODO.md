@@ -18,7 +18,10 @@ add, or move items to "Done" with the commit.
   (`biogas_costs: dea_v0015`), EU oil depletion (`data/oil_production_projections.csv`).
   Solved 2026-12-09 (prep 8264862, solve 8264863, 6 h 19), optimal, copied back, ledger
   clean, option log lines found (biogas costs checked in `costs_<h>_processed.csv`:
-  process_cost_data writes an empty log). Left: report, compare with -hpt-tb.
+  process_cost_data writes an empty log). Report built (job 8266124, 9 min 42, 9.7 GB;
+  273 pages, 0 failed) and published 2026-12-10: https://caneurope.squoilin.eu/pypsa_results/patex-s2enhdsnr-eu28-bz-2040-3h-2023-shift-bio-dc-pkl1203-hpt-tb-ens-oil/index.html.
+  Left: the -hpt-tb report lacks the new electrification chart and the line-style
+  change of the self-sufficiency chart (rebuild its key_figures + supply pages if wanted).
   Checks: logs `Bioenergy (patex.bioenergy: pypsa_potentials)`, `Bioenergy base year
   2023` (build_biomass_potentials), `Biogas costs (DEA v0015` (process_cost_data),
   `production projections <h>` with DK / NL / IT... oil factors; biogas used before
