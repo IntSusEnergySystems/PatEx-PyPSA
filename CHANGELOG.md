@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-10 **Today's bioenergy used in full again** (user; fork `d23fe536`,
+  `docs/energy.md` "Bioenergy supply"): `patex.unsustainable_bio_use: fixed` (default)
+  restores upstream's forced use of PyPSA-Eur's "unsustainable" (phased-out) biomass with
+  `bioenergy: self_sufficient` / `pypsa_potentials`; as an upper bound (audit #7) it
+  stayed unused in 2030 even at a lower price. `upper_bound` reproduces the earlier
+  runs. With `self_sufficient`, a PatEx cap below the forced amount raises an error.
+  Not yet run.
 - 2026-12-09 **Bioenergy, biogas cost and oil depletion options** (user; fork
   `57e79c83`, `docs/energy.md`): `patex.bioenergy: pypsa_potentials` (no bio imports,
   PyPSA-Eur's ENSPRESO ENS_Med residue potentials, no PatEx cap, no stemwood or crops);
