@@ -20,6 +20,16 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **GB / NO oil export share on the production cap** (user; fork `52226f94`,
+  `docs/energy.md`; `scripts/build_export_shares_net.py`, `scripts/correct_export_share.py`):
+  `import_limits.export_share_basis: cap` limits GB / NO net fossil oil into the EU pool by
+  share × their production cap instead of share × their production (with which their
+  exports followed their own oil use: -ens-oil Norway produced a third of its cap). Net
+  2023-2024 shares (EU27 net oil trade / production) in `data/fossil_export_shares_net.csv`:
+  NO 0.694, GB 0.672. On in `config.patex.yaml`, not yet run. -ens-oil networks corrected
+  by post-process (originals `solved_<h>_before_export_share_correction.nc`, local and
+  Lemaitre4); its key_figures, sankeys, costs and supply pages rebuilt.
+
 - 2026-12-10 **Self-sufficiency of the whole modelled area** (user;
   `scripts/build_statistics_2025.py`, `scripts/pypsa2html_config.py`, fork
   `docs/reporting.md`): the supply page shows the region `Europe` (every modelled country)
