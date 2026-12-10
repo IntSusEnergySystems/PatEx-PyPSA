@@ -24,7 +24,8 @@ add, or move items to "Done" with the commit.
   (`correct_export_share.py`, 2026-12-10, surplus basis and shares by destination;
   Norway's net oil to the EU 239 / 200 / 165 -> 629 / 483 / 365 TWh); the `csvs/` of
   make_summary keep the uncorrected values.
-  Next solves: send fork `addef062` to Lemaitre4 first (`export_share_basis: surplus`).
+  Rerun with the surplus basis launched 2026-12-10 as `-ens-oil-sur` (fork `86835510`,
+  prep 8268261, solve 8268262): validate, copy back, report.
   Left: the -hpt-tb report lacks the new electrification chart and the line-style
   change of the self-sufficiency chart, and the `Europe` region of the supply page
   (needs `Europe` in its `supply_regions` and its `statistics_2025.csv` redone with
