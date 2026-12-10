@@ -30,7 +30,7 @@ and PyPSA-Eur's cost noise: about -0.1 EUR/MWh).
     python scripts/correct_export_share.py <pypsa-eur dir> <run> [--shares <csv>]
         [--horizons 2030 2035 2040] [--dry-run]
 
-``--shares``: default the fork's ``data/fossil_export_shares_net.csv``. The solved
+``--shares``: default the fork's ``data/fossil_export_shares_origin.csv``. The solved
 network ``solved_<h>.nc`` is kept as ``solved_<h>_before_export_share_correction.nc``
 and replaced by the corrected one (``n.meta["export_share_correction"]``; a second call
 skips it). The ``export_share`` constraints get the new share as ``constant``; their
@@ -155,13 +155,13 @@ def main():
     ap.add_argument("pypsa_eur", type=Path)
     ap.add_argument("run")
     ap.add_argument("--shares", type=Path, default=None,
-                    help="default: <pypsa_eur>/data/fossil_export_shares_net.csv")
+                    help="default: <pypsa_eur>/data/fossil_export_shares_origin.csv")
     ap.add_argument("--horizons", nargs="+", default=None)
     ap.add_argument("--dry-run", action="store_true", help="report only, write nothing")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     sys.path.insert(0, str(a.pypsa_eur.resolve()))
-    fn_shares = a.shares or a.pypsa_eur / "data" / "fossil_export_shares_net.csv"
+    fn_shares = a.shares or a.pypsa_eur / "data" / "fossil_export_shares_origin.csv"
     df = pd.read_csv(fn_shares, comment="#")
     shares = df[df.fuel == "oil"].set_index("country").share
 

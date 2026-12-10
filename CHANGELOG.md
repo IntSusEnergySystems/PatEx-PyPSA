@@ -27,6 +27,15 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   yet run. Sources: fork `data/fossil_production/oil_{projections,reserves}/`,
   `data/biogas_costs/`, `data/biomass_references/` (READMEs).
 
+- 2026-12-10 **Oil from modelled regions by origin** (user; fork `364fee27` shares,
+  pypsa2html `7d0bc87`, `build_statistics_2025._market_rule`, `build_export_shares_origin.py`,
+  `correct_export_share.py`): export shares = EU27 imports of the country's crude + NGL by
+  origin / its crude + NGL production, 2023-2024 (NO 0.697, GB 0.717;
+  `data/fossil_export_shares_origin.csv`, replaces the net-trade shares); statistics
+  column = imports of crude + NGL by origin (EU 2024: 1047 TWh); model report attributes
+  max(net flow, share × production) to the EU. -ens-oil networks re-corrected with these
+  shares (NO net 663 / 513 / 391 TWh), key_figures, sankeys, costs, supply rebuilt.
+
 - 2026-12-10 **Supply statistics: oil and coal with the model's market rule** (user;
   `build_statistics_2025._market_rule`, pypsa2html `6ceb620` bullet, fork `docs/reporting.md`):
   replaces the net-per-partner booking below. Each modelled partner's surplus (net
