@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-11 **Supply page: self-sufficiency per energy carrier** (user; pypsa2html
+  `62baca5`, D30; `build_statistics_2025.primary_rows`; fork `docs/reporting.md`
+  `7335a958`): section renamed "Self-sufficiency per energy carrier: EU and the other
+  modelled regions"; one panel per carrier (fossil gas, fossil oil, fossil fuels,
+  hydrogen, ammonia, green molecules = H2 + NH3, primary energy), one line per supply
+  region (EU, CH, GB, NO, all modelled countries); electricity, molecules and
+  electrofuels lines dropped; y-axes capped at 300 % with the value of off-scale points.
+  Primary production now counts the ambient heat of heat pumps (Eurostat RA600); 2025
+  point from `nrg_bal_c` TOTAL 2024 (EU, NO). No final-energy panel: no official method.
+  The market-rule bullet of the oil / coal statistics became an info icon on those rows.
 - 2026-12-10 **Today's bioenergy used in full again** (user; fork `d23fe536`,
   `docs/energy.md` "Bioenergy supply"): `patex.unsustainable_bio_use: fixed` (default)
   restores upstream's forced use of PyPSA-Eur's "unsustainable" (phased-out) biomass with

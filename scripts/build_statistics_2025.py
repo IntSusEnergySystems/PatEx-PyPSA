@@ -1016,6 +1016,32 @@ def supply_rows(data_dir: Path, region: list[str], modelled: list[str],
 
 #: pypsa2html's name of the whole modelled area (extract.supply_limits.EUROPE)
 EUROPE_NODE = "Europe"
+#: source of the primary-energy rows
+SRC_PRIMARY = ("primary energy 2024: Eurostat nrg_bal_c, all products (TOTAL: primary "
+               "production incl. ambient heat of heat pumps, imports, exports; served "
+               "2026-12-09); self-sufficiency = production / (production + net imports), "
+               "the counterpart of Eurostat's energy dependence without stock changes")
+
+
+def primary_rows(data_dir: Path, region: list[str], node: str) -> pd.DataFrame:
+    """Rows ``primary domestic`` / ``primary imports`` / ``primary exports`` [TWh/year]
+    of a supply region: Eurostat ``nrg_bal_c`` TOTAL 2024 summed over its countries
+    (trade inside the region counted on both sides, so only the net import is
+    meaningful: pypsa2html uses only the ratio). Empty when a country is not in
+    Eurostat's balances (GB, CH)."""
+    geos = [EUROSTAT_GEO.get(c, c) for c in region]
+    bal = read_eurostat(data_dir / "eurostat_trade" / "nrg_bal_c_pprd_imp_exp.tsv", ["2024"])
+    bal = bal.loc[(bal.unit == "GWH") & (bal.siec == "TOTAL") & bal.geo.isin(geos)]
+    if set(bal.geo) != set(geos):
+        logger.info("%s: no primary-energy statistics (not in nrg_bal_c: %s)", node,
+                    sorted(set(geos) - set(bal.geo)))
+        return pd.DataFrame()
+    total = bal.groupby("nrg_bal").value.sum() / 1e3
+    return pd.DataFrame([
+        {"node": node, "table": SUPPLY_TABLE, "row": f"primary {measure}",
+         "value": float(total.get(code, 0.0)), "unit": "TWh/year", "source": SRC_PRIMARY}
+        for measure, code in (("domestic", "PPRD"), ("imports", "IMP"), ("exports", "EXP"))
+    ])
 
 
 def supply_table(groups, loc_country, countries, data_dir: Path) -> pd.DataFrame:
@@ -1025,9 +1051,16 @@ def supply_table(groups, loc_country, countries, data_dir: Path) -> pd.DataFrame
     eu = sorted({loc_country[m] for m in groups.get("EU", []) if m in loc_country})
     region = eu or countries
     node = "EU" if eu else "ALL"
-    parts = [supply_rows(data_dir, region, [c for c in countries if c not in region], node)]
+    parts = [supply_rows(data_dir, region, [c for c in countries if c not in region], node),
+             primary_rows(data_dir, region, node)]
     if set(region) != set(countries):
         parts.append(supply_rows(data_dir, countries, [], EUROPE_NODE))
+        parts.append(primary_rows(data_dir, countries, EUROPE_NODE))
+        # each modelled country outside the EU region is a supply region of its own
+        # (self-sufficiency chart); only primary energy has statistics there
+        for c in countries:
+            if c not in region:
+                parts.append(primary_rows(data_dir, [c], c))
     return pd.concat(parts, ignore_index=True)
 
 
