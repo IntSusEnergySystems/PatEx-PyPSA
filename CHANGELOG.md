@@ -34,7 +34,10 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   only EU and the whole modelled region (`supply_regions`), title "... EU and the whole
   modelled region" (pypsa2html `1ec6a90`, D30 rewritten); republished (jobs 8271607-609).
   Then one colour per carrier from the report palette, the same for both regions, region
-  as line style (pypsa2html `f5f9bed`); republished (jobs 8271809-811).
+  as line style (pypsa2html `f5f9bed`); republished (jobs 8271809-811). Then the imports
+  section EU only, renamed "EU imports per energy vector and import caps" (pypsa2html
+  `3b24981`: `features.self_sufficiency_regions` for the chart; `pypsa2html_config`
+  `1dd85e0`); republished (jobs 8271830-832).
 - 2026-12-10 **Today's bioenergy used in full again** (user; fork `d23fe536`,
   `docs/energy.md` "Bioenergy supply"): `patex.unsustainable_bio_use: fixed` (default)
   restores upstream's forced use of PyPSA-Eur's "unsustainable" (phased-out) biomass with
