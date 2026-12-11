@@ -17,6 +17,10 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   Primary production now counts the ambient heat of heat pumps (Eurostat RA600); 2025
   point from `nrg_bal_c` TOTAL 2024 (EU, NO). No final-energy panel: no official method.
   The market-rule bullet of the oil / coal statistics became an info icon on those rows.
+  Published the same day for -ens-oil, -sur (also as `reference-no_green_imports`) and
+  -sur-imp: configs regenerated (-sur / -sur-imp gain `Europe` in `supply_regions`),
+  `statistics_2025.csv` supply rows redone locally, jobs 8271592-594 (`jobs/report_supply.sh`,
+  ~40 s, 6.2 GB each).
 - 2026-12-10 **Today's bioenergy used in full again** (user; fork `d23fe536`,
   `docs/energy.md` "Bioenergy supply"): `patex.unsustainable_bio_use: fixed` (default)
   restores upstream's forced use of PyPSA-Eur's "unsustainable" (phased-out) biomass with
