@@ -7,6 +7,15 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-11 **Import prices aligned with the model's costs** (user; fork `1089a536`,
+  `docs/energy.md` "World-market import prices"; `scripts/build_import_prices_aligned.py`):
+  `data/import_prices_aligned.csv`, Hampp et al. 2023 chain designs re-costed with
+  technology-data v0.15.0 (all technologies), 7 % cost of capital (pipelines 4 %), our
+  electrolyser efficiency, H2 pipeline leg outside the EU only; lowest over Hampp's designs
+  (upper bound). H2 (Morocco) 141.7 / 115.0 / 96.3, NH3 (Argentina) 155.0 / 128.5 / 108.0,
+  methanol (Argentina) 198.4 / 166.2 / 142.1 EUR2025/MWh in 2030 / 2040 / 2050 (was 115 / 91
+  / 77, 122 / 102 / 90, 169 / 141 / 121). Overlay `-ens-oil-sur-imp-al`, launched on
+  Lemaitre4 (prep 8271598, solve 8271599).
 - 2026-12-11 **Supply page: self-sufficiency per energy carrier** (user; pypsa2html
   `62baca5`, D30; `build_statistics_2025.primary_rows`; fork `docs/reporting.md`
   `7335a958`): section renamed "Self-sufficiency per energy carrier: EU and the other

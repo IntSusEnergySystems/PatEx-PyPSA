@@ -30,6 +30,11 @@ add, or move items to "Done" with the commit.
   uncapped, biogas costs in EUR2025; fork `c7d9bfcd`): prep 8268348, solve 8268349;
   validate (import prices in the prepare logs, biogas costs in process_cost_data, H2 / NH3
   import volumes), copy back, report.
+  `-ens-oil-sur-imp-al` (fork `1089a536`: import prices aligned with the model's costs,
+  `data/import_prices_aligned.csv`; user 2026-12-11): prep 8271598, solve 8271599; validate
+  (`import_limits.import_prices (<h>)` in the prepare logs: H2 141.7 / 128.3 / 115.0, NH3
+  155.0 / 141.7 / 128.5 in 2030 / 2035 / 2040), H2 / NH3 import volumes and prices vs -sur
+  and -sur-imp, copy back, report (full build: new run).
   Left: the -hpt-tb report lacks the new electrification chart and the line-style
   change of the self-sufficiency chart, and the `Europe` region of the supply page
   (needs `Europe` in its `supply_regions` and its `statistics_2025.csv` redone with
