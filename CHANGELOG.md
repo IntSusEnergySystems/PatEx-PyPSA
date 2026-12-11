@@ -30,6 +30,9 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   -sur-imp: configs regenerated (-sur / -sur-imp gain `Europe` in `supply_regions`),
   `statistics_2025.csv` supply rows redone locally, jobs 8271592-594 (`jobs/report_supply.sh`,
   ~40 s, 6.2 GB each).
+  Same day, user: the panels and the single-country lines rejected; back to **one chart**,
+  only EU and the whole modelled region (`supply_regions`), title "... EU and the whole
+  modelled region" (pypsa2html `1ec6a90`, D30 rewritten); republished (jobs 8271607-609).
 - 2026-12-10 **Today's bioenergy used in full again** (user; fork `d23fe536`,
   `docs/energy.md` "Bioenergy supply"): `patex.unsustainable_bio_use: fixed` (default)
   restores upstream's forced use of PyPSA-Eur's "unsustainable" (phased-out) biomass with
