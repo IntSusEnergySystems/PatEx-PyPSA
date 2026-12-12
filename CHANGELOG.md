@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-12 **Run without green-molecule imports** (user; fork `c0acfbca`, overlay
+  `…-ens-oil-sur-noimp`): -ens-oil-sur-imp-al with `sector.imports.enable: false` (no
+  world-market H2, NH3, methanol, synthetic gas / oil in any region; their caps skipped).
+  -sur-imp-al and -sur-noimp solved (Lemaitre4 8271599 / 8271842, optimal), reports
+  published as `pypsa_results/reference-green_import/` and
+  `pypsa_results/reference-no_green_imports/` (renamed copies); -sur-imp removed online.
 - 2026-12-11 **Import prices aligned with the model's costs** (user; fork `1089a536`,
   `docs/energy.md` "World-market import prices"; `scripts/build_import_prices_aligned.py`):
   `data/import_prices_aligned.csv`, Hampp et al. 2023 chain designs re-costed with
