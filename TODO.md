@@ -60,7 +60,10 @@ add, or move items to "Done" with the commit.
   reports published as `reference-green_import/` and `reference-no_green_imports/`.
   `-ens-oil-sur-imp-cc` (import prices with a cost of capital per exporting country,
   replaces -imp-al; user 2026-12-14): launched on Lemaitre4 (fork `07d431a0`,
-  `jobs/launch_ens_oil_sur_imp_cc.sh`: prep 8281619, solve 8281620); validate (prices in the
+  `jobs/launch_ens_oil_sur_imp_cc.sh`: prep 8281619, solve 8281620);
+  Sensitivity `-imp-cc-{m20,m10,p10,p20}` (H2 and NH3 import prices -20 / -10 / +10 / +20 %,
+  user 2026-12-14): launched on Lemaitre4 (job ids in NEXT_SESSION); validate each (prices
+  in the prepare log), copy back, table of imports / domestic H2 / NH3 / cost vs price. validate (prices in the
   prepare log: H2 162.2 / 146.9 / 131.7, NH3 184.4 / 168.9 / 153.3), copy back, compare
   with -imp-al and -noimp, then publish its report as `reference-green_import/`.
   Left: -sur-imp's validation (prices in the logs) was not redone; its online report removed.

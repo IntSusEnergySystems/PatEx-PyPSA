@@ -30,6 +30,9 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   (Australia, was Argentina) 184.4 / 153.3 / 129.7, methanol (Australia) 239.1 / 199.9 /
   171.6 EUR2025/MWh. Overlay `-ens-oil-sur-imp-cc` replaces `-imp-al` as the
   green-imports run; launched on Lemaitre4.
+- 2026-12-14 **Sensitivity of the H2 / NH3 import prices** (user): overlays
+  `-imp-cc-{m20,m10,p10,p20}`, both prices x 0.8 / 0.9 / 1.1 / 1.2, methanol unchanged
+  (`build_import_prices_aligned.py --scale`); launched on Lemaitre4.
 - 2026-12-14 **Supply page: phase-out of imported gas and oil** (user; pypsa2html
   `charts/phaseout.py`, `build_statistics_2025.phaseout_rows` / `--phaseout-only`, fork
   `docs/reporting.md` "Phasing out imported gas and oil"): one stacked-area chart per

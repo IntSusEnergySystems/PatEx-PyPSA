@@ -33,6 +33,7 @@ Each design is a feasible plant, so the cost of any of Hampp's designs (years 20
 year is the lowest over the designs. EUR2015 -> EUR2025 with the euro-area HICP (1.2876).
 
     python scripts/build_import_prices_aligned.py <fork>/data/import_prices <out.csv> [table.csv]
+        [--scale H2=0.9 --scale NH3=0.9]   (sensitivity: prices of these carriers x factor)
 
 Inputs under <dir>: hampp_results/results.csv, hampp_inputs/costs_{2030,2040,2050}.csv,
 technology_data_v0.15.0/costs_{2030,2040,2050}.csv, wacc/hatton2025_WACC_ESTIMATES_WIDE.csv.
@@ -131,7 +132,9 @@ def main():
     p.add_argument("data", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("table", type=Path, nargs="?")
+    p.add_argument("--scale", action="append", default=[], metavar="CARRIER=FACTOR")
     a = p.parse_args()
+    scale = {k: float(v) for k, v in (x.split("=") for x in a.scale)}
     res = pd.read_csv(a.data / "hampp_results/results.csv", sep=";")
     res = res[res.scenario.isin(["default", "lowhomogeneous"])
               & res.esc.isin(CHAINS.values())]
@@ -158,6 +161,7 @@ def main():
         t = t[t.exporter == ex]
         out.append(t.assign(carrier=carrier))
     out = pd.concat(out)[["carrier", "year", "price", "exporter", "chain", "design", "coc"]]
+    out["price"] *= out.carrier.map(scale).fillna(1.0)
     header = (
         "# World-market import prices per horizon (import_limits.import_prices), EUR2025/MWh LHV\n"
         "# at the EU border, aligned with the model's cost assumptions: Hampp, Dueren, Brown\n"
@@ -169,6 +173,9 @@ def main():
         "# (design = year/WACC case): an upper bound. Cheapest non-EU exporter per carrier:\n"
         "# H2 by pipeline from Morocco (MA), NH3 and methanol by ship from Australia (AU).\n"
         "# Built by PATEX_PyPSA scripts/build_import_prices_aligned.py; method: docs/energy.md.\n")
+    if scale:
+        header += ("# Sensitivity: prices x " + ", ".join(f"{k} {v:g}" for k, v in scale.items())
+                   + " (--scale).\n")
     a.out.write_text(header + out.round({"price": 2}).to_csv(index=False))
     print(out.round(1).to_string(index=False))
 
