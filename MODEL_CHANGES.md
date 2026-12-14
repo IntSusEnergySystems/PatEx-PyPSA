@@ -60,6 +60,7 @@ unchanged (upstream test objective within solver tolerance).
 
 | File | Change | Why |
 |---|---|---|
+| `prepare_sector_network.add_domestic_gas_netback` (new, 2026-12-14), `import_limits.domestic_gas_netback` (1.0 EUR/MWh in `config.patex.yaml`) | the PatEx countries' `gas production` cheaper by the import costs it avoids, on top of the 0.2 tie-break | the gas price is a delivered hub price (incl. LNG regas, entry tariffs, ACER 2023-2025); with the tie-break alone EU fields covered only their own country (fork `docs/energy.md`, "Domestic gas netback") |
 | `scripts/_patex_config.py`, `config_updates.py`, `config.default.yaml`, schema | `patex:` section (`enable`, `coupling_dir`, `fallback_countries`, `energy_totals`, `industry`, `co2_intensity`, `district_heating`, `heating_efficiencies`, `base_load`, ...) | config keys must be declared (strict validation) |
 | `rules/patex.smk`, `scripts/build_patex_demands.py` | copy and check the bundle per horizon | each run records its PatEx inputs; a missing country fails |
 | `rules/compose.smk`, `rules/build_sector.smk` | PatEx inputs wired when enabled | |

@@ -10,6 +10,14 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **T46 Domestic gas netback** (user, 2026-12-14; fork `1a64f059`,
+  `import_limits.domestic_gas_netback: 1.0` in `config.patex.yaml`, fork `docs/energy.md`
+  "Domestic gas netback"; ACER tariffs in fork `data/gas_import_tariffs/`, untracked, not
+  on Lemaitre4 and not needed there). Not yet run. Check at the next run: log line
+  `domestic gas netback 1.0 EUR/MWh on ... gas production generators`; EU gas production
+  vs caps (2030 -ens-oil: 243 of 360 TWh; RO 57 / 136, DK 30 / 48); RO -> BG and DK -> DE
+  flows. Open: HU (156 MW of fields for a 16.8 TWh cap) and HR (no field, 3.5 TWh)
+  capacity fix, not decided.
 - [x] **T46 Country pages of the onshore wind ladder page** (user, 2026-12-14; after
   pypsa-wal's Walloon onshore-wind dashboard): clicking a country of the ladder page
   (artifact https://claude.ai/artifact/3Rh4iaXF67Vu6VHmybbrYf) opens `#<ISO2>`: map of
