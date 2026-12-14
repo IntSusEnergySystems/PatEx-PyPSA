@@ -33,9 +33,8 @@ add, or move items to "Done" with the commit.
   (Lemaitre4 `jobs/report_phaseout.sh`, jobs 8281317-319, 30 s, 6.2 GB; renamed copies =
   `sed` of the run name, as the 12-12 ones). Figures: FINDINGS 2026-12-14.
   Revised and republished the same day (net per group, oil security chart; jobs
-  8281615-617). **Open (Julien)**: domestic band = the run's cap (forecast) or its
-  production (the model uses only each country's own use: 243 of 360 TWh gas in 2030);
-  HU / HR gas production capacity gap in the fork (FINDINGS 2026-12-14).
+  8281615-617). Domestic band = the run's production, not the cap (user; pypsa2html
+  `e7b6caf`, jobs 8281662-664, republished). HU / HR capacity gap: T47.
 - [ ] **Run `…-pkl1203-hpt-tb-ens-oil` on Lemaitre4** (user, 2026-12-09; fork `57e79c83`,
   overlay `s2-enhanced-downscale-nr-eu28-3h-2040-dc-pkl1203-hpt-tb-ens-oil.yaml` after the
   -hpt-tb stack, before `lm4-eu28-3h-solve-32c.yaml`; local dry run 184 jobs, all under
