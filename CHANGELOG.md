@@ -1131,6 +1131,12 @@ Not modified. Used as is (`patex run`, dataset `47.x.4` on S3).
 
 ## PATEX_PyPSA
 
+### 2026-12-14 — Electricity supply mix as one stacked area chart
+
+Key figures of every node: the electricity mix pie (one button per horizon) became one
+stacked area chart from the 2025 statistics to 2040 (user; pypsa2html `0e3c7a2`, D32).
+Same groups and colours. Only the key-figures pages of the three published runs were rebuilt.
+
 ### 2026-12-01 — Report layout from Julien's `html_report` notes
 
 - `scripts/pypsa2html_config.py`: key figures, emissions and Sankeys built per country, EU

@@ -38,7 +38,7 @@ EU27 = {
 
 
 
-#: key-figures page: the table, the electricity mix (pie, one horizon at a time) and
+#: key-figures page: the table, the electricity mix (stacked areas, 2025 to 2040) and
 #: the capacity bar charts (PV, wind, batteries, electrolysis; storage by type);
 #: emissions page: by sector and by source
 PLOTS = {
@@ -59,7 +59,7 @@ PLOTS = {
 #: key figures left out of the table: the list asked for is system cost, net GHG,
 #: capture (with its origins), storage, utilisation, final and primary energy,
 #: self-sufficiency, net electricity import, battery discharge, curtailment and
-#: price statistics; generation is in the mix pie, capacities in the bar charts
+#: price statistics; generation is in the mix chart, capacities in the bar charts
 KPIS_OFF = [
     "co2_price", "ghg_cumulative",
     "elec_nuclear", "elec_solar", "elec_wind", "elec_gas",
