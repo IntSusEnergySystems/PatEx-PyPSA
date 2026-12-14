@@ -25,6 +25,10 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   domestic = the run's caps; black line = EU fossil demand (2025 statistics, then the
   run). New data: Eurostat `nrg_ti_oilm` / `nrg_te_oilm` (EU27, 2025 monthly).
   Published on the three online reports (Supply page only, Lemaitre4 jobs 8281317-319).
+  Revised the same day (user): net imports per group (2025 stack = demand), Caspian in
+  "other" for oil, third chart oil security view (Norway / UK surplus x export share, as
+  the imports table), domestic oil 2025 = Eurostat 2024 crude + NGL (was 2025 crude
+  only), Greece's gas "from Turkey" (TANAP) to the Caspian, aggregate partner codes out.
 - 2026-12-12 **Run without green-molecule imports** (user; fork `c0acfbca`, overlay
   `…-ens-oil-sur-noimp`): -ens-oil-sur-imp-al with `sector.imports.enable: false` (no
   world-market H2, NH3, methanol, synthetic gas / oil in any region; their caps skipped).
