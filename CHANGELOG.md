@@ -7,6 +7,12 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-14 **Domestic gas field capacity** (user; `import_limits.domestic_gas_capacity_fit`):
+  each PatEx country's gas field capacity >= its domestic cap / 8760 h. GEM lists only the
+  large fields (HU 156 MW for a 16.8 TWh cap in 2030; HR, CZ, SK, BE, BG, ES, FR, GR, SI
+  none). Tested on the 2030 network of -ens-oil (HU 156 -> 1918 MW, HR 395 MW new). Not
+  yet run.
+
 - 2026-12-14 **Domestic gas netback** (user; fork `1a64f059`): EU gas fields at the hub
   price minus the import costs they avoid, 1 EUR/MWh (ACER: LNG bundled regas
   0.50-2.90 + entry 0-0.6 EUR/MWh, 2023; cross-border entry + exit about 0.25-1.75,
