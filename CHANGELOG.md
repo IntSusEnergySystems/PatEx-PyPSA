@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-14 **Country pages of the onshore wind ladder page** (user, T46;
+  `workflow_onwind_eu`): `region_potential.py --save-reasons` writes the first rule
+  excluding each 100 m cell per ladder variant (checked against `ladder_km2`);
+  `country_maps.py` builds one map per country and step (reason, eligible share, placed
+  turbines per display pixel) and the country data (land funnel, regions, rules, existing
+  OSM turbines). Rerun of the ladder on Lemaitre4 reproduces v13 exactly. Page: the EU map
+  links to `#<ISO2>` country views (artifact, not published on caneurope).
 - 2026-12-14 **Import prices with a cost of capital per exporting country** (user;
   `scripts/build_import_prices_aligned.py`, fork `docs/energy.md` "World-market import
   prices"): exporter-side assets at 7 % plus the country premium over Germany (Hatton et

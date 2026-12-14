@@ -10,6 +10,14 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [x] **T46 Country pages of the onshore wind ladder page** (user, 2026-12-14; after
+  pypsa-wal's Walloon onshore-wind dashboard): clicking a country of the ladder page
+  (artifact https://claude.ai/artifact/3Rh4iaXF67Vu6VHmybbrYf) opens `#<ISO2>`: map of
+  the first rule excluding each piece of land, eligible land, placed turbines, land
+  funnel, regions with their rules. Fork `497e9223` (`--save-reasons`), `4f5160e8`
+  (`country_maps.py`, README "Country pages"). Ladder rerun on Lemaitre4 (jobs
+  8281322-324, inputs copied from nic6 `onwind_wt` by job 157070): identical to v13 in all
+  283 regions. Results `workflow_onwind_eu/results/ladder_v13r` (local + Lemaitre4).
 - [x] **T45 Phase-out chart of imported gas and oil** (user, 2026-12-14; Supply page,
   every report from now on): pypsa2html `230e9d2` (D31 `87ef97b`), this repo's
   `build_statistics_2025.py` (full or `--phaseout-only`), fork `docs/reporting.md`.
