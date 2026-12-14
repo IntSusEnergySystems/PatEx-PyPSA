@@ -44,6 +44,7 @@ import argparse
 import logging
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -1064,6 +1065,167 @@ def supply_table(groups, loc_country, countries, data_dir: Path) -> pd.DataFrame
     return pd.concat(parts, ignore_index=True)
 
 
+# ---------------------------------------------------------------------------
+# phasing out imported gas and oil (pypsa2html "supply" page, table supply.phaseout)
+# ---------------------------------------------------------------------------
+PHASEOUT_TABLE = "supply.phaseout"
+#: Eurostat partner -> supplier group of the chart (user, 2026-12-14); any other
+#: partner outside the region is "Other countries". Transit countries reported as
+#: partner are booked to the origin of the gas (:data:`PHASEOUT_TRANSIT`).
+PHASEOUT_GROUPS = {
+    "Russia": ["RU", "BY"],
+    "United States": ["US"],
+    "Middle East": ["QA", "SA", "IQ", "AE", "KW", "OM", "BH", "IR", "IL", "JO", "LB",
+                    "SY", "YE", "ASI_NME_OTH"],
+    "North Africa": ["DZ", "LY", "EG", "TN", "MA"],
+    "Caspian": ["AZ", "KZ", "TM", "GE"],
+    "Norway": ["NO"],
+    "United Kingdom": ["UK"],
+}
+#: gas only: transit country -> group of the gas' origin (TN: TransMed pipeline,
+#: Algerian gas; TR, RS: TurkStream, Russian gas into BG / HU; AL: TAP, Azerbaijani gas)
+PHASEOUT_TRANSIT = {"TR": "Russia", "RS": "Russia", "AL": "Caspian"}
+PHASEOUT_OTHER = "Other countries"
+#: forecast groups -> code of the production projections (fossil_production_projections.csv)
+PHASEOUT_FORECAST = {"Norway": "NO", "United Kingdom": "GB"}
+SRC_PHASEOUT = {
+    "gas": "phase-out chart, gas 2025: Eurostat monthly nrg_ti_gasm / nrg_te_gasm (net "
+           "imports per partner, TJ GCV x 0.9) and nrg_cb_gasm (indigenous production)",
+    "oil": "phase-out chart, oil 2025: Eurostat monthly nrg_ti_oilm / nrg_te_oilm (EU27 "
+           "aggregate, the only geo stored; CY and MT are under 1 % of it; "
+           "all oil O4000, net imports per partner, thousand tonnes) and "
+           "nrg_cb_oilm (crude production), in TWh at the 2024 average energy content "
+           "of the region's oil imports (nrg_bal_c IMP O4000XBIO GWh / nrg_ti_oil tonnes)",
+    "forecast": "Norway and UK forecasts: data/fossil_production_projections.csv "
+                "(Norwegian Offshore Directorate 2026, NSTA October 2026), relative to 2025",
+}
+
+
+def _phaseout_groups(net: pd.Series, fuel: str) -> dict[str, float]:
+    """Net imports per partner (only positive ones) -> per supplier group."""
+    where = {p: g for g, ps in PHASEOUT_GROUPS.items() for p in ps}
+    if fuel == "gas":
+        where.update(PHASEOUT_TRANSIT)
+    out = {g: 0.0 for g in [*PHASEOUT_GROUPS, PHASEOUT_OTHER]}
+    for partner, value in net.clip(lower=0.0).items():
+        out[where.get(partner, PHASEOUT_OTHER)] += float(value)
+    return out
+
+
+def _forecast_rows(data_dir: Path, fuel: str) -> dict[str, float]:
+    """``trajectory <group>|<year>`` = production(year) / production(YEAR), every year of
+    the projections file after YEAR (linear in between, as the model)."""
+    proj = pd.read_csv(data_dir.parent / "fossil_production_projections.csv", comment="#")
+    out = {}
+    for group, code in PHASEOUT_FORECAST.items():
+        p = proj.loc[(proj.country == code) & (proj.fuel == fuel)].set_index("year").value
+        if p.empty:
+            continue
+        p = p.groupby(level=0).mean().sort_index()
+        base = float(np.interp(YEAR, p.index, p.values))
+        for year in [y for y in p.index if y > YEAR]:
+            out[f"trajectory {group}|{year}"] = float(p[year]) / base
+    return out
+
+
+def phaseout_rows(data_dir: Path, region: list[str], node: str = "EU") -> pd.DataFrame:
+    """Rows of :data:`PHASEOUT_TABLE` [TWh/year] for one region (model country codes):
+    ``<fuel>|<group>`` net imports of YEAR per supplier group and ``<fuel>|Domestic
+    production``, ``<fuel>|demand`` (production + imports - exports, every partner
+    outside the region), and the Norway / UK forecasts ``<fuel>|trajectory <group>|<year>``
+    (ratios). Fuels: gas, and oil when the monthly oil trade files are there."""
+    trade = data_dir / "eurostat_trade"
+    geos = [EUROSTAT_GEO.get(c, c) for c in region]
+    inside = set(geos)
+    months = [f"{YEAR}-{m:02d}" for m in range(1, 13)]
+    rows: dict[str, float] = {}
+    sources = []
+
+    def net_by_partner(table: str, siecs: list[str], unit: str, factor: float,
+                       reporters: list[str] = geos) -> pd.Series:
+        flows = {}
+        for direction in ("ti", "te"):
+            t = read_eurostat(trade / f"nrg_{direction}_{table}.tsv", months)
+            t = t.loc[t.siec.isin(siecs) & (t.unit == unit) & t.geo.isin(reporters)]
+            short = sorted(t.loc[(t.partner == "TOTAL") & (t.n < 12)].geo.unique())
+            t = t.loc[~t.partner.isin(inside | {"TOTAL"})]
+            if short:
+                logger.warning("phase-out %s %s %d: months missing for %s", table,
+                               direction, YEAR, short)
+            flows[direction] = t.groupby("partner").value.sum() * factor
+        return flows["ti"].sub(flows["te"], fill_value=0.0)
+
+    def book(fuel, net, domestic):
+        for group, value in _phaseout_groups(net, fuel).items():
+            rows[f"{fuel}|{group}"] = value
+        rows[f"{fuel}|Domestic production"] = domestic
+        rows[f"{fuel}|demand"] = domestic + float(net.sum())
+        for key, value in _forecast_rows(data_dir, fuel).items():
+            rows[f"{fuel}|{key}"] = value
+        logger.info("%s phase-out %s %d: domestic %.0f, net imports %.0f TWh (%s)", node,
+                    fuel, YEAR, domestic, net.sum(), ", ".join(
+                        f"{g} {v:.0f}" for g, v in _phaseout_groups(net, fuel).items()))
+
+    # gas: TJ GCV -> TWh NCV
+    twh = GAS_NCV_PER_GCV / 3600
+    cb = read_eurostat(trade / "nrg_cb_gasm.tsv", months)
+    cb = cb.loc[(cb.unit == "TJ_GCV") & (cb.siec == "G3000") & cb.geo.isin(geos)
+                & (cb.nrg_bal == "IPRD")]
+    book("gas", net_by_partner("gasm", ["G3000"], "TJ_GCV", twh), cb.value.sum() * twh)
+    sources.append(SRC_PHASEOUT["gas"])
+
+    # oil: thousand tonnes -> TWh at the 2024 energy content of the region's imports
+    # the monthly oil trade is stored for the EU27 aggregate only (the full dataset is
+    # too big for the API): oil only when the region is the EU27
+    # (a region of the EU27 without its smallest members, e.g. the PatEx countries
+    # without CY and MT, takes the EU27's: under 1 % of its oil imports)
+    eu27 = inside <= EU27_GEOS and EU27_GEOS - inside <= {"CY", "MT"}
+    if not eu27:
+        logger.warning("phase-out: region is not the EU27, no monthly oil trade: gas only")
+    elif (trade / "nrg_ti_oilm.tsv").exists() and (trade / "nrg_te_oilm.tsv").exists():
+        if inside != EU27_GEOS:
+            logger.info("phase-out oil: EU27 trade used for the region (missing %s)",
+                        sorted(EU27_GEOS - inside))
+        bal = read_eurostat(trade / "nrg_bal_c_pprd_imp_exp.tsv", ["2024"])
+        bal = bal.loc[(bal.unit == "GWH") & bal.geo.isin(geos) & (bal.nrg_bal == "IMP")
+                      & (bal.siec == "O4000XBIO")]
+        ti = read_eurostat(trade / "nrg_ti_oil.tsv", ["2024"])
+        ti = ti.loc[(ti.unit == "THS_T") & ti.geo.isin(geos) & (ti.siec == "O4000XBIO")
+                    & (ti.partner == "TOTAL")]
+        per_kt = bal.value.sum() / 1e3 / ti.value.sum()  # TWh per thousand tonnes
+        logger.info("%s phase-out oil: %.4f TWh per kt (%.1f GJ/t)", node, per_kt,
+                    per_kt * 3600)
+        cbo = read_eurostat(trade / "nrg_cb_oilm.tsv", months)
+        cbo = cbo.loc[(cbo.unit == "THS_T") & (cbo.siec == "O4100_TOT") & cbo.geo.isin(geos)
+                      & (cbo.nrg_bal == "IPRD")]
+        book("oil", net_by_partner("oilm", OIL_MONTHLY_SIECS, "THS_T", per_kt,
+                                   ["EU27_2020"]),
+             cbo.value.sum() * per_kt)
+        sources.append(SRC_PHASEOUT["oil"])
+    else:
+        logger.warning("phase-out: no monthly oil trade (nrg_ti_oilm / nrg_te_oilm): gas only")
+    sources.append(SRC_PHASEOUT["forecast"])
+    return pd.DataFrame([
+        {"node": node, "table": PHASEOUT_TABLE, "row": k, "value": v,
+         "unit": "ratio" if "|trajectory " in k else "TWh/year", "source": " | ".join(sources)}
+        for k, v in rows.items()
+    ])
+
+
+#: monthly oil trade product: all oil (crude, NGL, feedstocks and petroleum products)
+OIL_MONTHLY_SIECS = ["O4000"]
+#: Eurostat geo codes of the EU27
+EU27_GEOS = {"AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR",
+             "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI",
+             "SK"}
+
+
+def phaseout_table(groups, loc_country, countries, data_dir: Path) -> pd.DataFrame:
+    """:func:`phaseout_rows` of the EU supply region (as :func:`supply_table`)."""
+    eu = sorted({loc_country[m] for m in groups.get("EU", []) if m in loc_country})
+    return phaseout_rows(data_dir, eu or countries, "EU" if eu else "ALL")
+
+
 def aggregate(country_rows: pd.DataFrame, groups: dict[str, list[str]],
               loc_country: dict[str, str], countries: list[str]) -> pd.DataFrame:
     """Sum country rows into every multi-country group whose members all have the table."""
@@ -1106,6 +1268,8 @@ def main():
     p.add_argument("--trend-only", action="store_true",
                    help="replace only the deployment-pace rows (trend.capacity) of an "
                    "existing <out>")
+    p.add_argument("--phaseout-only", action="store_true",
+                   help="replace only the phase-out rows (supply.phaseout) of an existing <out>")
     p.add_argument("--supply-only", action="store_true",
                    help="replace only the supply-region rows (supply.region) of an "
                    "existing <out>")
@@ -1148,6 +1312,16 @@ def main():
         new = new.assign(year=YEAR)[old.columns]
         pd.concat([kept, new]).to_csv(a.out, index=False)
         logger.info("%s: %d supply rows replaced by %d", a.out, len(old) - len(kept), len(new))
+        return
+
+    if a.phaseout_only:
+        old = pd.read_csv(a.out)
+        kept = old.loc[old.table != PHASEOUT_TABLE]
+        new = phaseout_table(groups, loc_country, countries, a.data_dir)
+        new = new.assign(year=YEAR)[old.columns]
+        pd.concat([kept, new]).to_csv(a.out, index=False)
+        logger.info("%s: %d phase-out rows replaced by %d", a.out, len(old) - len(kept),
+                    len(new))
         return
 
     if a.trend_only:
@@ -1197,7 +1371,8 @@ def main():
                                 & (country_rows.table != "indicator.res_share")
                                 & (country_rows.row != "battery power")]
     out = pd.concat([caps, country_rows, aggregate(summable, groups, loc_country, countries),
-                     supply_table(groups, loc_country, countries, data)])
+                     supply_table(groups, loc_country, countries, data),
+                     phaseout_table(groups, loc_country, countries, data)])
     out["year"] = YEAR
     out = out[["node", "table", "row", "year", "value", "unit", "source"]]
     a.out.parent.mkdir(parents=True, exist_ok=True)

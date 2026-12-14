@@ -10,6 +10,13 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
+- [ ] **T45 Phase-out chart of imported gas and oil** (user, 2026-12-14; Supply page,
+  every report from now on): code done (pypsa2html `230e9d2`, this repo's
+  `build_statistics_2025.py --phaseout-only`, fork `docs/reporting.md`). To do: add the
+  rows to the statistics file of the three online reports (-ens-oil,
+  reference-green_import = -sur-imp-al, reference-no_green_imports = -sur-noimp),
+  rebuild only `supply` on Lemaitre4, publish. New runs get it from the full
+  `build_statistics_2025.py`.
 - [ ] **Run `…-pkl1203-hpt-tb-ens-oil` on Lemaitre4** (user, 2026-12-09; fork `57e79c83`,
   overlay `s2-enhanced-downscale-nr-eu28-3h-2040-dc-pkl1203-hpt-tb-ens-oil.yaml` after the
   -hpt-tb stack, before `lm4-eu28-3h-solve-32c.yaml`; local dry run 184 jobs, all under

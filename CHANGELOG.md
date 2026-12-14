@@ -7,6 +7,13 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-14 **Supply page: phase-out of imported gas and oil** (user; pypsa2html
+  `charts/phaseout.py`, `build_statistics_2025.phaseout_rows` / `--phaseout-only`, fork
+  `docs/reporting.md` "Phasing out imported gas and oil"): one stacked-area chart per
+  fuel, 2025 net imports per supplier group (Russia, US, Middle East, North Africa,
+  Caspian, other, Norway, UK) held constant, Norway / UK on their production forecasts,
+  domestic = the run's caps; black line = EU fossil demand (2025 statistics, then the
+  run). New data: Eurostat `nrg_ti_oilm` / `nrg_te_oilm` (EU27, 2025 monthly).
 - 2026-12-12 **Run without green-molecule imports** (user; fork `c0acfbca`, overlay
   `…-ens-oil-sur-noimp`): -ens-oil-sur-imp-al with `sector.imports.enable: false` (no
   world-market H2, NH3, methanol, synthetic gas / oil in any region; their caps skipped).
