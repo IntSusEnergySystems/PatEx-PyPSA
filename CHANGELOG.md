@@ -7,6 +7,16 @@ PatEx). One entry per merge into `master`. Details: `git log`.
 
 Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
 
+- 2026-12-14 **Import prices with a cost of capital per exporting country** (user;
+  `scripts/build_import_prices_aligned.py`, fork `docs/energy.md` "World-market import
+  prices"): exporter-side assets at 7 % plus the country premium over Germany (Hatton et
+  al. 2025, Scientific Data, 2030 projection; Argentina 19.3 %, Egypt 15.1 %, Morocco
+  9.1 %, Saudi Arabia 8.3 %, Australia 7.0 %); ships 7 %, pipelines 4 %; Egypt's pipeline
+  cut at the EU border too (entry via Greece, 2,253 km); cheapest non-EU exporter per
+  carrier. `data/import_prices_country_coc.csv`: H2 (Morocco) 162.2 / 131.7 / 110.4, NH3
+  (Australia, was Argentina) 184.4 / 153.3 / 129.7, methanol (Australia) 239.1 / 199.9 /
+  171.6 EUR2025/MWh. Overlay `-ens-oil-sur-imp-cc` replaces `-imp-al` as the
+  green-imports run; launched on Lemaitre4.
 - 2026-12-14 **Supply page: phase-out of imported gas and oil** (user; pypsa2html
   `charts/phaseout.py`, `build_statistics_2025.phaseout_rows` / `--phaseout-only`, fork
   `docs/reporting.md` "Phasing out imported gas and oil"): one stacked-area chart per

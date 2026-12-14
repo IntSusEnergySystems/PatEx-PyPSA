@@ -39,6 +39,10 @@ add, or move items to "Done" with the commit.
   `-ens-oil-sur-imp-al` (import prices aligned) and `-ens-oil-sur-noimp` (no green-molecule
   imports, `sector.imports.enable: false`): solved 2026-12-12, optimal, ledger clean,
   reports published as `reference-green_import/` and `reference-no_green_imports/`.
+  `-ens-oil-sur-imp-cc` (import prices with a cost of capital per exporting country,
+  replaces -imp-al; user 2026-12-14): launched on Lemaitre4; validate (prices in the
+  prepare log: H2 162.2 / 146.9 / 131.7, NH3 184.4 / 168.9 / 153.3), copy back, compare
+  with -imp-al and -noimp, then publish its report as `reference-green_import/`.
   Left: -sur-imp's validation (prices in the logs) was not redone; its online report removed.
   Left: the -hpt-tb report lacks the new electrification chart and the line-style
   change of the self-sufficiency chart, and the `Europe` region of the supply page
