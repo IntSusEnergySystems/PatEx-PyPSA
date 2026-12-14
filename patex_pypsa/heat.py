@@ -93,6 +93,12 @@ def load_heat_technologies(
         spec = json.loads(Path(levers_file).read_text())
         levers.update(spec.get("levers", {}))
         dynamic = spec.get("dynamic_levers", {})
+    if dynamic and len(countries) > 1:
+        # PatEx's dynamic levers support one region at a time ("dynamic levers are not
+        # supported with several regions"): load country by country
+        return pd.concat([load_heat_technologies(dataset, [c], levers_default, levers_file,
+                                                 max_year) for c in countries],
+                         ignore_index=True)
     ds = Dataset(
         dataset,
         country_filter="|".join(countries),
@@ -129,14 +135,21 @@ def _technology_frame(tech: pd.DataFrame, horizon: int, column: str) -> pd.DataF
 
 
 def useful_heat(
-    tables: dict[str, pd.DataFrame], tech: pd.DataFrame, horizon: int
-) -> tuple[pd.DataFrame, pd.DataFrame]:
+    tables: dict[str, pd.DataFrame],
+    tech: pd.DataFrame,
+    horizon: int,
+    heat_pumps: bool = False,
+) -> tuple[pd.DataFrame, ...]:
     """PatEx final heat (the bundle's base) and useful heat [TWh/a] of ``horizon``.
 
     Both country (PatEx code) × ``total {residential,services} {space,water}``.
     Final = decentralised final energy + district heat − ambient heat (the extraction
     rules); useful = Σ fuel × efficiency + heat pumps (electricity + ambient) + solar
     thermal + direct electric × efficiency + district heat.
+
+    With ``heat_pumps``, also the useful heat of the building heat pumps (electricity +
+    ambient heat, the same terms as in ``useful``) in the same layout: decentralised
+    heat only (PatEx's district heat is delivered heat, its supply is not here).
     """
     final_by_carrier = tables[FINAL]
     w = final_by_carrier[
@@ -221,6 +234,8 @@ def useful_heat(
             columns=list(COLUMNS.values()), fill_value=0.0
         ).fillna(0.0)
 
+    if heat_pumps:
+        return to_columns(final), to_columns(useful), to_columns(electricity_hp + ambient_hp)
     return to_columns(final), to_columns(useful)
 
 

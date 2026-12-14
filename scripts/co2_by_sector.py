@@ -37,6 +37,7 @@ FEEDSTOCK = ("naphtha for industry", "gas feedstock for industry")
 #: link / load carrier → sector (first match of the prefix, in this order)
 SECTORS = [
     ("process emissions", "industry"),
+    ("industry waste fuel", "industry"),
     ("gas for industry", "industry"),
     ("oil for industry", "industry"),
     ("coal for industry", "industry"),

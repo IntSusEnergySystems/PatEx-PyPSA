@@ -144,6 +144,7 @@ def test_horizon_tables_turn_waste_into_co2_and_district_heat_into_share():
     long = long_rows(
         [
             ("industry", "solid waste", "BE", 2030, "TWh", 10.0),
+            ("industry", "solid waste kilns", "BE", 2030, "TWh", 6.0),
             ("industry", "process emission", "BE", 2030, "MtCO2e", 3.0),
             ("parameters", "district heat", "BE", 2030, "TWh", 5.0),
             ("parameters", "district heat losses", "BE", 2030, "TWh", 1.5),
@@ -157,7 +158,11 @@ def test_horizon_tables_turn_waste_into_co2_and_district_heat_into_share():
     )
     out = horizon_tables(long, 2030, pd.Series({"BE": 0.4}))
     assert "solid waste" not in out["industry"]
-    assert out["industry"].at["BE", "process emission"] == pytest.approx(3.0 + 10.0 * 0.4)
+    assert "solid waste kilns" not in out["industry"]
+    # waste fuel CO2 on its own columns (kilns = subset), not in the process emissions
+    assert out["industry"].at["BE", "process emission"] == pytest.approx(3.0)
+    assert out["industry"].at["BE", "waste fuel emission"] == pytest.approx(10.0 * 0.4)
+    assert out["industry"].at["BE", "waste fuel emission kilns"] == pytest.approx(6.0 * 0.4)
     assert out["industry"].at["BE", "ammonia"] == 0.0  # made from PatEx carriers already
     assert out["parameters"].at["BE", "district heat share"] == pytest.approx(0.25)
     # PatEx loss rate on all network heat; 0 without heat networks

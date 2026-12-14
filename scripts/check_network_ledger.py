@@ -109,7 +109,7 @@ CHECKS = {
         ["process emissions"],
         "industry",
         "process emission",
-        "MtCO2/a, incl. solid waste CO2",
+        "MtCO2/a (solid waste CO2 included in bundles before 2026-12-02)",
     ),
     "industry oil": (["oil for industry"], "industry", "oil for industry", "burnt, with CO2"),
     "industry ammonia": (["NH3"], "industry", "ammonia", "NH3 demand, route optimised"),
@@ -177,6 +177,10 @@ p.add_argument("--horizon", type=int, required=True)
 p.add_argument("--heating-efficiencies", type=Path)
 p.add_argument("--year", type=int, default=2023, help="energy_totals_year")
 p.add_argument("--bev-charge-rate", type=float, default=0.011, help="sector.bev_charge_rate [MW]")
+p.add_argument(
+    "--data-centres-today", type=Path, default=Path("data/data_centres_today.csv"),
+    help="patex.data_centers: today's data centres [TWh], taken out of the base load",
+)
 args = p.parse_args()
 
 inputs = args.coupling_dir / "pypsa_inputs"
@@ -198,6 +202,24 @@ if "electricity cooling" not in loads.index and set(COOLING_COLUMNS) <= set(
         ["electricity"], "energy_totals", " + ".join(["electricity base load", *COOLING_COLUMNS]),
         "cooling included (patex.cooling: false)",
     )
+
+# patex.data_centers: the horizon's data centres are their own load (Commission /
+# TYNDP, no PatEx value); the base load stays PatEx's, unless in_patex_base_load
+# (today's data centres then out of it)
+dc_cfg = (((getattr(n, "meta", None) or {}).get("patex") or {}).get("data_centers") or {})
+if "data centres" in loads.index:
+    today = pd.read_csv(args.data_centres_today, index_col=0)["twh"]
+    if dc_cfg.get("in_patex_base_load", False):
+        totals = bundles["energy_totals"]
+        has_dc = loads.loc["data centres"].reindex(totals.index).fillna(0.0) > 0
+        totals["data centres today"] = (
+            today.reindex(totals.index).where(has_dc, 0.0).fillna(0.0)
+        )
+        carriers, bundle, expression, note = CHECKS["base load"]
+        CHECKS["base load"] = (
+            carriers, bundle, f"{expression} - data centres today",
+            "; ".join(filter(None, [note, "minus today's data centres (in_patex_base_load)"])),
+        )
 
 # patex.shipping_override: international shipping has another fuel mix; compare the
 # total of all shipping fuels and the domestic hydrogen / electricity (fuel split of
@@ -226,13 +248,20 @@ if shipping_override:
         "electricity navigation - electricity international navigation", "",
     )
 
+if "waste fuel emission" in bundles["industry"].columns:
+    # industry solid waste CO2 on its own bus (bundles from 2026-12-02)
+    CHECKS["industry waste fuel emissions"] = (
+        ["industry waste fuel emissions"], "industry", "waste fuel emission",
+        "MtCO2/a, kilns and other industry",
+    )
+
 rows = []
 for name, (carriers, bundle, expression, note) in CHECKS.items():
     present = [c for c in carriers if c in loads.index]
     if not present:
         continue
     network = loads.loc[present].sum()
-    if name == "process emissions":  # a negative load on the process emissions bus
+    if name in ("process emissions", "industry waste fuel emissions"):  # negative loads
         network = -network
     patex = signed_sum(bundles[bundle], expression)
     # only loads located at "EU" are aggregated; loads of countries without PatEx data
@@ -247,6 +276,12 @@ for name, (carriers, bundle, expression, note) in CHECKS.items():
     for ct in network.index.difference([*countries, "EU"]):
         if network[ct] != 0:
             rows.append((name, ct, network[ct], float("nan"), "fallback country, not in PatEx"))
+
+if "data centres" in loads.index:
+    dc = loads.loc["data centres"]
+    for ct in dc.index[dc != 0]:
+        rows.append(("data centres", ct, dc[ct], float("nan"),
+                     f"patex.data_centers, not PatEx; today {today.get(ct, float('nan')):.2f}"))
 
 heat = [c for c in loads.index if c.endswith(" heat") and not c.startswith("agriculture")]
 has_patex_eff = "total residential space efficiency" in bundles["parameters"]

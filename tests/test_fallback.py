@@ -74,12 +74,14 @@ def test_energy_totals_shares_capped_at_the_total():
 
 def test_industry_relative_position_and_renormalisation():
     cols = ["coal", "electricity", "hydrogen", "methane", "methane feedstock", "naphtha",
-            "process emission", "process emission from feedstock", "coke"]
+            "process emission", "process emission from feedstock", "coke",
+            "waste fuel emission", "waste fuel emission kilns"]
     eu_b = pd.Series({"coal": 20.0, "electricity": 40.0, "hydrogen": 0.0, "methane": 40.0,
                       "methane feedstock": 5.0, "naphtha": 15.0})
     eu_h = pd.Series({"coal": 10.0, "electricity": 50.0, "hydrogen": 20.0, "methane": 20.0,
                       "methane feedstock": 5.0, "naphtha": 15.0, "process emission": 40.0,
-                      "process emission from feedstock": 6.0, "coke": 0.0})
+                      "process emission from feedstock": 6.0, "coke": 0.0,
+                      "waste fuel emission": 8.0, "waste fuel emission kilns": 4.0})
     src_c = pd.DataFrame({"coal": [5.0], "electricity": [10.0], "hydrogen": [math.nan],
                           "methane": [5.0], "methane feedstock": [1.0], "naphtha": [3.0],
                           "process emission": [2.0]}, index=["GB"])
@@ -101,6 +103,9 @@ def test_industry_relative_position_and_renormalisation():
     assert out.at["GB", "process emission"] == pytest.approx(40.0 * 2.0 / 40.0)
     assert out.at["GB", "process emission from feedstock"] == pytest.approx(6.0 * 3.0 / 30.0)
     assert out.at["GB", "coke"] == 0.0
+    # industry waste fuel CO2 follows the process emissions source (UNFCCC IPPU)
+    assert out.at["GB", "waste fuel emission"] == pytest.approx(8.0 * 2.0 / 40.0)
+    assert out.at["GB", "waste fuel emission kilns"] == pytest.approx(4.0 * 2.0 / 40.0)
 
 
 def test_parameters_dh_share_capped_ev_fleet_from_energy():

@@ -8,7 +8,7 @@ Layout (mirrors TIMES_PyPSA's ``<coupling_dir>``)::
     └── pypsa_inputs/
         ├── patex_energy_totals_{h}.csv    # country × energy_totals columns [TWh/a]
         ├── patex_industry_{h}.csv         # country × industrial demand columns [TWh/a, MtCO2/a]
-        ├── patex_parameters_{h}.csv       # country × district heat share [-], district heating loss [-], number bev, number phev, co2 stored [Mt/a], waste to energy fuel [TWh/a] / co2 [Mt/a] / renewable fuel [TWh/a], total {sector} {use} efficiency [-]
+        ├── patex_parameters_{h}.csv       # country × district heat share [-], district heating loss [-], number bev, number phev, co2 stored [Mt/a], waste to energy fuel [TWh/a] / co2 [Mt/a] / renewable fuel [TWh/a], total {sector} {use} efficiency [-], heat pump heat [TWh/a]
         ├── patex_heat_technologies.csv    # PatEx heating efficiencies and technology mix used (dataset, levers of the run)
         ├── patex_supply_{h}.csv           # country × fuel gross imports, domestic production [TWh/a]
         ├── patex_co2_intensity_{h}.csv    # PyPSA-Eur carrier → CO2 intensity [tCO2/MWh], + oil refining
@@ -119,7 +119,10 @@ def horizon_tables(
     """``{target: country × category}`` wide tables for one planning horizon.
 
     ``waste_factor`` (country → MtCO2/TWh) turns the industry ``solid waste`` energy,
-    which PyPSA-Eur has no carrier for, into CO2 added to ``process emission``.
+    which PyPSA-Eur has no carrier for, into CO2: ``waste fuel emission`` (all of it)
+    and ``waste fuel emission kilns`` (the part burned in cement and lime kilns, a
+    subset), on their own bus in the fork (capture as for process emissions, reported
+    as fossil). Before 2026-12-02 this CO2 was added to ``process emission``.
     ``heat_efficiency`` (country × ``total {sector} {use} efficiency``, PatEx useful /
     final heat, ``heat.heating_efficiencies``) goes to the parameters, and the district
     heat share is then taken on the useful heat, the base PyPSA-Eur applies it to
@@ -155,10 +158,12 @@ def horizon_tables(
     if "solid waste" in industry:
         if waste_factor is None:
             raise ValueError("industry solid waste needs the PatEx CO2 factors (--dataset)")
-        waste_co2 = industry.pop("solid waste") * waste_factor.reindex(industry.index)
-        if waste_co2.isna().any():
-            raise ValueError(f"no solid-waste CO2 factor for {list(waste_co2.index[waste_co2.isna()])}")
-        industry["process emission"] = industry.get("process emission", 0.0) + waste_co2
+        factor = waste_factor.reindex(industry.index)
+        if factor.isna().any():
+            raise ValueError(f"no solid-waste CO2 factor for {list(factor.index[factor.isna()])}")
+        for energy, co2 in WASTE_COLUMNS.items():
+            waste = industry.pop(energy) if energy in industry else 0.0
+            industry[co2] = waste * factor
 
     parameters = out["parameters"]
     if heat_efficiency is not None or "district heat" in parameters:
@@ -197,6 +202,13 @@ INDUSTRY_TOTALS = {
     "process": "ind_emissions-by-material-by-type[MtCO2e]",
 }
 PROCESS_COLUMNS = ["process emission", "process emission from feedstock"]
+#: industry solid waste energy [TWh] → its CO2 column [MtCO2] (``horizon_tables``)
+WASTE_COLUMNS = {
+    "solid waste": "waste fuel emission",
+    "solid waste kilns": "waste fuel emission kilns",
+}
+#: industry categories that are a subset of another one: not in the energy balance
+SUBSET_COLUMNS = ["solid waste kilns"]
 
 
 def check_industry_balance(
@@ -208,8 +220,10 @@ def check_industry_balance(
     ind = long[long["target"].isin(["industry", "routes"])]
     is_process = ind["category"].str.split("|").str[-1].isin(PROCESS_COLUMNS)
     is_prod = ind["category"].str.endswith(" production")
+    is_subset = ind["category"].isin(SUBSET_COLUMNS)
     sums = {
-        "energy": ind[~is_process & ~is_prod].groupby(["country", "year"])["value"].sum(),
+        "energy": ind[~is_process & ~is_prod & ~is_subset]
+        .groupby(["country", "year"])["value"].sum(),
         "process": ind[is_process].groupby(["country", "year"])["value"].sum(),
     }
     for kind, variable in INDUSTRY_TOTALS.items():
@@ -386,18 +400,23 @@ def export_coupling_dir(
             co2_weights(energy, co2_factors, tables, h).rename(index=country_map).to_csv(
                 out_dir / f"patex_co2_weights_{h}.csv", float_format="%.6f"
             )
-        heat_eff = None
+        heat_eff = hp_heat = None
         if heat_technologies is not None:
             # PatEx useful / final heat per country (audit #4); the final heat must be
             # the bundle's heat columns
-            final, useful = useful_heat(tables, heat_technologies, h)
+            final, useful, hp = useful_heat(tables, heat_technologies, h, heat_pumps=True)
             final, useful = final.rename(index=country_map), useful.rename(index=country_map)
+            # useful heat of the building heat pumps (cap on PyPSA-Eur's decentral ones)
+            hp_heat = hp.rename(index=country_map).sum(axis=1)
             bundle = horizon_tables(long, h, waste_factor)["energy_totals"][HEAT_COLUMNS]
             gap = (final - bundle.reindex(final.index)).abs().max().max()
             if not gap < 1e-4:
                 raise ValueError(f"PatEx final heat ≠ bundle heat columns in {h} (max {gap} TWh)")
             heat_eff = heating_efficiencies(final, useful)
         wides = horizon_tables(long, h, waste_factor, heat_eff)
+        if hp_heat is not None:
+            par = wides["parameters"]
+            par["heat pump heat"] = hp_heat.reindex(par.index).fillna(0.0)
         if co2_factors is not None:
             # non-renewable waste burned in power and heat plants (audit #2)
             wte = waste_to_energy(tables, co2_factors, h).rename(index=country_map)
@@ -426,7 +445,7 @@ def export_coupling_dir(
         "agriculture_shares_sha256": sha256(mappings_dir / AGRICULTURE_SHARES_FILE),
         "countries": sorted(long["country"].unique()),
         "horizons": horizons,
-        "units": "TWh/a; process emissions MtCO2e/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; non-modelled co2 * MtCO2/a; heating efficiencies [-] (useful / final)",
+        "units": "TWh/a; process emissions MtCO2e/a; waste fuel emission (kilns) MtCO2/a; number bev / phev; district heat share, district heating loss [-]; co2 stored MtCO2/a; waste to energy fuel TWh/a, co2 MtCO2/a, renewable fuel TWh/a; non-modelled co2 * MtCO2/a; heating efficiencies [-] (useful / final); heat pump heat TWh/a (useful)",
         "co2_factors": dataset or ("given" if co2_factors is not None else None),
         "heating_efficiencies": (
             {"dataset": dataset, "levers_default": levers_default,

@@ -39,6 +39,17 @@ def test_balance_holds_when_route_and_industry_add_up():
     check_industry_balance(long_table(), tables())
 
 
+def test_balance_ignores_the_kiln_subset_of_solid_waste():
+    """``solid waste kilns`` is part of ``solid waste``: counted once in the energy."""
+    long = pd.concat([long_table(), pd.DataFrame([
+        {"target": "industry", "category": "solid waste", "country": "BE", "year": 2030,
+         "unit": "TWh", "value": 4.0},
+        {"target": "industry", "category": "solid waste kilns", "country": "BE", "year": 2030,
+         "unit": "TWh", "value": 3.0},
+    ])], ignore_index=True)
+    check_industry_balance(long, tables(gas=44.0))
+
+
 @pytest.mark.parametrize("kind,kwargs", [("energy", {"gas": 50.0}), ("process", {"co2": 9.0})])
 def test_balance_fails_when_the_route_is_lost_or_doubled(kind, kwargs):
     with pytest.raises(ValueError, match=f"industry {kind} balance"):

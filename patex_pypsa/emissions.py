@@ -13,7 +13,11 @@ the dataset); the rest needs pandas only.
 
 from __future__ import annotations
 
+import logging
+
 import pandas as pd
+
+logger = logging.getLogger(__name__)
 
 #: (sector, PatEx dataset module, variable, unit factor to tCO2/MWh)
 FACTOR_SOURCES = [
@@ -257,7 +261,11 @@ def refinery_co2_intensity(tables: dict[str, pd.DataFrame], horizon: int) -> flo
         & (out["energy-carrier"] == "liquid")
     ][REFINERY_OUTPUT].sum()
     if out <= 0:
-        raise ValueError(f"no PatEx refinery output in {horizon}")
+        if abs(em) <= 1e-9:
+            # no refinery left (e.g. a PAC country run in 2050): nothing to emit
+            logger.warning("no PatEx refinery output nor emissions in %d: intensity 0", horizon)
+            return 0.0
+        raise ValueError(f"PatEx refinery emissions without refinery output in {horizon}")
     return em / out
 
 

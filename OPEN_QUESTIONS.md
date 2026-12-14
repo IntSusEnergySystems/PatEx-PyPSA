@@ -11,6 +11,14 @@ the sector doc and deleting it here.
 
 ## For Climact
 
+- **Q25 Implausible values in some PAC country runs (2026-11-27, T38b).** Found while
+  splitting S2 with the PAC country runs (figures in `FINDINGS.md`): (a) LT, residential
+  hot water: ambient heat far above the country's whole hot-water demand from 2030, so
+  the implied heating efficiency is far above any heat pump's; FI, GR (hot water) and HU
+  (services space) also above 6 in 2040–2050; (b) IE: negative solid-biomass production
+  in 2050. Data or lever issues in those runs? We replace those efficiencies by the EU
+  run's and take the negative value as 0. (Q24 answered 2026-11-27: the country runs
+  were made country by country, some with more care than others.)
 - **Q22 Heat-pump COP and ambient heat (2026-11-16, audit #4; Julien asks Climact).**
   (a) With levers 2, the `elec-hp` efficiency rows of `bld energy-efficiency` bring the
   heat-pump COP (useful / electricity) *down* over time in every country checked
@@ -62,12 +70,10 @@ the sector doc and deleting it here.
   is only a supply route of synthetic liquids, e-MTO is 0 in levers2. Request: a methanol
   final demand (chemicals, and as a fuel, e.g. shipping, see Q14), so that PyPSA-Eur
   optimises its route as for ammonia. Until then nothing changes for methanol.
-- **Q21 Ammonia process CO2 and urea (2026-11-12).** PatEx's ammonia process CO2 per MWh
-  of feedstock gas is above the carbon natural gas contains, and urea application CO2 is
-  also booked in agriculture (3H): is the ammonia factor gross (urea carbon counted
-  twice) or does it include something else? No effect on the model since the ammonia
-  route is optimised (PyPSA-Eur computes the reforming CO2), but it matters for PatEx's
-  own totals.
+- **Q21 Urea CO2 in NL (2026-12-02; for Climact, minor).** The general question (urea
+  counted twice?) is answered, no (fork `docs/industry.md`). Left: NL reports 3.H as "IE"
+  (urea CO2 inside its gross 2.B.1), yet PatEx books a small 3.H for NL: which inventory
+  edition is PatEx's NL ammonia target, and should NL's 3.H be 0? No effect on the model.
 - **Q23 Energy-branch own use frozen (2026-11-19, audit #9).** In
   `elc_energy-sankey-detailed`, the own use of coke ovens and blast furnaces (`CO-BF-fec`)
   and of the other energy industries (`other-energy-industries-fec`: extraction, mines, …)
@@ -92,7 +98,10 @@ the sector doc and deleting it here.
 
 - **Q16 Scenario settings (T11, T28–T34).** CO2 target (EU or national, or PatEx's own
   emission trajectory per country), nuclear (rules set by the user on 2026-11-07, T34: one
-  10-year extension, 50 years default; new build allowed anywhere?), CCS (fossil CCS allowed?),
+  10-year extension, 50 years default; new build allowed anywhere?), CCS (set by the user on
+  2026-12-02, fork `docs/energy.md` "Carbon capture options": no gas CHP CC, SMR CC allowed
+  although CAN Europe rejects fossil-based hydrogen; open for CAN: combustion BECCS capped
+  by plant size (default, T41) or excluded),
   import limits (electricity and per fuel), cross-border capacities (TYNDP?). The relative
   cap's 1990 baseline is the CO2-only inventory; the model counts physical carbon (no CRF
   calibration, see the fork's `docs/energy.md`), so the scope differs on refining of
@@ -108,3 +117,11 @@ the sector doc and deleting it here.
   `reduce_space_heat_exogenously: false` their heat stays at today's level up to 2050.
   Keep (simple, conservative) or apply PyPSA-Eur's reduction to them only (small hook)?
   GB and CH weigh the most (interconnections with FR, BE, DE, IT).
+- **Q26 Data centres (`patex.data_centers`, 2026-12-01).** (a) Which level for PAC 2.0:
+  Commission / IEA EU total with TYNDP shares (implemented), TYNDP NT as is (twice
+  higher in 2030), or lower (sufficiency)? Ask CAN whether their scenario assumes one.
+  (b) Today's level for France: JRC 2022 9.6 TWh vs SDES 2024 4.3–6 TWh. (c) Ireland
+  below its metered level until about 2037 with the TYNDP 2040 share: floor at the
+  latest metered value (7.7 TWh 2025) or EirGrid's own forecast? (d) PatEx's base load
+  assumed to hold no data centres (Julien, 2026-12-01: data centres added on top,
+  `in_patex_base_load: false`); to confirm with Climact.
