@@ -10,7 +10,7 @@ add, or move items to "Done" with the commit.
 
 ## Next
 
-- [ ] **T46 Domestic gas netback** (user, 2026-12-14; fork `1a64f059`,
+- [ ] **T47 Domestic gas netback** (user, 2026-12-14; fork `1a64f059`,
   `import_limits.domestic_gas_netback: 1.0` in `config.patex.yaml`, fork `docs/energy.md`
   "Domestic gas netback"; ACER tariffs in fork `data/gas_import_tariffs/`, untracked, not
   on Lemaitre4 and not needed there). Not yet run. Check at the next run: log line

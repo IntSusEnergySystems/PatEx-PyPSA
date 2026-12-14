@@ -12,7 +12,7 @@ Fork: `IntSusEnergySystems/PyPSA-Eur-CANEU`, cloned to `../../PyPSA-Eur-CANEU`.
   0.50-2.90 + entry 0-0.6 EUR/MWh, 2023; cross-border entry + exit about 0.25-1.75,
   2024/25), on top of the 0.2 tie-break; the gas price (World Bank / TYNDP 2024) is a
   delivered hub price, so the tariffs are not added to the imports (double count). Why:
-  EU fields produced only their own country's use. Not yet run (T46).
+  EU fields produced only their own country's use. Not yet run (T47).
 - 2026-12-14 **Country pages of the onshore wind ladder page** (user, T46;
   `workflow_onwind_eu`): `region_potential.py --save-reasons` writes the first rule
   excluding each 100 m cell per ladder variant (checked against `ladder_km2`);
