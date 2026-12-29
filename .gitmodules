@@ -1,0 +1,12 @@
+[submodule "patex2pypsa"]
+	path = patex2pypsa
+	url = git@github.com:IntSusEnergySystems/patex2pypsa.git
+	branch = master
+[submodule "PyPSA-Eur-CANEU"]
+	path = PyPSA-Eur-CANEU
+	url = git@github.com:IntSusEnergySystems/PyPSA-Eur-CANEU.git
+	branch = master
+[submodule "pypsa2html"]
+	path = pypsa2html
+	url = git@github.com:Julien2000info/pypsa2html.git
+	branch = can-climact

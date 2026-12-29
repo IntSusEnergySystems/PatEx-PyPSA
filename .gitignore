@@ -1,0 +1,9 @@
+# PatEx data and runs, solver outputs, private notes: never in this repository
+runs/
+resources/
+results/
+private_notes/
+*.pkl
+*.nc
+.vscode/
+__pycache__/
